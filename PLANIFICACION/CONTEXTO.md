@@ -17,6 +17,6 @@ El material de partida son una pieza de marca y tres renders compartidos en la c
 
 ## Alcance pendiente
 
-El [panel del dueño](PANEL.md) permite cargar fotografías, editar el catálogo y publicar en el entorno activo. La web aún no tiene despliegue público ni escena 3D navegable. La experiencia debe conservar un índice legible incluso si el dispositivo no puede representar la ciudad.
+El [panel del dueño](PANEL.md) permite cargar fotografías, editar el catálogo y publicar en el entorno activo. La portada ofrece una maqueta 3D conceptual bajo demanda. La ciudad sigue en SVG. El despliegue público está pendiente. La experiencia debe conservar un índice legible incluso si el dispositivo no puede representar la ciudad.
 
 Consulta [decisiones](../MEMORY.md), [stack tecnológico](STACK_TECNOLOGICO.md) y [fases](PLAN.md).

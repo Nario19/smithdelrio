@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 08.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 09.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -158,7 +158,7 @@ Decisión D09. Usar el [panel del dueño](PANEL.md). Para las fases 10 a 12 se r
 
 ## 08 · Añadir movimiento y 3D progresivo
 
-- [ ] 08.1 Medir primero la portada estática. Desde web comprobar la matriz de compatibilidad de [React Three Fiber](https://r3f.docs.pmnd.rs/getting-started/installation). Ejecutar las dos líneas de instalación solo con React 19 y versiones compatibles.
+- [x] 08.1 Medir primero la portada estática. Desde web comprobar la matriz de compatibilidad de [React Three Fiber](https://r3f.docs.pmnd.rs/getting-started/installation). Ejecutar las dos líneas de instalación solo con React 19 y versiones compatibles.
 
 ~~~powershell
 Set-Location C:\nario.dev\smithdelrio\web
@@ -169,9 +169,9 @@ npm.cmd install three @react-three/fiber@9 @react-three/drei gsap
 npm.cmd install -D @types/three
 ~~~
 
-- [ ] 08.2 Modelar una fachada de referencia por plantas. Crear vista de líneas, maqueta blanca y materiales. Identificar la geometría aproximada.
-- [ ] 08.3 Cargar la escena bajo demanda. Conectar cámara y transiciones, liberar recursos al desmontar y respetar movimiento reducido. Probar sin WebGL.
-- [ ] 08.4 Comparar rendimiento y legibilidad en móvil. Mantener la ciudad SVG como alternativa. Decidir con la medición si conviene ampliar el 3D a toda la ciudad.
+- [x] 08.2 Modelar una fachada de referencia por plantas. Crear vista de líneas, maqueta blanca y materiales. Identificar la geometría aproximada.
+- [x] 08.3 Cargar la escena bajo demanda. Conectar cámara y transiciones, liberar recursos al desmontar y respetar movimiento reducido. Probar sin WebGL.
+- [x] 08.4 Comparar rendimiento y legibilidad en móvil. Mantener la ciudad SVG como alternativa. Decidir con la medición si conviene ampliar el 3D a toda la ciudad.
 
 ## 09 · Verificar calidad e integración continua
 
@@ -244,3 +244,5 @@ npx.cmd vercel deploy --prod
 | 2026-12-13 | 06.4 | feat/ciudad. 25 pruebas unitarias con encuadres hasta 50 obras. Chromium con cuatro demos en desarrollo y catálogo vacío en producción. | 07.1 Flujo de edición. |
 
 | 2026-12-13 | 07.3 | Panel del dueño. Ensayo aislado de publicación y retirada con imagen y dos sesiones. | 08.1 Medir la portada antes del 3D. |
+
+| 2026-12-13 | 08.4 | Rama feat/portada-3d. 28 unitarias, 14 recorridos en cada entorno y panel aislado. [Medición](../CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md). | 09.1 Calidad e integración continua. |

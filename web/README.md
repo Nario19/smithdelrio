@@ -31,3 +31,7 @@ Consultar [plan](../PLANIFICACION/PLAN.md) antes de ampliar el catálogo.
 ## Panel del dueño
 
 Consulta [acceso, almacenamiento y copias](../PLANIFICACION/PANEL.md). Abre /panel para gestionar obras. Ejecuta npm run test:panel tras compilar para probar el ciclo aislado.
+
+## Maqueta interactiva
+
+Pulsa Explorar 3D para cargar la escena. Arrastra o utiliza los botones para girar. Plano, Maqueta y Materiales funcionan con el modelo y en la portada estática. La reproducción por niveles respeta la preferencia de movimiento reducido. La geometría de src/features/hero/model.ts es ilustrativa y no representa medidas verificadas.

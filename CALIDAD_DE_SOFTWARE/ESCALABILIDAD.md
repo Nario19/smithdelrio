@@ -26,3 +26,14 @@ Asignar la siguiente parcela libre al crear una obra. Guardarla junto con su ID.
 ## Medición
 
 Tomar una referencia antes de optimizar. Registrar dispositivo, navegador, tamaño de catálogo, transferencia inicial y tiempo de interacción. Repetir tres veces en las mismas condiciones y comparar la mediana. Investigar regresiones antes de ampliar la escena. Mantener una alternativa HTML usable sin WebGL.
+
+## Portada 3D · 13 de diciembre de 2026
+
+Medición de producción en Windows y Chromium local. Tres contextos nuevos por tamaño, altura 850 px, catálogo público vacío, sin limitación de red. Se midió desde el inicio de la navegación hasta ver el alzado tras decodificar la imagen y pulsar Plano. Los bytes corresponden a la suma de transferSize de recursos, sin el documento principal.
+
+| Ancho | Antes | Con acceso a 3D | Mediana antes | Mediana después |
+| --- | ---: | ---: | ---: | ---: |
+| 375 px | 210 464 B | 214 090 B | 133 ms | 163 ms |
+| 1440 px | 283 118 B | 286 744 B | 152 ms | 166 ms |
+
+Una carga adicional del modelo por tamaño registró unos 279 KB extra. Estas cifras locales no representan un teléfono físico ni una conexión móvil. Mantener la ciudad SVG y la descarga de la escena tras interacción explícita. Revisar en equipos móviles reales antes de ampliar WebGL al catálogo.
