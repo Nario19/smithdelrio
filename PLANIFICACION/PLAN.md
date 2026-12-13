@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 02.1 · **Bloqueos actuales** falta definir la cuenta de GitHub para el remoto.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 03.1 · **Bloqueos actuales** ninguno para iniciar la aplicación.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -60,8 +60,8 @@ git status --short
 
 ## 02 · Crear el repositorio remoto
 
-- [ ] 02.1 Confirmar propietario y permiso para subir los archivos internos. En GitHub crear un repositorio privado llamado smithdelrio, vacío, sin README, licencia ni .gitignore iniciales. Si ya existe, revisar su historial antes de enlazar.
-- [ ] 02.2 Autenticarse mediante el gestor de credenciales de Git. Revisar `git remote -v`. Añadir origin solo si falta y publicar la rama y la etiqueta cuando esté autorizado.
+- [x] 02.1 Confirmar propietario y permiso para subir los archivos internos. El usuario autorizó el repositorio público Nario19/smithdelrio. Si ya existe, revisar su historial antes de enlazar.
+- [x] 02.2 Autenticarse mediante el gestor de credenciales de Git. Revisar `git remote -v`. Añadir origin solo si falta y publicar la rama y la etiqueta cuando esté autorizado.
 
 ~~~powershell
 git remote add origin https://github.com/<propietario>/smithdelrio.git
@@ -71,7 +71,7 @@ git remote -v
 git log -1 --oneline
 ~~~
 
-- [ ] 02.3 Confirmar en GitHub que coinciden el commit y la etiqueta. Si no hay acceso todavía, continuar localmente con 03 y retomar este paso antes de configurar integración continua.
+- [x] 02.3 Confirmar en GitHub que coinciden el commit y la etiqueta. Si no hay acceso todavía, continuar localmente con 03 y retomar este paso antes de configurar integración continua.
 
 ## 03 · Crear e iniciar la aplicación
 
@@ -231,3 +231,4 @@ npx.cmd vercel deploy --prod
 | --- | --- | --- | --- |
 | 2026-12-13 | 00.3 | HTML y documentación presentes. Git todavía sin inicializar. | 01.1 Verificar carpeta e identidad local. |
 | 2026-12-13 | 01.4 | main, commit 041ee39 y etiqueta mvp-html verificada. | 02.1 Confirmar propietario del remoto o seguir localmente con 03.1. |
+| 2026-12-13 | 02.3 | origin/main y mvp-html verificados en GitHub. | 03.1 Crear rama feat/base-web. |

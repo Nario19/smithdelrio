@@ -11,6 +11,7 @@ Registro de decisiones del usuario. Fecha de registro inicial 13 de diciembre de
 | D05 | Mantener Plano, Maqueta y Materiales. | Preservar las tres vistas al evolucionar la experiencia. |
 | D06 | Documentar el contexto, el desarrollo por fases, las reglas, decisiones y tareas repetidas. | Mantener esta memoria desde [AGENTS.md](AGENTS.md). |
 | D07 · 2026-12-13 | Mantener el [stack tecnológico](PLANIFICACION/STACK_TECNOLOGICO.md) separado del [plan](PLANIFICACION/PLAN.md) y documentar cada paso desde Git hasta el despliegue. | Registrar el avance y el siguiente paso para poder retomar el trabajo. |
+| D08 · 2026-12-13 | Publicar el historial completo existente en Nario19/smithdelrio con visibilidad pública. | Revisar que los futuros cambios sean aptos para publicación. |
 
 ## Pendiente de decisión
 

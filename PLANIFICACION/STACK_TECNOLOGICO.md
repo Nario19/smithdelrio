@@ -4,11 +4,11 @@
 
 ## Punto de partida
 
-El MVP es un único [index.html](../index.html) con HTML, CSS, JavaScript, SVG y una imagen incrustada. Se conserva como referencia fuera de la aplicación. El 13 de diciembre de 2026 se detectaron Git 2.55.0, Node.js 24.16.0 y npm 11.13.0 en Windows. El repositorio y la aplicación están pendientes de creación.
+El MVP es un único [index.html](../index.html) con HTML, CSS, JavaScript, SVG y una imagen incrustada. Se conserva como referencia fuera de la aplicación. El 13 de diciembre de 2026 se detectaron Git 2.55.0, Node.js 24.16.0 y npm 11.13.0 en Windows. Repositorio público en GitHub. Aplicación pendiente de creación.
 
 ## Base de trabajo para la primera versión
 
-Esta selección técnica permite seguir el plan de principio a fin. GitHub privado y Vercel son recomendaciones sujetas a la elección del responsable antes de conectar cuentas. Las versiones exactas de las librerías quedarán registradas en `web/package-lock.json` al instalar.
+Esta selección técnica permite seguir el plan de principio a fin. GitHub público confirmado. Vercel pendiente de confirmación. Las versiones exactas de las librerías quedarán registradas en `web/package-lock.json` al instalar.
 
 | Área | Elección | Uso en Smithdelrio |
 | --- | --- | --- |
