@@ -75,7 +75,7 @@ export function Panel({initial}:{initial:Snapshot|null}) {
     });
   }
 
-  if (!data) return <main className="editor wrap">
+  if (!data) return <main id="contenido" tabIndex={-1} className="editor wrap">
     <p className="eyebrow">Acceso privado</p>
     <h1>Panel del estudio<span>.</span></h1>
     <form onSubmit={e=>{
@@ -89,7 +89,7 @@ export function Panel({initial}:{initial:Snapshot|null}) {
     <p role="status">{message}</p>
   </main>;
 
-  return <main className="editor wrap">
+  return <main id="contenido" tabIndex={-1} className="editor wrap">
     <p className="eyebrow">Panel del estudio</p>
     <h1>Obras<span>.</span></h1>
     <fieldset disabled={busy}>

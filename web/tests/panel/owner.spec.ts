@@ -7,6 +7,10 @@ test("el dueño guarda, publica y retira una obra e imagen",async({page,browser}
   const key = await readFile(join(dir,"owner.key"),"utf8");
   const visitor = await browser.newPage({baseURL:"http://127.0.0.1:3198"});
   await page.goto("/panel");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content",/noindex/);
+  const sitemap=async()=> (await visitor.request.get("/sitemap.xml")).text();
+  expect(await sitemap()).not.toContain("casa-del-rio");
+  expect(await (await visitor.request.get("/robots.txt")).text()).toContain("Disallow: /panel");
   await page.getByLabel("Clave de acceso").fill(key);
   await page.getByRole("button",{name:"Entrar"}).click();
   await page.getByRole("button",{name:/Nueva obra/}).click();
@@ -37,6 +41,10 @@ test("el dueño guarda, publica y retira una obra e imagen",async({page,browser}
   expect((await visitor.request.get(src)).headers()["content-type"]).toBe("image/webp");
   await visitor.goto("/proyectos/casa-del-rio");
   await expect(visitor.locator("h1")).toContainText("Casa del Río");
+  const canonical="https://estudio.example/proyectos/casa-del-rio";
+  await expect(visitor.locator('link[rel="canonical"]')).toHaveAttribute("href",canonical);
+  await expect(visitor).toHaveTitle(/Casa del Río/);
+  expect(await sitemap()).toContain(canonical);
   await page.getByRole("button",{name:/Casa del Río.*Editar/}).click();
   await page.getByLabel("Estado").selectOption("draft");
   await page.getByRole("button",{name:"Retirar de la web"}).click();
@@ -45,6 +53,7 @@ test("el dueño guarda, publica y retira una obra e imagen",async({page,browser}
   expect((await visitor.goto("/proyectos/casa-del-rio"))?.status()).toBe(404);
   await visitor.goto("/");
   await expect(visitor.locator("#proyectos")).not.toContainText("Casa del Río");
+  expect(await sitemap()).not.toContain("casa-del-rio");
   await page.getByRole("button",{name:"Cerrar sesión"}).click();
   await expect(page.getByLabel("Clave de acceso")).toBeVisible();
   await visitor.close();

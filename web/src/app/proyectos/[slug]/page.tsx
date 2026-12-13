@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,13 +8,21 @@ import { Elevation } from "@/components/elevation";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export async function generateMetadata({params}:Props) {
+  const {slug} = await params;
+  const project = visibleProjects().find(p=>p.slug===slug);
+  if (!project) return {title:"Proyecto no encontrado | Smithdelrio"};
+  return pageMetadata(project.title+" | Smithdelrio",project.text,"/proyectos/"+slug,
+    project.assets[0]?.src,project.status==="published");
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = visibleProjects().find(p => p.slug === slug);
   if (!project) notFound();
 
   return (
-    <main className="wrap detail">
+    <main id="contenido" tabIndex={-1} className="wrap detail">
       <Link className="contact" href="/#proyectos">← Volver a proyectos</Link>
       <h1>{project.title}<span>.</span></h1>
       {project.status === "demo" && <p className="eyebrow">Ejemplo conceptual</p>}

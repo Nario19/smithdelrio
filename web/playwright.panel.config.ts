@@ -15,6 +15,6 @@ export default defineConfig({
   use:{baseURL},
   webServer:{
     command:"npm run start -- --hostname 127.0.0.1 --port 3198",
-    url:baseURL,env:{PANEL_DIR:process.env.TEST_PANEL_DIR},
+    url:baseURL,env:{PANEL_DIR:process.env.TEST_PANEL_DIR,SITE_URL:"https://estudio.example",INDEX_PUBLIC_SITE:"true"},
   },
 });

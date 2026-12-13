@@ -7,10 +7,10 @@ a:hover, button:hover { color:var(--accent); }
 button { cursor:pointer; min-height:44px; }
 :focus-visible { outline:3px solid #bf5629; outline-offset:4px; }
 .mast,.brand,nav,.hero-foot,.modes,.addresses { display:flex; align-items:center; justify-content:space-between; }
-.mast { min-height:82px; border-bottom:1px solid var(--line); position:relative; z-index:3; }
+.mast { flex-wrap:wrap;gap:10px;min-height:82px; border-bottom:1px solid var(--line); position:relative; z-index:3; }
 .brand { gap:1vw; letter-spacing:.29em; }
 .brand svg { width:clamp(48px,6vw,90px); }
-nav { gap:4vw; }
+nav { flex-wrap:wrap;gap:4vw; }
 .contact { border-bottom:1px solid; padding-bottom:4px; }
 .menu { display:none; }
 .hero { display:grid; grid-template-columns:41% 59%; grid-template-rows:1fr auto; align-items:center; min-height:calc(100svh - 82px); }
@@ -55,7 +55,7 @@ strong { display:block; }
 footer a:hover { color:#ffad84; }
 @media(max-width:767px) {
   .wrap { width:90%; }
-  .mast { min-height:66px; font-size:13px; }
+  .mast { gap:4px;min-height:66px; font-size:13px; }
   .brand { font-size:11px; letter-spacing:.19em; gap:6px; }
   .brand svg { width:37px; }
   .menu { display:block; order:3; }
@@ -79,3 +79,9 @@ footer a:hover { color:#ffad84; }
   @keyframes trace { from { stroke-dashoffset:900; } }
 }
 @media(prefers-reduced-motion:reduce) { .crop { transition:none; } }
+
+.skip-link {position:fixed;top:8px;left:8px;z-index:99;padding:12px;background:var(--ink);color:white;transform:translateY(-150%)}
+.skip-link:focus {transform:none}
+main:focus {outline:none}
+
+@media(min-width:768px){.mast:has(nav){padding-block:10px}}

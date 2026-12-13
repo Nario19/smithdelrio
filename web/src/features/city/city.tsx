@@ -58,7 +58,7 @@ export function City({projects,previewId}:{projects:Project[];previewId?:string}
           {buildings.map(b=><g key={b.project.id} transform={`translate(${b.x} ${b.y})`}><Parcel/></g>)}
           {buildings.map(({project:p,index:i,x,y,levels})=>
             <g key={p.id} className="plot" transform={`translate(${x} ${y})`}
-              tabIndex={0} role="button" aria-pressed={p.id===current.id} aria-label={p.title}
+              tabIndex={0} role="button" aria-pressed={p.id===current.id} aria-label={numberLabel(i+1)+" "+p.title}
               onClick={()=>select(i)} onKeyDown={e=>{
                 if (e.key==="Enter" || e.key===" ") {e.preventDefault();select(i);}
               }}>

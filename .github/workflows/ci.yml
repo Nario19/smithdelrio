@@ -1,0 +1,48 @@
+name: Calidad de Smithdelrio
+on:
+  pull_request:
+  push:
+    branches: [main, feat/calidad]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      INDEX_PUBLIC_SITE: "false"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Probar producción
+        run: npm run test:e2e -- --workers=2
+      - name: Probar el panel con almacenamiento temporal
+        run: npm run test:panel
+      - name: Probar la ciudad de demostración
+        run: npm run test:e2e -- --workers=2
+        env:
+          TEST_DEV: "1"

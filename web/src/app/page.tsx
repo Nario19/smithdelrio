@@ -1,9 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/hero";
 import { ProjectIndex } from "@/components/project-index";
 
+export function generateMetadata() {
+  return pageMetadata("Smithdelrio | Arquitectura y estructuras", "Estudio de arquitectura contemporánea en Huancayo y Chachapoyas, Perú.", "/");
+}
+
 export default function Home() {
   return (
-    <main>
+    <main id="contenido" tabIndex={-1}>
       <Hero />
       <ProjectIndex />
       <section id="estudio" className="wrap block-section">
