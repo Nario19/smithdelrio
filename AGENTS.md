@@ -12,7 +12,7 @@ Aplica a todo el repositorio. Antes de editar, lee [MEMORY.md](MEMORY.md), el [c
 
 - Interfaz y documentación en español. Código nuevo en inglés. Usa camelCase para funciones y variables, PascalCase para componentes y tipos, kebab-case para rutas, recursos y clases CSS. Conserva nombres existentes cuando no sea necesario cambiarlos.
 - Documentos de proyecto en MAYUSCULAS_CON_GUIONES_BAJOS.md, guardados en UTF-8. Cada skill vive en SKILLS/nombre-en-kebab-case/SKILL.md.
-- En la interfaz usa «Proyectos», «Plano», «Maqueta» y «Materiales». En el MVP conserva projects, title, floors, color, demo y text. Consulta [escalabilidad](CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md) antes de cambiar el modelo.
+- En la interfaz usa «Proyectos», «Plano», «Maqueta» y «Materiales». En el MVP conserva projects, title, floors, color, demo y text. Para altas y cambios usa el [panel del dueño](PLANIFICACION/PANEL.md). El JSON inicial es una semilla. Nunca subas el volumen privado o sus claves. Consulta [escalabilidad](CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md) antes de cambiar el modelo.
 
 ## Límites
 

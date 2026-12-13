@@ -27,3 +27,7 @@ npm.cmd run test:e2e
 ESLint 10 usa los plugins directos de Next y TypeScript. Vitest 5 ejecuta tests/unit y Playwright 1.66 abre Chromium a 375 y 1440 px en el puerto 3197. Para probar desarrollo en el puerto 3000 (reutiliza el servidor activo) en lugar de la compilación, definir `$env:TEST_DEV='1'` antes del último comando y ejecutar `Remove-Item Env:TEST_DEV` al terminar. Para servir la compilación manualmente, usar `npm.cmd run start`.
 
 Consultar [plan](../PLANIFICACION/PLAN.md) antes de ampliar el catálogo.
+
+## Panel del dueño
+
+Consulta [acceso, almacenamiento y copias](../PLANIFICACION/PANEL.md). Abre /panel para gestionar obras. Ejecuta npm run test:panel tras compilar para probar el ciclo aislado.

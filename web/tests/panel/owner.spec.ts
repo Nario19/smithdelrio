@@ -1,0 +1,51 @@
+import { expect,test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+test("el dueño guarda, publica y retira una obra e imagen",async({page,browser})=>{
+  const dir = process.env.TEST_PANEL_DIR!;
+  const key = await readFile(join(dir,"owner.key"),"utf8");
+  const visitor = await browser.newPage({baseURL:"http://127.0.0.1:3198"});
+  await page.goto("/panel");
+  await page.getByLabel("Clave de acceso").fill(key);
+  await page.getByRole("button",{name:"Entrar"}).click();
+  await page.getByRole("button",{name:/Nueva obra/}).click();
+  await page.getByLabel("Nombre de la obra").fill("Casa del Río");
+  await page.getByLabel("Descripción").fill("Ensayo de vivienda con terrazas.");
+  await page.getByLabel("Niveles").fill("3");
+  await page.getByLabel("Estado").selectOption("published");
+  await expect(page.getByText(/requiere al menos una imagen/)).toBeVisible();
+  await page.getByLabel("Estado").selectOption("draft");
+  const image = await page.evaluate(()=>document.createElement("canvas").toDataURL().split(",")[1]);
+  await page.getByLabel("Añadir imagen").setInputFiles({
+    name:"frente.png",mimeType:"image/png",buffer:Buffer.from(image,"base64")
+  });
+  await page.getByLabel(/Texto alternativo/).fill("Fachada de prueba");
+  await page.getByRole("button",{name:"Guardar borrador"}).click();
+  await expect(page.getByText("Borrador guardado.")).toBeVisible();
+  const record = JSON.parse(await readFile(join(dir,"projects.json"),"utf8")).at(-1);
+  const src = record.assets[0].src;
+  expect((await visitor.request.get(src)).status()).toBe(404);
+  await page.reload();
+  await page.getByRole("button",{name:/Casa del Río.*Editar/}).click();
+  await page.getByLabel("Estado").selectOption("published");
+  page.on("dialog",dialog=>dialog.accept());
+  await page.getByRole("button",{name:"Guardar y publicar"}).click();
+  await expect(page.getByText("Ficha publicada en este sitio.")).toBeVisible();
+  await visitor.goto("/");
+  await expect(visitor.locator("#proyectos")).toContainText("Casa del Río");
+  expect((await visitor.request.get(src)).headers()["content-type"]).toBe("image/webp");
+  await visitor.goto("/proyectos/casa-del-rio");
+  await expect(visitor.locator("h1")).toContainText("Casa del Río");
+  await page.getByRole("button",{name:/Casa del Río.*Editar/}).click();
+  await page.getByLabel("Estado").selectOption("draft");
+  await page.getByRole("button",{name:"Retirar de la web"}).click();
+  await expect(page.getByText("Borrador guardado.")).toBeVisible();
+  expect((await visitor.request.get(src)).status()).toBe(404);
+  expect((await visitor.goto("/proyectos/casa-del-rio"))?.status()).toBe(404);
+  await visitor.goto("/");
+  await expect(visitor.locator("#proyectos")).not.toContainText("Casa del Río");
+  await page.getByRole("button",{name:"Cerrar sesión"}).click();
+  await expect(page.getByLabel("Clave de acceso")).toBeVisible();
+  await visitor.close();
+});

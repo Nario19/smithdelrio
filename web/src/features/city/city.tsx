@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/catalog";
@@ -8,8 +9,8 @@ import { cityLayout, numberLabel, selectionIndex } from "./geometry";
 import { Building, Parcel } from "./building";
 import "./city.css";
 
-export function City({projects}:{projects:Project[]}) {
-  const [selected,setSelected] = useState(projects[0]?.id);
+export function City({projects,previewId}:{projects:Project[];previewId?:string}) {
+  const [selected,setSelected] = useState(previewId || projects[0]?.id);
   const [mode,setMode] = useState<keyof typeof viewLabels>("materials");
   const viewport = useRef<HTMLDivElement>(null);
   const index = selectionIndex(projects, selected);
@@ -74,10 +75,10 @@ export function City({projects}:{projects:Project[]}) {
       </div>
       <div className="city-info">
         <div aria-live="polite" aria-atomic="true">
-          <small>{current.status==="demo" ? "Ejemplo conceptual" : "Proyecto del estudio"}</small>
+          <small>{current.status==="demo" ? "Ejemplo conceptual" : current.status==="draft" ? "Borrador" : "Proyecto del estudio"}</small>
           <h3>{current.title}</h3>
           <p>{current.text}</p>
-          <Link href={`/proyectos/${current.slug}`} className="contact" aria-label={`Ver ficha de ${current.title}`}>Ver ficha ↗</Link>
+          {previewId !== undefined ? <small>Parcela ({current.plot.x}, {current.plot.y})</small> : <Link href={`/proyectos/${current.slug}`} className="contact" aria-label={`Ver ficha de ${current.title}`}>Ver ficha ↗</Link>}
         </div>
         {projects.length>1 && <div className="pager">
           <button aria-label="Proyecto anterior" onClick={()=>select(index-1)}>←</button>
@@ -86,6 +87,9 @@ export function City({projects}:{projects:Project[]}) {
         </div>}
       </div>
     </div>
+    {previewId !== undefined && current.assets.length>0 && <div className="gallery">
+      {current.assets.map(a=><Image unoptimized key={a.src} {...a} alt={a.alt}/>)}
+    </div>}
     <div className="city-index" role="group" aria-label="Índice de proyectos">
       {projects.map((p,i)=>
         <button key={p.id} aria-pressed={current.id===p.id} onClick={()=>select(i)}>

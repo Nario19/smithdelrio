@@ -8,7 +8,7 @@ El MVP es un único [index.html](../index.html) con HTML, CSS, JavaScript, SVG y
 
 ## Base de trabajo para la primera versión
 
-Esta selección técnica permite seguir el plan de principio a fin. GitHub público confirmado. Vercel pendiente de confirmación. Las versiones exactas de las librerías están registradas en `web/package-lock.json`.
+Esta selección técnica permite seguir el plan de principio a fin. GitHub público confirmado. Producción pendiente de proveedor con almacenamiento persistente. Las versiones exactas de las librerías están registradas en `web/package-lock.json`.
 
 | Área | Elección | Uso en Smithdelrio |
 | --- | --- | --- |
@@ -16,14 +16,14 @@ Esta selección técnica permite seguir el plan de principio a fin. GitHub públ
 | Entorno | Node.js 24.x y npm 11.x | Misma rama de Node en desarrollo, integración y alojamiento. Usar npm ci al reproducir el entorno. |
 | Aplicación | Next.js App Router, React y TypeScript estricto | Portada y fichas prerenderizadas. Componentes cliente para selección, movimiento y WebGL. |
 | Diseño | Tailwind CSS y variables CSS | Tipografía, espaciado, tonos marfil, carbón y terracota. SVG para el logo autorizado y los planos. |
-| Catálogo | JSON local y Zod | Validación al compilar. Una fuente para mapa, índice, fichas y sitemap. Altas mediante cambios revisados en Git. |
+| Catálogo | JSON local y Zod | Validación al compilar. Una fuente para mapa, índice, fichas y sitemap. Panel privado con JSON persistente e imágenes WebP mediante Sharp. |
 | Ciudad | SVG isométrico y controles HTML | Parcelas persistentes y navegación accesible incluso sin aceleración gráfica. |
 | 3D progresivo | Three.js, React Three Fiber y Drei | Primera prueba en la portada. Carga diferida y alternativa estática. Blender solo si se preparan modelos GLB. |
 | Movimiento | CSS y GSAP con ScrollTrigger | CSS para cambios sencillos. GSAP para secuencias de cámara y construcción. Respetar movimiento reducido. |
 | Recursos | next/image, next/font, WebP o AVIF | Imágenes adaptadas a pantalla, dimensiones explícitas y fuentes con licencia. |
 | Calidad | ESLint, tsc, Vitest y Playwright | Estilo y tipos, reglas del catálogo, navegación y pruebas de navegador. |
 | Integración | GitHub Actions | Ejecutar verificaciones en cada solicitud de cambios. |
-| Entrega | Vercel CLI desde web/ | Vista previa y producción separadas. Despliegue manual inicial para controlar la publicación. |
+| Entrega | Node con volumen persistente | Vista previa y producción separadas. Despliegue manual inicial para controlar la publicación. |
 
 ## Estructura prevista
 
@@ -54,5 +54,5 @@ smithdelrio/
 - Instalar el generador una vez. Registrar la versión resuelta de Next, React y React DOM. Con React 19 usar Fiber 9 y comprobar las dependencias pares de Drei. Si cambia React, consultar [compatibilidad de Fiber](https://r3f.docs.pmnd.rs/getting-started/installation) antes de instalar.
 - Mantener un solo gestor de paquetes y un archivo de bloqueo. Revisar las actualizaciones en una rama, ejecutar pruebas y comparar el rendimiento. Evitar forzar instalaciones con incompatibilidades.
 - Mantener el catálogo completo en el servidor durante la generación. Entregar al navegador solo campos y obras públicas. Guardar ejemplos de pruebas fuera de public. Excluir originales privados del repositorio.
-- La primera entrega con teléfono y correo no necesita secretos de aplicación, base de datos, CMS ni formulario. Evaluar un CMS cuando el estudio necesite editar sin Git. Mantener la misma interfaz de lectura para la ciudad.
+- [Panel del dueño](PANEL.md) con clave privada y almacenamiento fuera de Git. La migración a servicios externos será necesaria si el alojamiento carece de disco persistente.
 - Si el prototipo 3D empeora la navegación móvil, conservar la variante SVG y la imagen optimizada mientras se ajusta el modelo. Medir según [escalabilidad](../CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md).

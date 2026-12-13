@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 07.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 08.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -150,9 +150,11 @@ Abrir una solicitud de cambios hacia main, revisar y fusionar. Tras la fusión, 
 
 ## 07 · Preparar el flujo de edición
 
-- [ ] 07.1 Actualizar [agregar-proyecto](../SKILLS/agregar-proyecto/SKILL.md) para el catálogo JSON. Documentar alta, validación, revisión de imágenes, asignación de parcela y cambio de estado.
-- [ ] 07.2 Probar en una rama el ciclo borrador → vista local → publicación simulada → retirada. Verificar que al retirar una obra desaparece de la navegación y de las páginas generadas.
-- [ ] 07.3 Registrar si el estudio necesita CMS. Si lo necesita, definir autenticación, roles, copias y restauración antes de habilitar edición externa.
+- [x] 07.1 Actualizar [agregar-proyecto](../SKILLS/agregar-proyecto/SKILL.md) para el catálogo JSON. Documentar alta, validación, revisión de imágenes, asignación de parcela y cambio de estado.
+- [x] 07.2 Probar en una rama el ciclo borrador → vista local → publicación simulada → retirada. Verificar que al retirar una obra desaparece de la navegación y de las páginas generadas.
+- [x] 07.3 Registrar si el estudio necesita CMS. Si lo necesita, definir autenticación, roles, copias y restauración antes de habilitar edición externa.
+
+Decisión D09. Usar el [panel del dueño](PANEL.md). Para las fases 10 a 12 se requiere almacenamiento persistente.
 
 ## 08 · Añadir movimiento y 3D progresivo
 
@@ -191,6 +193,8 @@ npm.cmd audit --omit=dev
 - [ ] 09.5 Comprobar una ejecución en GitHub. Corregir fallos y revisar [seguridad](../CALIDAD_DE_SOFTWARE/SEGURIDAD.md) y [entrega](../CALIDAD_DE_SOFTWARE/ENTREGA.md). Registrar commit y evidencia.
 
 ## 10 · Desplegar una vista previa
+
+**Requisito previo para 10 y 11.** Preparar una instancia Node con volumen persistente y PANEL_DIR separado por entorno, siguiendo [la guía](PANEL.md). Compilar y ejecutar npm run start con HTTPS en el proxy. Verificar que un reinicio conserva el catálogo. Los comandos de Vercel siguientes son una alternativa solo tras migrar los datos y archivos a servicios externos.
 
 - [ ] 10.1 Con autorización para subir la aplicación, confirmar cuenta y equipo en Vercel. Trabajar desde web. Revisar qué archivos se enviarán. Configurar el proyecto con directorio raíz . relativo a web. Evitar conectar a la vez despliegues automáticos de Git.
 - [ ] 10.2 Autenticarse, enlazar el proyecto correcto y crear un [despliegue de prueba](https://vercel.com/docs/cli/deploy). Revisar antes de compartir cualquier URL.
@@ -238,3 +242,5 @@ npx.cmd vercel deploy --prod
 | 2026-12-13 | 04.2 y 04.4 | feat/catalogo. 17 pruebas unitarias, 2 de navegador, compilación, tipos y lint correctos. | 05.1 manteniendo 04.1 y 04.3 abiertos. |
 | 2026-12-13 | 05.4 | feat/sitio. Portada, controles, fichas, 404 y contacto. Pruebas de móvil y escritorio en desarrollo y producción. | 06.1 Ciudad SVG. Siguen pendientes originales y permisos. |
 | 2026-12-13 | 06.4 | feat/ciudad. 25 pruebas unitarias con encuadres hasta 50 obras. Chromium con cuatro demos en desarrollo y catálogo vacío en producción. | 07.1 Flujo de edición. |
+
+| 2026-12-13 | 07.3 | Panel del dueño. Ensayo aislado de publicación y retirada con imagen y dos sesiones. | 08.1 Medir la portada antes del 3D. |

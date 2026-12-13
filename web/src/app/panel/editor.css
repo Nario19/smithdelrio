@@ -1,0 +1,18 @@
+.editor {padding-block:4rem;overflow-wrap:anywhere}
+.editor h1 {font-size:clamp(40px,5vw,78px)}
+.editor fieldset {min-width:0}
+.editor form {max-width:800px}
+.editor section {border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+.editor label {display:block;margin-block:1rem}
+.editor :is(input:not([type=checkbox]),textarea,select) {display:block;background:#fffbf6;border:1px solid var(--line);padding:.6rem;width:100%;min-height:46px;margin-top:.4rem;border-radius:0}
+.editor textarea {min-height:110px}
+.editor input[type=file]::file-selector-button {margin-right:1rem;text-decoration:underline;cursor:pointer}
+.editor input[type=checkbox] {accent-color:var(--accent)}
+.editor-actions,.edit-row {display:flex;align-items:center;flex-wrap:wrap;gap:1rem;padding-block:1rem}
+.edit-row {justify-content:space-between;border-top:1px solid var(--line);width:100%;text-align:left}
+.editor .cta {margin:0}
+.editor button:disabled {opacity:.5;cursor:not-allowed}
+.editor-actions a,.editor-actions button:not(.cta) {text-decoration:underline;text-underline-offset:5px}
+.editor [role=status]:not(:empty) {color:#923516;padding-block:1rem}
+.editor code {font-size:.9em}
+.editor .gallery {max-width:700px;margin:2rem auto}

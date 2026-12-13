@@ -19,9 +19,11 @@ export default async function ProjectPage({ params }: Props) {
       {project.status === "demo" && <p className="eyebrow">Ejemplo conceptual</p>}
       <p className="lead">{project.text}</p>
       <div className="gallery">
-        {project.assets.map(asset => <Image key={asset.src} {...asset} alt={asset.alt}/>)}
+        {project.assets.map(asset => <Image unoptimized key={asset.src} {...asset} alt={asset.alt}/>)}
         {!project.assets.length && <Elevation floors={project.floors} color={project.color}/>}
       </div>
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";

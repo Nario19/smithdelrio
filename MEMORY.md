@@ -12,10 +12,11 @@ Registro de decisiones del usuario. Fecha de registro inicial 13 de diciembre de
 | D06 | Documentar el contexto, el desarrollo por fases, las reglas, decisiones y tareas repetidas. | Mantener esta memoria desde [AGENTS.md](AGENTS.md). |
 | D07 · 2026-12-13 | Mantener el [stack tecnológico](PLANIFICACION/STACK_TECNOLOGICO.md) separado del [plan](PLANIFICACION/PLAN.md) y documentar cada paso desde Git hasta el despliegue. | Registrar el avance y el siguiente paso para poder retomar el trabajo. |
 | D08 · 2026-12-13 | Publicar el historial completo existente en Nario19/smithdelrio con visibilidad pública. | Revisar que los futuros cambios sean aptos para publicación. |
+| D09 · 2026-12-13 | El dueño debe gestionar las obras y cargar archivos desde un panel sencillo. | [Panel](PLANIFICACION/PANEL.md) con edición, imágenes y publicación sin Git. |
 
 ## Pendiente de decisión
 
-La intención de incorporar animaciones 3D está confirmada. Quedan abiertos la tecnología final, el alcance del 3D en tiempo real, el mecanismo de edición, el alojamiento y el material autorizado para publicar. Las propuestas del [plan](PLANIFICACION/PLAN.md) siguen en evaluación.
+La intención de incorporar animaciones 3D está confirmada. Quedan abiertos la tecnología final, el alcance del 3D en tiempo real, el alojamiento y el material autorizado para publicar. Las propuestas del [plan](PLANIFICACION/PLAN.md) siguen en evaluación.
 
 ## Cómo actualizar
 
