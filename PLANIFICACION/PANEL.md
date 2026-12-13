@@ -1,5 +1,7 @@
 # Panel de Smithdelrio
 
+El MVP en Render es de solo lectura. Esta guía corresponde al entorno local y a la futura versión editable fuera de Render. Para esa producción se requiere ENABLE_OWNER_PANEL=true.
+
 ## Uso por el dueño
 
 1. Abre /panel e introduce la clave del estudio. La sesión dura ocho horas. Cierra sesión si compartes el equipo.

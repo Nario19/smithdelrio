@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 10.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Elegir alojamiento para preproducción. Sin dominio confirmado, la indexación sigue desactivada.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 10.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Elegido Render Free para el MVP de solo lectura. Sin dominio confirmado, la indexación sigue desactivada.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -195,7 +195,9 @@ npm.cmd audit --omit=dev
 
 ## 10 · Desplegar una vista previa
 
-**Requisito previo para 10 y 11.** Preparar una instancia Node con volumen persistente y PANEL_DIR separado por entorno, siguiendo [la guía](PANEL.md). Compilar y ejecutar npm run start con HTTPS en el proxy. Verificar que un reinicio conserva el catálogo. Para usar un alojamiento sin disco persistente habría que migrar antes los archivos y el catálogo.
+**MVP de solo lectura (D11).** Para 10.1 a 10.3 usar Render Free, rama mvp-render y la [configuración del MVP](../web/README.md). No montar volumen ni activar el panel. En 10.4 verificar las cuatro fichas de ejemplo y el bloqueo de escrituras.
+
+**Versión futura con panel editable.** Preparar una instancia Node con volumen persistente y PANEL_DIR separado por entorno, siguiendo [la guía](PANEL.md). Compilar y ejecutar npm run start con HTTPS en el proxy. Verificar que un reinicio conserva el catálogo. Para usar un alojamiento sin disco persistente habría que migrar antes los archivos y el catálogo.
 
 - [ ] 10.1 Confirmar proveedor, presupuesto, cuenta y autorización para crear la vista previa. Seleccionar un servicio Node 24 con volumen privado persistente. Revisar el commit de la rama y la integración con main antes del lanzamiento.
 - [ ] 10.2 Elegir web como raíz, instalar con npm ci y compilar con npm run build. Montar un volumen exclusivo de pruebas. Asignar su ruta absoluta a PANEL_DIR. Usar INDEX_PUBLIC_SITE=false sin SITE_URL. Ejecutar npm run panel:setup en el servidor y guardar la clave de manera privada.
@@ -242,3 +244,5 @@ npm.cmd run build
 | 2026-12-13 | 08.4 | Rama feat/portada-3d. 28 unitarias, 14 recorridos en cada entorno y panel aislado. [Medición](../CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md). | 09.1 Calidad e integración continua. |
 
 | 2026-12-13 | 09.5 | [GitHub Actions del commit d299805](https://github.com/Nario19/smithdelrio/actions/runs/49161033715) aprobado. 29 unitarias, 20 por entorno y un ciclo de panel. | 10.1 Seleccionar proveedor. Dominio e indexación pendientes de 11.3. |
+
+| 2026-12-13 | 10.1 en curso | Rama mvp-render preparada y verificada en local. | Confirmar despliegue en Render y probar la URL pública. |

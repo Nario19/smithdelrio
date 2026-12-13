@@ -5,12 +5,7 @@ test("ciudad, ficha y vistas independientes", async ({ page }) => {
   const city = page.locator("#proyectos");
   const plots = city.locator(".plot");
   const list = city.locator(".city-index button");
-  if (!process.env.TEST_DEV) {
-    await expect(city).not.toContainText("Torre Jardín");
-    await expect(city).not.toContainText("Las Colinas");
-    if (await plots.count() === 0) await expect(city.locator("a")).toHaveAttribute("href","#contacto");
-    return;
-  }
+  await expect(city).not.toContainText("Las Colinas");
   await expect(plots).toHaveCount(4);
   await expect(list).toHaveCount(4);
   const mobile = (page.viewportSize()?.width ?? 0) < 500;

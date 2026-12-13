@@ -45,3 +45,9 @@ En el servidor definitivo configurar SITE_URL con el origen HTTPS confirmado, si
 ## Integración continua
 
 [GitHub Actions](../.github/workflows/ci.yml) usa Node 24 y Chromium. Ejecuta pruebas de acceso público con indexación desactivada y prueba el ciclo del panel con un origen de ejemplo y datos temporales. La ejecución no publica la web.
+
+## MVP en Render
+
+Web Service gratuito, rama mvp-render, entorno Node 24.16.0 y raíz web. Compilar con npm ci --include=dev && npm run build. Iniciar con npm run start -- --hostname 0.0.0.0 --port $PORT. Mantener INDEX_PUBLIC_SITE=false.
+
+En Render solo se usa tests/fixtures/demos.json. Las rutas del panel y sus cargas devuelven 404. No configurar claves, PANEL_DIR ni disco. El panel funciona en desarrollo fuera de Render. Para la versión privada de producción fuera de Render se requiere además ENABLE_OWNER_PANEL=true y el almacenamiento descrito en la guía.

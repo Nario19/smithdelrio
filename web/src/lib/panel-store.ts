@@ -1,4 +1,5 @@
 import "server-only";
+import { repositoryOnly } from "./site-mode";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join, isAbsolute } from "node:path";
@@ -13,7 +14,7 @@ const keyFile = join(dir,"owner.key");
 const dataFile = join(dir,"projects.json");
 export const sessionName = "smith-owner";
 export function enabled() {
-  return isAbsolute(dir) && existsSync(keyFile);
+  return !repositoryOnly() && isAbsolute(dir) && existsSync(keyFile);
 }
 
 function sign(text:string) {

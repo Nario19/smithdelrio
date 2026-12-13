@@ -32,15 +32,12 @@ test("índice y acceso directo a fichas", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /Ver proyectos/ }).click();
   await expect(page.locator("#proyectos")).toBeInViewport();
-  if (process.env.TEST_DEV) {
-    await page.getByRole("link", { name: /Casa Patio/ }).click();
-    await page.waitForURL("**/proyectos/casa-patio"); await page.reload();
-    await expect(page.locator("h1")).toContainText("Casa Patio");
-    await page.getByRole("link", { name: /Volver a proyectos/ }).click();
-    await expect(page.locator("#proyectos")).toBeInViewport();
-  } else {
-    await expect(page.locator("#proyectos")).not.toContainText("Casa Patio");
-  }
+  await page.getByRole("link", { name: /Casa Patio/ }).click();
+  await page.waitForURL("**/proyectos/casa-patio"); await page.reload();
+  await expect(page.locator("h1")).toContainText("Casa Patio");
+  await page.getByRole("link", { name: /Volver a proyectos/ }).click();
+  await expect(page.locator("#proyectos")).toBeInViewport();
+
   const result = await page.goto("/proyectos/obra-inexistente"); expect(result?.status()).toBe(404);
   await expect(page.locator("h1")).toContainText("Página no encontrada");
 });

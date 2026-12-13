@@ -1,9 +1,10 @@
+import { repositoryOnly } from "@/lib/site-mode";
 import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/hero";
 import { ProjectIndex } from "@/components/project-index";
 
 export function generateMetadata() {
-  return pageMetadata("Smithdelrio | Arquitectura y estructuras", "Estudio de arquitectura contemporánea en Huancayo y Chachapoyas, Perú.", "/");
+  return pageMetadata("Smithdelrio | Arquitectura y estructuras", "Estudio de arquitectura contemporánea en Huancayo y Chachapoyas, Perú.", "/", undefined, !repositoryOnly());
 }
 
 export default function Home() {
