@@ -31,7 +31,8 @@ test("portada, modos, navegación y contacto", async ({ page }) => {
 
 test("índice y acceso directo a fichas", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Ver proyectos/ }).click();
+  await page.locator(".menu").click();
+  await page.locator("#nav").getByRole("link", { name: "Ciudad", exact: true }).click();
   await expect(page.locator("#proyectos")).toBeInViewport();
   await page.getByRole("link", { name: /Casa Patio/ }).click();
   await page.waitForURL("**/proyectos/casa-patio"); await page.reload();

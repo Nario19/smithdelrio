@@ -33,7 +33,8 @@ test("sin WebGL se conserva la portada y el enlace al portafolio",async({page})=
   await expect(page.locator("figcaption")).toContainText("3D no disponible");
   await page.locator(".hero .modes button").first().click();
   await expect(page.locator(".hero .elevation")).toBeVisible();
-  await page.getByRole("link",{name:/Ver proyectos/}).click();
+  await page.locator(".menu").click();
+  await page.locator("#nav").getByRole("link", { name: "Ciudad", exact: true }).click();
   await expect(page.locator("#proyectos")).toBeInViewport();
 });
 
