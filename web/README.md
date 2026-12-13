@@ -34,7 +34,7 @@ Consulta [acceso, almacenamiento y copias](../PLANIFICACION/PANEL.md). Abre /pan
 
 ## Maqueta interactiva
 
-Pulsa Explorar 3D para cargar la escena. Arrastra o utiliza los botones para girar. Plano, Maqueta y Materiales funcionan con el modelo y en la portada estática. La reproducción por niveles respeta la preferencia de movimiento reducido. La geometría de src/features/hero/model.ts es ilustrativa y no representa medidas verificadas.
+La escena 3D se carga y construye automáticamente al abrir la portada, con respaldo estático si WebGL no está disponible. Arrastra o utiliza los botones para girar. Plano, Maqueta y Materiales funcionan con el modelo y en la portada estática. La reproducción por niveles respeta la preferencia de movimiento reducido. La geometría de src/features/hero/model.ts es ilustrativa y no representa medidas verificadas.
 
 ## Indexación
 

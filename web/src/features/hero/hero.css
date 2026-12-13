@@ -1,14 +1,14 @@
-.hero-actions,.view-toggle,.model-actions {display:flex;align-items:center;flex-wrap:wrap}
-.hero-actions {gap:12px 24px;margin-top:30px}
+.hero-actions,.model-actions {display:flex;align-items:center;flex-wrap:wrap}
+.hero-actions {gap:12px 20px;margin-top:28px}
 .hero-actions .cta {margin:0}
-.view-toggle {font-size:16px;gap:8px;border-bottom:1px solid currentColor}
 .model-stage {position:absolute;inset:0;cursor:grab;background:radial-gradient(ellipse 45% 10% at 53% 85%,#4430212b,transparent)}
 .model-stage:active {cursor:grabbing}
-.model-actions {justify-content:center;gap:12px;font-size:14px}
-.model-actions button[aria-label] {font-size:24px;width:44px}
+.model-actions {justify-content:center;gap:8px;margin-top:10px;font-size:13px}
+.model-actions button {display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:1px solid #19181524;border-radius:999px;background:#ffffff73;color:var(--ink);font-size:13px;letter-spacing:.01em}
+.model-actions button:hover {background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.model-actions button[aria-label] {font-size:20px;width:44px;padding:0}
 .hero figure:has(.model-stage) {max-width:max(410px,calc((100svh - 240px)*1.14))}
 @media(max-width:767px){
-  .hero-actions {gap:10px 16px;margin-top:18px}
-  .view-toggle {font-size:14px}
+  .hero-actions {gap:10px 14px;margin-top:18px}
   .hero figure:has(.model-stage) {max-width:470px}
 }

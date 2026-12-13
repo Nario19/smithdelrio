@@ -4,15 +4,13 @@ test("portada, modos, navegación y contacto", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-PE");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cada metro tiene propósito.");
-  const image = page.getByRole("img", { name: /Maqueta conceptual/ });
-  await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".hero canvas")).toBeVisible({ timeout: 20000 });
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
   for (const name of ["Plano", "Maqueta", "Materiales"]) {
     const button = page.locator(".hero").getByRole("button", { name: new RegExp(name) });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".hero [aria-pressed=true]")).toHaveCount(1);
-    if (name === "Plano") await expect(page.locator(".hero").getByRole("img", { name: /Alzado/ })).toBeVisible();
   }
   if (await page.locator(".menu").isVisible()) {
     await page.locator(".menu").click();

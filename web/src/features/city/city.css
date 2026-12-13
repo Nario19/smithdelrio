@@ -26,11 +26,13 @@
 .city-info h3 {font-size:clamp(32px,3.1vw,62px);line-height:1.04;margin:18px 0}
 .city-info p {margin-bottom:22px;max-width:38ch}
 .city-info small,.city-index small,.pager span {font:13px monospace;text-transform:uppercase;letter-spacing:.05em}
-.pager {margin-top:36px;border-top:1px solid var(--line)}
-.pager button {font-size:28px;width:48px}
-.city-index {justify-content:start;column-gap:28px;row-gap:0;border-top:1px solid var(--line)}
-.city-index button {padding:12px 0;border-bottom:2px solid transparent}
-.city-index [aria-pressed=true] {border-color:currentColor;color:#973615}
+.pager {margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
+.pager button {display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #1918152e;border-radius:999px;font-size:18px;background:transparent}
+.pager button:hover {background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.city-index {justify-content:start;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.city-index button {padding:0 16px;border:1px solid #1918151f;border-radius:999px;font-size:14px;background:transparent}
+.city-index button:hover {border-color:#19181555;color:var(--ink)}
+.city-index [aria-pressed=true] {border-color:var(--accent);background:#b64c2814;color:#7d2a0e}
 .city-index small {margin-right:6px}
 @media(max-width:767px){
   .plot circle {r:24px}

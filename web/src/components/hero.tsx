@@ -34,29 +34,25 @@ export function Hero() {
     return ()=>media.removeEventListener("change",update);
   },[]);
 
-  function toggle(){
-    if(active){setState("off");return;}
+  useEffect(()=>{
     const context = document.createElement("canvas").getContext("webgl2");
-    if(!context){fail();return;}
+    if(!context){
+      const id = requestAnimationFrame(fail);
+      return ()=>cancelAnimationFrame(id);
+    }
     context.getExtension("WEBGL_lose_context")?.loseContext();
-    setAngle(0);
-    setState("loading");
-  }
+    const id = requestAnimationFrame(()=>setState("loading"));
+    return ()=>cancelAnimationFrame(id);
+  },[fail]);
 
   return (
     <section className="hero wrap" aria-label="Portada">
       <div className="intro">
         <p className="eyebrow">Arquitectura y estructuras</p>
         <h1>Cada metro<br /> tiene propósito<span>.</span></h1>
-        <p>Huancayo · Chachapoyas, Perú</p>
+        <p className="location">Huancayo · Chachapoyas, Perú</p>
         <div className="hero-actions">
-          <a className="cta" href="#proyectos">Ver proyectos&emsp;↗</a>
-          <button onClick={toggle} aria-controls="hero-scene" className="view-toggle">
-            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="1.4" fill="none" aria-hidden="true">
-              <path d="M12 1 22 6.5V18L12 23 2 18V6.5ZM2 6.5 12 12 22 6.5M12 12V23"/>
-            </svg>
-            {active?"Volver a imagen":"Explorar 3D"}
-          </button>
+          <a className="cta" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure>
