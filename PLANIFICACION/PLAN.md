@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 03.1 · **Bloqueos actuales** ninguno para iniciar la aplicación.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 04.1 · **Bloqueos actuales** revisión de rama pendiente antes de integrar en main.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -75,14 +75,14 @@ git log -1 --oneline
 
 ## 03 · Crear e iniciar la aplicación
 
-- [ ] 03.1 Desde la raíz crear una rama. Verificar que web no exista. Si ya contiene package.json, revisar el trabajo existente y usar `npm.cmd ci` dentro de web cuando tenga lockfile. No repetir el generador.
+- [x] 03.1 Desde la raíz crear una rama. Verificar que web no exista. Si ya contiene package.json, revisar el trabajo existente y usar `npm.cmd ci` dentro de web cuando tenga lockfile. No repetir el generador.
 
 ~~~powershell
 git switch -c feat/base-web
 Test-Path .\web
 ~~~
 
-- [ ] 03.2 Para un directorio nuevo ejecutar el [generador de Next.js](https://nextjs.org/docs/app/api-reference/cli/create-next-app). Evitar un segundo repositorio Git.
+- [x] 03.2 Para un directorio nuevo ejecutar el [generador de Next.js](https://nextjs.org/docs/app/api-reference/cli/create-next-app). Evitar un segundo repositorio Git.
 
 ~~~powershell
 npx.cmd create-next-app@latest web --ts --tailwind --eslint --app --src-dir --use-npm --disable-git --import-alias "@/*" --yes
@@ -92,12 +92,12 @@ npm.cmd run
 npm.cmd run dev
 ~~~
 
-- [ ] 03.3 Abrir la URL indicada, normalmente http://localhost:3000. Verificar que la plantilla carga, detener con Ctrl+C y comprobar que index.html en la raíz sigue intacto. Revisar cualquier AGENTS.md generado dentro de web.
-- [ ] 03.4 En web instalar validación y herramientas de prueba. Reservar las dependencias 3D para 08.
+- [x] 03.3 Abrir la URL indicada, normalmente http://localhost:3000. Verificar que la plantilla carga, detener con Ctrl+C y comprobar que index.html en la raíz sigue intacto. Revisar cualquier AGENTS.md generado dentro de web.
+- [x] 03.4 En web instalar validación y herramientas de prueba. Reservar las dependencias 3D para 08.
 
 ~~~powershell
 npm.cmd install zod
-npm.cmd install -D vitest @playwright/test
+npm.cmd install -D @types/node@24 vitest @playwright/test
 npx.cmd playwright install chromium
 npm.cmd pkg set "scripts.typecheck=tsc --noEmit" "scripts.test=vitest run" "scripts.test:e2e=playwright test" "scripts.lint=eslint ."
 npm.cmd run lint
@@ -105,8 +105,8 @@ npm.cmd run typecheck
 npm.cmd run build
 ~~~
 
-- [ ] 03.5 Verificar TypeScript estricto, alias @/*, Tailwind y package-lock.json. Documentar en web/README.md versiones resueltas y comandos. Configurar Vitest para tests/unit y Playwright para tests/e2e, sin mezclar suites. Ejecutar las suites cuando tengan casos.
-- [ ] 03.6 Guardar la base con el flujo siguiente. Repetirlo para cada entrega funcional, cambiando rama y mensaje. Revisar los archivos nuevos antes de añadirlos.
+- [x] 03.5 Verificar TypeScript estricto, alias @/*, Tailwind y package-lock.json. Documentar en web/README.md versiones resueltas y comandos. Configurar Vitest para tests/unit y Playwright para tests/e2e, sin mezclar suites. Ejecutar las suites cuando tengan casos.
+- [x] 03.6 Guardar la base con el flujo siguiente. Repetirlo para cada entrega funcional, cambiando rama y mensaje. Revisar los archivos nuevos antes de añadirlos.
 
 ~~~powershell
 Set-Location C:\nario.dev\smithdelrio
@@ -232,3 +232,4 @@ npx.cmd vercel deploy --prod
 | 2026-12-13 | 00.3 | HTML y documentación presentes. Git todavía sin inicializar. | 01.1 Verificar carpeta e identidad local. |
 | 2026-12-13 | 01.4 | main, commit 041ee39 y etiqueta mvp-html verificada. | 02.1 Confirmar propietario del remoto o seguir localmente con 03.1. |
 | 2026-12-13 | 02.3 | origin/main y mvp-html verificados en GitHub. | 03.1 Crear rama feat/base-web. |
+| 2026-12-13 | 03.6 | feat/base-web. Lint, tipos, Vitest, build y Playwright verificados. Reinstalar con npm ci según [README](../web/README.md). | Revisar rama antes de fusionar y preparar inventario 04.1. |
