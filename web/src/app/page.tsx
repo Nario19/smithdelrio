@@ -2,28 +2,92 @@ import { repositoryOnly } from "@/lib/site-mode";
 import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/hero";
 import { ProjectIndex } from "@/components/project-index";
+import { BrochureArchive } from "@/components/brochure-archive";
+import { SectionRail } from "@/components/section-rail";
+import { Reveal } from "@/components/reveal";
+import { ArrowRight } from "@/components/icons";
+import { brochureProjects, studioInfo, totalAreaM2 } from "@/data/brochure";
 
 export function generateMetadata() {
-  return pageMetadata("Smithdelrio | Arquitectura y estructuras", "Estudio de arquitectura contemporánea en Huancayo y Chachapoyas, Perú.", "/", undefined, !repositoryOnly());
+  return pageMetadata(
+    "Smithdelrio | Estudio de Arquitectura y Proyectos Urbanos",
+    "Estudio de arquitectura contemporánea, diseño estructural y ejecución de obras en Huancayo y Chachapoyas, Perú.",
+    "/",
+    undefined,
+    !repositoryOnly()
+  );
 }
 
 export default function Home() {
   return (
     <main id="contenido" tabIndex={-1}>
+      <SectionRail />
       <Hero />
-      <ProjectIndex />
-      <section id="estudio" className="wrap block-section">
-        <p className="eyebrow">02&emsp;Estudio</p>
-        <h2>Dos ciudades.<br/>Un estudio<span>.</span></h2>
-        <p className="lead">Desde Huancayo y Chachapoyas diseñamos espacios que combinan funcionalidad, estética y precisión técnica. Trabajamos la arquitectura y la estructura de cada proyecto en conjunto.</p>
+
+      <section id="manifiesto" className="statements wrap" aria-label="Trayectoria del estudio">
+        <Reveal className="statement-item">
+          <h2>{brochureProjects.length} proyectos residenciales, comerciales y de interiores entre 2023 y 2025</h2>
+          <a className="square-arrow" href="#portafolio" aria-label="Ver portafolio 2023 a 2025">
+            <ArrowRight size={20} />
+          </a>
+        </Reveal>
+        <hr className="statement-rule" />
+        <Reveal className="statement-item">
+          <h2>Más de {totalAreaM2.toLocaleString("es-PE")} m² proyectados en Huancayo, Junín y Chachapoyas</h2>
+          <a className="square-arrow" href="#proyectos" aria-label="Explorar ciudad interactiva de proyectos">
+            <ArrowRight size={20} />
+          </a>
+        </Reveal>
       </section>
+
+      <ProjectIndex />
+
+      <BrochureArchive />
+
+      <section id="estudio" className="wrap block-section">
+        <p className="eyebrow">03&emsp;Estudio</p>
+        <h2>Dos ciudades.<br />Un estudio<span>.</span></h2>
+        <div className="studio-pillars">
+          <Reveal className="pillar">
+            <h3>Misión</h3>
+            <p>{studioInfo.mission}</p>
+          </Reveal>
+          <Reveal className="pillar">
+            <h3>Visión</h3>
+            <p>{studioInfo.vision}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="equipo" className="wrap block-section">
+        <p className="eyebrow">04&emsp;Equipo de trabajo</p>
+        <h2>Arquitectura y<br />precisión técnica<span>.</span></h2>
+        <div className="team-grid">
+          {studioInfo.team.map(member => (
+            <Reveal key={member.name} className="team-card">
+              <h3>{member.name}</h3>
+              <p className="team-role">{member.role}</p>
+              <p className="team-bio">{member.bio}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       <section id="servicios" className="wrap block-section">
-        <p className="eyebrow">03&emsp;Servicios</p>
+        <p className="eyebrow">05&emsp;Servicios</p>
         <h2>Qué hacemos<span>.</span></h2>
         <ul className="services">
-          <li>Arquitectura contemporánea</li>
-          <li>Diseño estructural</li>
-          <li>Proyectos urbanos</li>
+          {studioInfo.services.map(service => (
+            <li key={service.number}>
+              <div className="service-row">
+                <span className="service-num">{service.number}</span>
+                <div>
+                  <strong>{service.title}</strong>
+                  <p>{service.detail}</p>
+                </div>
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
     </main>

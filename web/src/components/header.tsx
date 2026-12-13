@@ -12,13 +12,8 @@ export function Header() {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onResize = () => {
-      if (window.innerWidth >= 768) setOpen(false);
-    };
-    window.addEventListener("resize", onResize);
     return () => {
       document.body.style.overflow = prev;
-      window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
@@ -39,12 +34,23 @@ export function Header() {
           </svg>
           <span>SMITHDELRIO</span>
         </Link>
+
         <nav id="nav" aria-label="Principal" className={open ? "open" : ""} onClick={() => setOpen(false)}>
-          <Link href="/#proyectos">Proyectos</Link>
-          <Link href="/#estudio">Estudio</Link>
-          <Link href="/#servicios">Servicios</Link>
-          <span className="nav-meta" aria-hidden="true">Huancayo · Chachapoyas, Perú</span>
+          <div className="nav-inner wrap">
+            <div className="nav-links">
+              <Link href="/#proyectos"><small>01</small> Ciudad de proyectos</Link>
+              <Link href="/#portafolio"><small>02</small> Portafolio 2023–2025</Link>
+              <Link href="/#estudio"><small>03</small> Estudio</Link>
+              <Link href="/#equipo"><small>04</small> Equipo</Link>
+              <Link href="/#servicios"><small>05</small> Servicios</Link>
+            </div>
+            <div className="nav-meta">
+              <p>Estudio de arquitectura y proyectos urbanos</p>
+              <p>Huancayo · Chachapoyas, Perú</p>
+            </div>
+          </div>
         </nav>
+
         <div className="mast-actions">
           <Link className="contact" href="/#contacto" onClick={() => setOpen(false)}>
             Contacto <ArrowUpRight size={15} />
@@ -59,6 +65,7 @@ export function Header() {
             onClick={() => setOpen(v => !v)}
           >
             <span className="burger" aria-hidden="true">
+              <span />
               <span />
               <span />
             </span>

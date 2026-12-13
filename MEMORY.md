@@ -17,6 +17,7 @@ Registro de decisiones del usuario. Fecha de registro inicial 13 de diciembre de
 | D11 · 2026-12-13 | Render mostrará exclusivamente ejemplos del repositorio, sin altas, ediciones ni cargas. | Rama mvp-render. D09 se conserva para la versión privada fuera de Render. |
 | D12 · 2026-12-13 | La maqueta 3D de portada se construye automáticamente al cargar, sin botón «Explorar 3D», con barra de navegación y botones más minimalistas y modernos conservando la identidad visual. | Ajustados portada, cabecera, controles y pruebas de navegador en web/. |
 | D13 · 2026-12-13 | Nunca utilizar emojis en la web ni en futuros cambios; usar solo iconos vectoriales SVG profesionales, con diseño responsive y menú hamburguesa desplegable estilo Apple en móvil. | Regla permanente añadida en [AGENTS.md](AGENTS.md), iconos centralizados en `web/src/components/icons.tsx` y cabecera móvil tipo Apple en `header.tsx` y `globals.css`. |
+| D14 · 2026-12-13 | Adoptar dirección editorial estilo MVRDV con animación inicial del titular en portada, hamburguesa escalonada de tres barras, guía vertical de puntos/cuadros por sección, animaciones al desplazarse e información oficial extraída de `BROCHURE SMITH DEL RIO.pdf`. | Tipografía condensada (`Barlow Condensed` + `Inter`), riel lateral de secciones, bloques editoriales de cifras y catálogo oficial 2023–2025, misión, visión, equipo y servicios en `web/src/data/brochure.ts`. |
 
 ## Pendiente de decisión
 
