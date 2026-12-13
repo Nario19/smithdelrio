@@ -4,6 +4,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
 import { viewLabels, viewMode } from "@/lib/view-mode";
+import { ArrowDown, ArrowUpRight, RefreshCw, RotateCcw, RotateCw } from "./icons";
 import { Elevation } from "./elevation";
 import "@/features/hero/hero.css";
 
@@ -52,7 +53,7 @@ export function Hero() {
         <h1>Cada metro<br /> tiene propósito<span>.</span></h1>
         <p className="location">Huancayo · Chachapoyas, Perú</p>
         <div className="hero-actions">
-          <a className="cta" href="#proyectos">Ver proyectos <span aria-hidden="true">↗</span></a>
+          <a className="cta" href="#proyectos">Ver proyectos <ArrowUpRight size={17} /></a>
         </div>
       </div>
       <figure>
@@ -75,13 +76,13 @@ export function Hero() {
           active ? "Modelo aproximado · Arrastra para girar" : "Vista conceptual"+(mode!=="plan"?" · Medidas ilustrativas":"")}
         </figcaption>
         {state==="ready" && <div className="model-actions">
-          <button aria-label="Girar a la izquierda" onClick={()=>setAngle(a=>a-.28)}>↶</button>
-          {!reduced && <button onClick={()=>setReplay(r=>r+1)}>Repetir construcción</button>}
-          <button aria-label="Girar a la derecha" onClick={()=>setAngle(a=>a+.28)}>↷</button>
+          <button aria-label="Girar a la izquierda" onClick={()=>setAngle(a=>a-.28)}><RotateCcw size={17} /></button>
+          {!reduced && <button onClick={()=>setReplay(r=>r+1)}><RefreshCw size={14} /> Repetir construcción</button>}
+          <button aria-label="Girar a la derecha" onClick={()=>setAngle(a=>a+.28)}><RotateCw size={17} /></button>
         </div>}
       </figure>
       <div className="hero-foot">
-        <a href="#proyectos">↓&emsp;Desliza para explorar</a>
+        <a className="inline-link" href="#proyectos"><ArrowDown size={15} /> Desliza para explorar</a>
         <div className="modes" role="group" aria-label="Vista de portada">
           {viewMode.options.map((key,i) => (
             <button key={key} aria-pressed={mode===key} onClick={()=>setMode(key)}>

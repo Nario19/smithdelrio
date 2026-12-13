@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
+import { ArrowUp, ArrowUpRight } from "@/components/icons";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,9 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="addresses">
               <address><strong>Huancayo</strong>Psje. Manuel Scorza 118, Chilca</address>
               <address><strong>Chachapoyas</strong>Jr. Triunfo 225, Amazonas</address>
-              <div><a href="mailto:smithdelrio@gmail.com">smithdelrio@gmail.com ↗</a><br/>
-                <a href="tel:+51999999159">+51 999 999 159 ↗</a></div>
-              <a href="#nav-top">Volver arriba ↑</a>
+              <div className="footer-links">
+                <a className="inline-link" href="mailto:smithdelrio@gmail.com">smithdelrio@gmail.com <ArrowUpRight size={15} /></a>
+                <a className="inline-link" href="tel:+51999999159">+51 999 999 159 <ArrowUpRight size={15} /></a>
+              </div>
+              <a className="inline-link" href="#nav-top">Volver arriba <ArrowUp size={15} /></a>
             </div>
           </div>
         </footer>

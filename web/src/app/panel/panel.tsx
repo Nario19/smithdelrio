@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUpRight, Plus } from "@/components/icons";
 import { City } from "@/features/city/city";
 import { publishedProjects, type Project } from "@/lib/catalog";
 import { editCatalog, newDraft, slugify } from "@/lib/editor";
@@ -95,12 +96,12 @@ export function Panel({initial}:{initial:Snapshot|null}) {
     <fieldset disabled={busy}>
       {!item ? <>
         <div className="editor-actions">
-          <button className="cta" onClick={()=>{setItem(newDraft(rows));setOnlyPublic(false);setMessage("");}}>Nueva obra +</button>
-          <a href="/#proyectos" target="_blank" rel="noopener">Ver sitio ↗</a>
+          <button className="cta" onClick={()=>{setItem(newDraft(rows));setOnlyPublic(false);setMessage("");}}>Nueva obra <Plus size={16} /></button>
+          <a className="inline-link" href="/#proyectos" target="_blank" rel="noopener">Ver sitio <ArrowUpRight size={14} /></a>
           <button onClick={()=>void run(async()=>{await request({action:"logout"});window.location.replace("/panel");})}>Cerrar sesión</button>
         </div>
           {rows.map(row=><button key={row.id} className="edit-row" onClick={()=>{setOnlyPublic(false);setItem(row);setMessage("");}}>
-            <strong>{row.title}</strong><span>{states[row.status]} · Editar ↗</span>
+            <strong>{row.title}</strong><span className="inline-link">{states[row.status]} · Editar <ArrowUpRight size={14} /></span>
           </button>)}
         </> : <form onSubmit={event=>{
           event.preventDefault();

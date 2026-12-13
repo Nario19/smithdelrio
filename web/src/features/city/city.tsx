@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/catalog";
 import { viewLabels, viewMode } from "@/lib/view-mode";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { cityLayout, numberLabel, selectionIndex } from "./geometry";
 import { Building, Parcel } from "./building";
 import "./city.css";
@@ -31,7 +32,7 @@ export function City({projects,previewId}:{projects:Project[];previewId?:string}
     return () => observer.disconnect();
   }, [centerX,centerY]);
 
-  if (!layout) return <a className="contact" href="#contacto">Solicita nuestro portafolio ↗</a>;
+  if (!layout) return <a className="contact" href="#contacto">Solicita nuestro portafolio <ArrowUpRight size={15} /></a>;
   const {buildings,left,top,width,height} = layout;
   const current = projects[index];
 
@@ -78,12 +79,12 @@ export function City({projects,previewId}:{projects:Project[];previewId?:string}
           <small>{current.status==="demo" ? "Ejemplo conceptual" : current.status==="draft" ? "Borrador" : "Proyecto del estudio"}</small>
           <h3>{current.title}</h3>
           <p>{current.text}</p>
-          {previewId !== undefined ? <small>Parcela ({current.plot.x}, {current.plot.y})</small> : <Link href={`/proyectos/${current.slug}`} className="contact" aria-label={`Ver ficha de ${current.title}`}>Ver ficha ↗</Link>}
+          {previewId !== undefined ? <small>Parcela ({current.plot.x}, {current.plot.y})</small> : <Link href={`/proyectos/${current.slug}`} className="contact" aria-label={`Ver ficha de ${current.title}`}>Ver ficha <ArrowUpRight size={15} /></Link>}
         </div>
         {projects.length>1 && <div className="pager">
-          <button aria-label="Proyecto anterior" onClick={()=>select(index-1)}>←</button>
+          <button aria-label="Proyecto anterior" onClick={()=>select(index-1)}><ArrowLeft size={17} /></button>
           <span>{numberLabel(index+1)} / {numberLabel(projects.length)}</span>
-          <button aria-label="Proyecto siguiente" onClick={()=>select(index+1)}>→</button>
+          <button aria-label="Proyecto siguiente" onClick={()=>select(index+1)}><ArrowRight size={17} /></button>
         </div>}
       </div>
     </div>

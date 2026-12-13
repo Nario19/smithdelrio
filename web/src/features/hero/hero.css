@@ -4,7 +4,7 @@
 .model-stage {position:absolute;inset:0;cursor:grab;background:radial-gradient(ellipse 45% 10% at 53% 85%,#4430212b,transparent)}
 .model-stage:active {cursor:grabbing}
 .model-actions {justify-content:center;gap:8px;margin-top:10px;font-size:13px}
-.model-actions button {display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:1px solid #19181524;border-radius:999px;background:#ffffff73;color:var(--ink);font-size:13px;letter-spacing:.01em}
+.model-actions button {display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;border:1px solid #19181524;border-radius:999px;background:#ffffff73;color:var(--ink);font-size:13px;letter-spacing:.01em}
 .model-actions button:hover {background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .model-actions button[aria-label] {font-size:20px;width:44px;padding:0}
 .hero figure:has(.model-stage) {max-width:max(410px,calc((100svh - 240px)*1.14))}
