@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 01.1 · **Bloqueos actuales** ninguno para empezar en local.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 02.1 · **Bloqueos actuales** falta definir la cuenta de GitHub para el remoto.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -10,11 +10,11 @@ Marca cada casilla solo al verificar el resultado. Actualiza el próximo paso al
 
 - [x] 00.1 MVP de referencia disponible en [index.html](../index.html).
 - [x] 00.2 Documentación inicial, memoria y procedimientos creados.
-- [x] 00.3 Git, Node y npm detectados. La carpeta aún no es un repositorio Git.
+- [x] 00.3 Git, Node y npm detectados. Repositorio local inicializado en la fase 01.
 
 ## 01 · Preparar el equipo y el repositorio local
 
-- [ ] 01.1 Abrir la raíz y confirmar ubicación, versiones e identidad de Git.
+- [x] 01.1 Abrir la raíz y confirmar ubicación, versiones e identidad de Git.
 
 ~~~powershell
 Set-Location C:\nario.dev\smithdelrio
@@ -29,8 +29,8 @@ git rev-parse --show-toplevel
 
 Si falta una herramienta, instalar Git para Windows y Node.js 24 con npm según el [stack](STACK_TECNOLOGICO.md), reabrir PowerShell y repetir. El último comando puede indicar que aún no hay repositorio. Si devuelve una raíz existente, identificarla antes de inicializar.
 
-- [ ] 01.2 Solo si no hay repositorio, ejecutar `git init -b main`. Si falta identidad, definirla localmente con `git config user.name "<nombre>"` y `git config user.email "<correo-de-commits>"`.
-- [ ] 01.3 Crear o ampliar .gitignore en la raíz con estas reglas. Preservar reglas existentes.
+- [x] 01.2 Solo si no hay repositorio, ejecutar `git init -b main`. Si falta identidad, definirla localmente con `git config user.name "<nombre>"` y `git config user.email "<correo-de-commits>"`.
+- [x] 01.3 Crear o ampliar .gitignore en la raíz con estas reglas. Preservar reglas existentes.
 
 ~~~gitignore
 node_modules/
@@ -45,7 +45,7 @@ test-results/
 *.log
 ~~~
 
-- [ ] 01.4 Revisar derechos del prototipo y archivos internos. Preparar el primer commit sin credenciales ni originales privados. Revisar la lista antes de confirmar.
+- [x] 01.4 Revisar derechos del prototipo y archivos internos. Preparar el primer commit sin credenciales ni originales privados. Revisar la lista antes de confirmar.
 
 ~~~powershell
 git status --short
@@ -230,3 +230,4 @@ npx.cmd vercel deploy --prod
 | Fecha | Último paso | Evidencia | Siguiente acción |
 | --- | --- | --- | --- |
 | 2026-12-13 | 00.3 | HTML y documentación presentes. Git todavía sin inicializar. | 01.1 Verificar carpeta e identidad local. |
+| 2026-12-13 | 01.4 | main, commit 041ee39 y etiqueta mvp-html verificada. | 02.1 Confirmar propietario del remoto o seguir localmente con 03.1. |
