@@ -1,0 +1,21 @@
+# Memoria de decisiones de Smithdelrio
+
+Registro de decisiones del usuario. Fecha de registro inicial 13 de diciembre de 2026. Los identificadores permanecen estables.
+
+| ID | Decisión vigente | Consecuencia |
+| --- | --- | --- |
+| D01 | El estudio se presenta como especialista en arquitectura contemporánea y estructuras en Huancayo y Chachapoyas. | Conservar identidad, sedes y mensaje «Cada metro tiene propósito». |
+| D02 | Empezar con las imágenes disponibles y permitir edificios de ejemplo. | Identificar ejemplos y tratar reconstrucciones como aproximaciones. |
+| D03 | Validar primero un MVP en HTML. El usuario dio el visto bueno a la portada. | Mantener la referencia visual clara, tipografía negra y acento terracota. |
+| D04 | La sección Proyectos será una ciudad que crece al añadir obras. | Cada alta genera un edificio seleccionable y una entrada en el índice. |
+| D05 | Mantener Plano, Maqueta y Materiales. | Preservar las tres vistas al evolucionar la experiencia. |
+| D06 | Documentar el contexto, el desarrollo por fases, las reglas, decisiones y tareas repetidas. | Mantener esta memoria desde [AGENTS.md](AGENTS.md). |
+| D07 · 2026-12-13 | Mantener el [stack tecnológico](PLANIFICACION/STACK_TECNOLOGICO.md) separado del [plan](PLANIFICACION/PLAN.md) y documentar cada paso desde Git hasta el despliegue. | Registrar el avance y el siguiente paso para poder retomar el trabajo. |
+
+## Pendiente de decisión
+
+La intención de incorporar animaciones 3D está confirmada. Quedan abiertos la tecnología final, el alcance del 3D en tiempo real, el mecanismo de edición, el alojamiento y el material autorizado para publicar. Las propuestas del [plan](PLANIFICACION/PLAN.md) siguen en evaluación.
+
+## Cómo actualizar
+
+Añade una entrada con ID, fecha, decisión explícita, motivo si consta, consecuencia y archivos afectados. Si reemplaza otra, marca la anterior como sustituida e indica ambos ID. Mantén las propuestas fuera del registro de decisiones vigentes. Evita transcripciones, datos personales innecesarios y secretos.

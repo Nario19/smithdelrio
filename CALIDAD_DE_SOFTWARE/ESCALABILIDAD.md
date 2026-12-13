@@ -1,0 +1,28 @@
+# Crecimiento del catálogo y rendimiento
+
+## Del prototipo al catálogo estable
+
+Hoy projects contiene title, floors, color, text y demo opcional. La cuadrícula usa la raíz cuadrada del total redondeada hacia arriba. Al pasar de cuatro a cinco entradas pueden cambiar las posiciones. El índice del arreglo tampoco identifica una obra de forma permanente.
+
+Modelo recomendado para la siguiente fase, además de los campos visibles actuales:
+
+| Campo | Regla |
+| --- | --- |
+| id | Único e inmutable, independiente del título y el orden. |
+| slug | Ruta pública única. Redirigir rutas antiguas si cambia. |
+| plot | Par de coordenadas enteras persistentes. Evitar parcelas duplicadas. |
+| status | draft, demo o published. La salida pública solo incluye published. |
+| assets | Recursos con dimensiones, texto alternativo y procedencia. Guardar permisos internamente. |
+
+Asignar la siguiente parcela libre al crear una obra. Guardarla junto con su ID. Calcular el encuadre a partir de los límites de las parcelas y alturas. Al ordenar o filtrar, preservar selección por ID. Si se retira la selección, elegir otra visible o mostrar el estado vacío.
+
+## Pruebas de crecimiento
+
+- 0 y 1 obras. Evitar divisiones por cero, ocultar controles que no tengan destino y ofrecer contacto.
+- 4 a 5. Comparar las coordenadas de las cuatro existentes antes y después del alta.
+- 10, 25 y 50. Revisar edificios ocultos, etiquetas, acceso táctil y tiempo hasta la primera selección. Si disminuye la legibilidad, probar zoom, agrupación por manzanas y búsqueda por nombre.
+- Si se añade 3D, diferir su descarga, compartir geometrías y materiales repetidos, detener el renderizado fuera de pantalla y liberar recursos al desmontar.
+
+## Medición
+
+Tomar una referencia antes de optimizar. Registrar dispositivo, navegador, tamaño de catálogo, transferencia inicial y tiempo de interacción. Repetir tres veces en las mismas condiciones y comparar la mediana. Investigar regresiones antes de ampliar la escena. Mantener una alternativa HTML usable sin WebGL.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agregar proyecto"
+  short_description: "Integrar un edificio en la ciudad de Smithdelrio"
+  default_prompt: "Usa $agregar-proyecto para incorporar un edificio al catálogo de Smithdelrio."

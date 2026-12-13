@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revisar ciudad"
+  short_description: "Probar la ciudad y los tres modos de visualización"
+  default_prompt: "Usa $revisar-ciudad para comprobar la navegación y las vistas de Smithdelrio."
