@@ -1,6 +1,6 @@
-﻿import { defineConfig } from "@playwright/test";
+import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3197";
+const baseURL = process.env.TEST_DEV ? "http://localhost:3000" : "http://127.0.0.1:3197";
 export default defineConfig({
   testDir: "./tests/e2e",
   use: { baseURL },
@@ -8,6 +8,6 @@ export default defineConfig({
     { name: "movil", use: { viewport: { width: 375, height: 812 } } },
     { name: "escritorio", use: { viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: { command: "npm run " + (process.env.TEST_DEV ? "dev" : "start") + " -- --hostname 127.0.0.1 --port 3197", url: baseURL },
+  webServer: process.env.TEST_DEV ? { command: "npm run dev -- --port 3000", url: baseURL, reuseExistingServer: true } : { command: "npm run start -- --hostname 127.0.0.1 --port 3197", url: baseURL },
 });
 

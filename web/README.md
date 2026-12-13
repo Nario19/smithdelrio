@@ -1,6 +1,6 @@
-﻿# Smithdelrio · aplicación web
+# Smithdelrio · aplicación web
 
-Base de Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.3 y Zod 4.6.7. La portada provisional usa la imagen conceptual del [MVP](../index.html). Las medidas son ilustrativas. La ciudad y los controles siguen en el MVP.
+Base de Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.3 y Zod 4.6.7. La portada provisional usa la imagen conceptual del [MVP](../index.html). Las medidas son ilustrativas. La portada ofrece Plano, Maqueta y Materiales. La ciudad interactiva sigue en el MVP. En desarrollo, si el catálogo publicado está vacío, se muestran Casa Patio y Torre Jardín en /#proyectos. Producción solo muestra obras publicadas.
 
 ## Desarrollo
 
@@ -24,6 +24,6 @@ npm.cmd run build
 npm.cmd run test:e2e
 ~~~
 
-ESLint 10 usa los plugins directos de Next y TypeScript. Vitest 5 ejecuta tests/unit y Playwright 1.66 abre Chromium a 375 y 1440 px en el puerto 3197. Para probar desarrollo en lugar de la compilación, definir `$env:TEST_DEV='1'` antes del último comando y ejecutar `Remove-Item Env:TEST_DEV` al terminar. Para servir la compilación manualmente, usar `npm.cmd run start`.
+ESLint 10 usa los plugins directos de Next y TypeScript. Vitest 5 ejecuta tests/unit y Playwright 1.66 abre Chromium a 375 y 1440 px en el puerto 3197. Para probar desarrollo en el puerto 3000 (reutiliza el servidor activo) en lugar de la compilación, definir `$env:TEST_DEV='1'` antes del último comando y ejecutar `Remove-Item Env:TEST_DEV` al terminar. Para servir la compilación manualmente, usar `npm.cmd run start`.
 
 Consultar [plan](../PLANIFICACION/PLAN.md) antes de ampliar el catálogo.

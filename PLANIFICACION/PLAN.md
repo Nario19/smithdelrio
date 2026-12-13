@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 05.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño..
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 06.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -132,10 +132,10 @@ Abrir una solicitud de cambios hacia main, revisar y fusionar. Tras la fusión, 
 
 ## 05 · Construir la web base
 
-- [ ] 05.1 Definir idioma, variables de color, tipografía, márgenes, foco y puntos de adaptación. Comparar contra el HTML inicial.
-- [ ] 05.2 Implementar cabecera, navegación móvil, portada «Cada metro tiene propósito» y enlace a Proyectos. Separar controles de cada escena.
-- [ ] 05.3 Crear índice de proyectos y ruta /proyectos/[slug] con ficha, galería, regreso al índice y página 404. Probar enlaces directos tras recargar.
-- [ ] 05.4 Completar Estudio, Servicios, sedes, teléfono y correo. Probar anclas y destinos sin enviar mensajes ni realizar llamadas.
+- [x] 05.1 Definir idioma, variables de color, tipografía, márgenes, foco y puntos de adaptación. Comparar contra el HTML inicial.
+- [x] 05.2 Implementar cabecera, navegación móvil, portada «Cada metro tiene propósito» y enlace a Proyectos. Separar controles de cada escena.
+- [x] 05.3 Crear índice de proyectos y ruta /proyectos/[slug] con ficha, galería, regreso al índice y página 404. Probar enlaces directos tras recargar.
+- [x] 05.4 Completar Estudio, Servicios, sedes, teléfono y correo. Probar anclas y destinos sin enviar mensajes ni realizar llamadas.
 
 **Salida** El recorrido portada → proyecto → contacto funciona con teclado y en móvil antes de cargar 3D.
 
@@ -236,3 +236,4 @@ npx.cmd vercel deploy --prod
 | 2026-12-13 | 02.3 | origin/main y mvp-html verificados en GitHub. | 03.1 Crear rama feat/base-web. |
 | 2026-12-13 | 03.6 | feat/base-web. Lint, tipos, Vitest, build y Playwright verificados. Reinstalar con npm ci según [README](../web/README.md). | Revisar rama antes de fusionar y preparar inventario 04.1. |
 | 2026-12-13 | 04.2 y 04.4 | feat/catalogo. 17 pruebas unitarias, 2 de navegador, compilación, tipos y lint correctos. | 05.1 manteniendo 04.1 y 04.3 abiertos. |
+| 2026-12-13 | 05.4 | feat/sitio. Portada, controles, fichas, 404 y contacto. Pruebas de móvil y escritorio en desarrollo y producción. | 06.1 Ciudad SVG. Siguen pendientes originales y permisos. |
