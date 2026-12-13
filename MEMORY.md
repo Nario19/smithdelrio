@@ -13,6 +13,7 @@ Registro de decisiones del usuario. Fecha de registro inicial 13 de diciembre de
 | D07 · 2026-12-13 | Mantener el [stack tecnológico](PLANIFICACION/STACK_TECNOLOGICO.md) separado del [plan](PLANIFICACION/PLAN.md) y documentar cada paso desde Git hasta el despliegue. | Registrar el avance y el siguiente paso para poder retomar el trabajo. |
 | D08 · 2026-12-13 | Publicar el historial completo existente en Nario19/smithdelrio con visibilidad pública. | Revisar que los futuros cambios sean aptos para publicación. |
 | D09 · 2026-12-13 | El dueño debe gestionar las obras y cargar archivos desde un panel sencillo. | [Panel](PLANIFICACION/PANEL.md) con edición, imágenes y publicación sin Git. |
+| D10 · 2026-12-13 | Aún no hay dominio definitivo. | La indexación queda desactivada hasta confirmar el dominio y autorizar el lanzamiento. |
 
 ## Pendiente de decisión
 

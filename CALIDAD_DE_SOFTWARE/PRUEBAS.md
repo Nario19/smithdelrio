@@ -14,3 +14,10 @@ Abrir [index.html](../index.html) en un navegador. El MVP no requiere compilaci�
 | P08 | En producción, desactivar WebGL y simular fallo de una imagen. | Índice, ficha y contacto disponibles. |
 
 Registrar caso, entorno, pasos, esperado, observado, evidencia y estado (aprobado, fallido, pendiente o no aplicable). Separar limitaciones conocidas del MVP y regresiones. Para el futuro código modular, automatizar primero validación de datos, asignación de parcelas y selección con pruebas unitarias. Cubrir el recorrido completo con Playwright.
+
+## Verificación de la fase 09
+
+- Entorno local Windows, Node 24.16.0, npm 11.13.0, Chromium de Playwright. Instalar con npm ci en una copia limpia de web sin .env, .next ni node_modules. Ejecutar npm audit --omit=dev, lint, typecheck, test y build.
+- Probar con npm run test:e2e -- --workers=2 y repetir con TEST_DEV=1. En producción ejecutar también npm run test:panel sobre los datos temporales de la configuración de Playwright.
+- Axe revisa la portada y la entrada del panel a 375 y 1440 px. La prueba de 768 px duplica el tamaño raíz del texto y comprueba desbordamiento. Las comprobaciones automáticas dejan pendientes el uso de un lector de pantalla real, zoom de navegador y dispositivos físicos.
+- En la prueba aislada del panel, el dominio reservado estudio.example solo se usa para verificar canonical, robots y altas y retiradas del sitemap. Confirmar el dominio real antes del lanzamiento.

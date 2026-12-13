@@ -2,7 +2,7 @@ name: Calidad de Smithdelrio
 on:
   pull_request:
   push:
-    branches: [main, feat/calidad]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

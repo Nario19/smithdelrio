@@ -35,3 +35,13 @@ Consulta [acceso, almacenamiento y copias](../PLANIFICACION/PANEL.md). Abre /pan
 ## Maqueta interactiva
 
 Pulsa Explorar 3D para cargar la escena. Arrastra o utiliza los botones para girar. Plano, Maqueta y Materiales funcionan con el modelo y en la portada estática. La reproducción por niveles respeta la preferencia de movimiento reducido. La geometría de src/features/hero/model.ts es ilustrativa y no representa medidas verificadas.
+
+## Indexación
+
+Sin configuración, las páginas llevan noindex, robots.txt bloquea el rastreo y sitemap.xml no contiene enlaces. Mantener estos valores en desarrollo y preproducción. El panel siempre lleva noindex.
+
+En el servidor definitivo configurar SITE_URL con el origen HTTPS confirmado, sin subruta, y activar INDEX_PUBLIC_SITE=true únicamente al aprobar el lanzamiento. Reiniciar el proceso y revisar página principal, imagen /social, metadatos de una obra pública, /robots.txt y /sitemap.xml. Las fichas en borrador no se incluyen.
+
+## Integración continua
+
+[GitHub Actions](../.github/workflows/ci.yml) usa Node 24 y Chromium. Ejecuta pruebas de acceso público con indexación desactivada y prueba el ciclo del panel con un origen de ejemplo y datos temporales. La ejecución no publica la web.

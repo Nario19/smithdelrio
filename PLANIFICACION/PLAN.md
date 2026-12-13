@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 09.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 10.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Elegir alojamiento para preproducción. Sin dominio confirmado, la indexación sigue desactivada.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -175,9 +175,9 @@ npm.cmd install -D @types/three
 
 ## 09 · Verificar calidad e integración continua
 
-- [ ] 09.1 Crear pruebas de navegación y accesibilidad según la [matriz](../CALIDAD_DE_SOFTWARE/PRUEBAS.md). Configurar Playwright con baseURL local y webServer que ejecute `npm.cmd run start` en Windows o `npm run start` en Linux después de compilar.
-- [ ] 09.2 Añadir títulos y descripciones únicos, imagen social, sitemap, robots y URL canónica del dominio confirmado. Verificar que las vistas previas y demos no se indexen.
-- [ ] 09.3 Ejecutar desde web con el servidor de desarrollo detenido. Revisar avisos de dependencias antes de cambiar versiones.
+- [x] 09.1 Crear pruebas de navegación y accesibilidad según la [matriz](../CALIDAD_DE_SOFTWARE/PRUEBAS.md). Configurar Playwright con baseURL local y webServer que ejecute `npm.cmd run start` en Windows o `npm run start` en Linux después de compilar.
+- [x] 09.2 Añadir títulos y descripciones únicos, imagen social, sitemap, robots y URL canónica condicional. Activar el dominio definitivo únicamente en 11.3. Verificar que las vistas previas y demos no se indexen.
+- [x] 09.3 Ejecutar desde web con el servidor de desarrollo detenido. Revisar avisos de dependencias antes de cambiar versiones.
 
 ~~~powershell
 npm.cmd ci
@@ -186,27 +186,20 @@ npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
 npm.cmd run test:e2e
+npm.cmd run test:panel
 npm.cmd audit --omit=dev
 ~~~
 
-- [ ] 09.4 Crear .github/workflows/ci.yml desde la raíz. Activar en solicitudes de cambio y actualizaciones de main. Configurar checkout, Node 24, caché con web/package-lock.json y directorio de ejecución web. En Linux usar npm y ejecutar `npx playwright install --with-deps chromium` antes de las pruebas de navegador.
-- [ ] 09.5 Comprobar una ejecución en GitHub. Corregir fallos y revisar [seguridad](../CALIDAD_DE_SOFTWARE/SEGURIDAD.md) y [entrega](../CALIDAD_DE_SOFTWARE/ENTREGA.md). Registrar commit y evidencia.
+- [x] 09.4 Crear .github/workflows/ci.yml desde la raíz. Activar en solicitudes de cambio y actualizaciones de main. Configurar checkout, Node 24, caché con web/package-lock.json y directorio de ejecución web. En Linux usar npm y ejecutar `npx playwright install --with-deps chromium` antes de las pruebas de navegador.
+- [x] 09.5 Comprobar una ejecución en GitHub. Corregir fallos y revisar [seguridad](../CALIDAD_DE_SOFTWARE/SEGURIDAD.md) y [entrega](../CALIDAD_DE_SOFTWARE/ENTREGA.md). Registrar commit y evidencia.
 
 ## 10 · Desplegar una vista previa
 
-**Requisito previo para 10 y 11.** Preparar una instancia Node con volumen persistente y PANEL_DIR separado por entorno, siguiendo [la guía](PANEL.md). Compilar y ejecutar npm run start con HTTPS en el proxy. Verificar que un reinicio conserva el catálogo. Los comandos de Vercel siguientes son una alternativa solo tras migrar los datos y archivos a servicios externos.
+**Requisito previo para 10 y 11.** Preparar una instancia Node con volumen persistente y PANEL_DIR separado por entorno, siguiendo [la guía](PANEL.md). Compilar y ejecutar npm run start con HTTPS en el proxy. Verificar que un reinicio conserva el catálogo. Para usar un alojamiento sin disco persistente habría que migrar antes los archivos y el catálogo.
 
-- [ ] 10.1 Con autorización para subir la aplicación, confirmar cuenta y equipo en Vercel. Trabajar desde web. Revisar qué archivos se enviarán. Configurar el proyecto con directorio raíz . relativo a web. Evitar conectar a la vez despliegues automáticos de Git.
-- [ ] 10.2 Autenticarse, enlazar el proyecto correcto y crear un [despliegue de prueba](https://vercel.com/docs/cli/deploy). Revisar antes de compartir cualquier URL.
-
-~~~powershell
-Set-Location C:\nario.dev\smithdelrio\web
-npx.cmd vercel login
-npx.cmd vercel link
-npx.cmd vercel deploy
-~~~
-
-- [ ] 10.3 Revisar permisos de acceso a la vista previa, versión de Node, variables por entorno y logs de compilación. Verificar que .vercel queda fuera de Git.
+- [ ] 10.1 Confirmar proveedor, presupuesto, cuenta y autorización para crear la vista previa. Seleccionar un servicio Node 24 con volumen privado persistente. Revisar el commit de la rama y la integración con main antes del lanzamiento.
+- [ ] 10.2 Elegir web como raíz, instalar con npm ci y compilar con npm run build. Montar un volumen exclusivo de pruebas. Asignar su ruta absoluta a PANEL_DIR. Usar INDEX_PUBLIC_SITE=false sin SITE_URL. Ejecutar npm run panel:setup en el servidor y guardar la clave de manera privada.
+- [ ] 10.3 Configurar npm run start con una sola instancia, HTTPS y controles del proxy. Limitar acceso a preproducción y comprobar que un reinicio conserva los archivos de una ficha de prueba.
 - [ ] 10.4 Probar desde la URL de vista previa en móvil y escritorio. Comprobar carga directa de fichas, filtros, imágenes, contacto y ausencia de datos internos. Registrar URL y commit en el seguimiento interno.
 
 ## 11 · Publicar y comprobar producción
@@ -218,16 +211,17 @@ npx.cmd vercel deploy
 git branch --show-current
 git status --short
 git rev-parse HEAD
-npx.cmd vercel deploy --prod
+npm.cmd ci
+npm.cmd run build
 ~~~
 
-- [ ] 11.3 Validar primero la URL de producción. En Vercel añadir el dominio autorizado y su variante www si aplica. Guardar los registros DNS actuales, aplicar únicamente los indicados por el proveedor y preservar correo y verificaciones existentes.
+- [ ] 11.3 Desplegar el commit aprobado en una instancia con volumen y clave de producción independientes. Configurar DNS y HTTPS sin alterar los registros de correo. Tras la aprobación, configurar SITE_URL e INDEX_PUBLIC_SITE=true, reiniciar y revisar canonical y sitemap.
 - [ ] 11.4 Verificar HTTPS, redirección al dominio principal, portada, fichas, página 404, mapa, contacto, robots y sitemap. Repetir desde una red móvil.
 - [ ] 11.5 Registrar versión publicada, dominio, fecha, responsable y resultado. Crear etiqueta de versión única en el commit desplegado y subirla al remoto autorizado.
 
 ## 12 · Recuperación y mantenimiento
 
-- [ ] 12.1 Ante un fallo crítico, detener nuevas publicaciones. Con autorización, restaurar la versión estable en Vercel o utilizar [vercel rollback](https://vercel.com/docs/cli/rollback) con el identificador del despliegue anterior. En el primer lanzamiento usar la alternativa preparada en 11.1.
+- [ ] 12.1 Ante un fallo crítico, detener escrituras, respaldar el volumen y restaurar la última versión autorizada compatible con el catálogo. En el primer lanzamiento usar la alternativa preparada en 11.1.
 - [ ] 12.2 Si se revirtió, repetir 11.4, registrar el incidente y corregir en una rama con una prueba de regresión antes del siguiente despliegue.
 - [ ] 12.3 Revisar tras cada alta el catálogo y las parcelas. Revisar periódicamente dependencias, rendimiento y enlaces. Actualizar la [memoria](../MEMORY.md) cuando cambien decisiones del usuario.
 
@@ -246,3 +240,5 @@ npx.cmd vercel deploy --prod
 | 2026-12-13 | 07.3 | Panel del dueño. Ensayo aislado de publicación y retirada con imagen y dos sesiones. | 08.1 Medir la portada antes del 3D. |
 
 | 2026-12-13 | 08.4 | Rama feat/portada-3d. 28 unitarias, 14 recorridos en cada entorno y panel aislado. [Medición](../CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md). | 09.1 Calidad e integración continua. |
+
+| 2026-12-13 | 09.5 | [GitHub Actions del commit d299805](https://github.com/Nario19/smithdelrio/actions/runs/49161033715) aprobado. 29 unitarias, 20 por entorno y un ciclo de panel. | 10.1 Seleccionar proveedor. Dominio e indexación pendientes de 11.3. |

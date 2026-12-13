@@ -19,3 +19,9 @@ Controles de revisión para cada entrega. Registrar qué controles se han aplica
 ## Incidentes
 
 Ante una exposición, limitar el acceso con autorización, notificar al responsable, revocar las credenciales afectadas y revisar el alcance sin copiar secretos al informe. Registrar causa, corrección y prueba de regresión.
+
+## Revisión de la fase 09
+
+El servidor restringe el uso de marcos, objetos, URL base, envío de formularios, cámara, micrófono y geolocalización. La cabecera nosniff protege la interpretación de tipos. Se comprueban respuestas 401 o 404 al intentar guardar sin sesión y el aislamiento de imágenes en borrador. La política de contenido aún no limita scripts o estilos. Probar esa ampliación con la hidratación y WebGL en preproducción.
+
+Antes de exposición pública, verificar en el proxy HTTPS, límites de intentos y tamaño de cargas. Mantener el almacenamiento privado fuera de la raíz pública y ensayar restauración según [la guía del panel](../PLANIFICACION/PANEL.md). La auditoría de dependencias y las pruebas automáticas cubren solo el alcance indicado.
