@@ -1,6 +1,6 @@
 # Smithdelrio · aplicación web
 
-Base de Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.3 y Zod 4.6.7. La portada provisional usa la imagen conceptual del [MVP](../index.html). Las medidas son ilustrativas. La portada ofrece Plano, Maqueta y Materiales. La ciudad interactiva sigue en el MVP. En desarrollo, si el catálogo publicado está vacío, se muestran Casa Patio y Torre Jardín en /#proyectos. Producción solo muestra obras publicadas.
+Base de Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.3 y Zod 4.6.7. La portada provisional usa la imagen conceptual del [MVP](../index.html). Las medidas son ilustrativas. La portada ofrece Plano, Maqueta y Materiales. La ciudad SVG usa parcelas persistentes, un índice y controles de vista independientes. Para mantener legible la maqueta, se dibujan hasta siete niveles por edificio. En desarrollo, si el catálogo publicado está vacío, se muestran Casa Patio, Torre Jardín, Casa Mirador y Edificio Alameda en /#proyectos. Producción solo muestra obras publicadas.
 
 ## Desarrollo
 

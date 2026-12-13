@@ -8,10 +8,10 @@ test("portada, modos, navegación y contacto", async ({ page }) => {
   await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
   for (const name of ["Plano", "Maqueta", "Materiales"]) {
-    const button = page.getByRole("button", { name: new RegExp(name) });
+    const button = page.locator(".hero").getByRole("button", { name: new RegExp(name) });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("[aria-pressed=true]")).toHaveCount(1);
+    await expect(page.locator(".hero [aria-pressed=true]")).toHaveCount(1);
     if (name === "Plano") await expect(page.locator(".hero").getByRole("img", { name: /Alzado/ })).toBeVisible();
   }
   if (await page.locator(".menu").isVisible()) {

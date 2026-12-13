@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 06.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 07.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño.
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -141,10 +141,10 @@ Abrir una solicitud de cambios hacia main, revisar y fusionar. Tras la fusión, 
 
 ## 06 · Construir la ciudad
 
-- [ ] 06.1 Separar proyección isométrica, geometría, controles y selección. Guardar coordenadas por ID. Calcular encuadre sin reasignar parcelas.
-- [ ] 06.2 Conectar edificio, índice, ficha, contador y flechas a la misma selección. Resolver estado vacío, una sola obra y eliminación de la seleccionada.
-- [ ] 06.3 Implementar Plano, Maqueta y Materiales con botones accesibles. Conservar la selección al cambiar de modo y mantener independiente la portada.
-- [ ] 06.4 Probar 0, 1, 4, 5, 10, 25 y 50 obras en datos temporales. Añadir el quinto edificio y comparar coordenadas de los cuatro anteriores. Revisar legibilidad, solapamiento y acceso táctil con [revisar-ciudad](../SKILLS/revisar-ciudad/SKILL.md).
+- [x] 06.1 Separar proyección isométrica, geometría, controles y selección. Guardar coordenadas por ID. Calcular encuadre sin reasignar parcelas.
+- [x] 06.2 Conectar edificio, índice, ficha, contador y flechas a la misma selección. Resolver estado vacío, una sola obra y eliminación de la seleccionada.
+- [x] 06.3 Implementar Plano, Maqueta y Materiales con botones accesibles. Conservar la selección al cambiar de modo y mantener independiente la portada.
+- [x] 06.4 Probar 0, 1, 4, 5, 10, 25 y 50 obras en datos temporales. Añadir el quinto edificio y comparar coordenadas de los cuatro anteriores. Revisar legibilidad, solapamiento y acceso táctil con [revisar-ciudad](../SKILLS/revisar-ciudad/SKILL.md).
 
 **Salida** Cada obra tiene ficha y parcela estables. El índice sigue disponible aunque falle el mapa.
 
@@ -237,3 +237,4 @@ npx.cmd vercel deploy --prod
 | 2026-12-13 | 03.6 | feat/base-web. Lint, tipos, Vitest, build y Playwright verificados. Reinstalar con npm ci según [README](../web/README.md). | Revisar rama antes de fusionar y preparar inventario 04.1. |
 | 2026-12-13 | 04.2 y 04.4 | feat/catalogo. 17 pruebas unitarias, 2 de navegador, compilación, tipos y lint correctos. | 05.1 manteniendo 04.1 y 04.3 abiertos. |
 | 2026-12-13 | 05.4 | feat/sitio. Portada, controles, fichas, 404 y contacto. Pruebas de móvil y escritorio en desarrollo y producción. | 06.1 Ciudad SVG. Siguen pendientes originales y permisos. |
+| 2026-12-13 | 06.4 | feat/ciudad. 25 pruebas unitarias con encuadres hasta 50 obras. Chromium con cuatro demos en desarrollo y catálogo vacío en producción. | 07.1 Flujo de edición. |

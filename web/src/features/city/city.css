@@ -1,0 +1,45 @@
+.city-tools,.pager,.city-index {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.city-tools {border-top:1px solid var(--line);padding-top:10px}
+.city-tools .modes {font-size:14px}
+.city-grid {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(245px,1fr);align-items:center;gap:4vw;margin:30px 0}
+.map-scroll {overflow:auto;max-height:70vh;background:radial-gradient(ellipse,#faf8f3,transparent 70%)}
+.city-map {display:block;width:100%;--paving:#f5f0e6;--lawn:#ccd1b5;--leaf:#738462;--bud:#98a579;--road:#c5c0b7;--stripe:#f9f6ef;--front:#ece2d4;--side:#b8ac9d;--frame:#333632;--glass:#4b5859;--rail:#929d9c;--roof:#fffaf0}
+
+.city-map.white {--paving:#fff;--lawn:#e8e6e2;--leaf:#cfcdc6;--bud:#faf9f7;--road:#dbd8d1;--front:#efece8;--side:#bbb8b1;--wall:#f9f7f2;--frame:#dbd6cd;--glass:#b1b0aa;--rail:#efede7;--roof:#fff}
+.city-map .road {fill:var(--road)}
+.city-map .shade {fill:#312816;opacity:.17}
+.city-map.plan {--stripe:#77716a}
+.city-map.plan :is(path,ellipse,rect):not([stroke-dasharray]) {stroke:#504c45;stroke-width:1;fill:#f9f7f1}
+.city-map.plan .shade {display:none}
+.plot {cursor:pointer;outline:none}
+.plot circle {fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.plot text {font:17px monospace;fill:white}
+.plot:is(:hover,:focus-visible,[aria-pressed=true]) circle {fill:var(--accent);stroke-width:4}
+.plot:focus-visible circle {stroke:#1b1813;stroke-width:5}
+.plot[aria-pressed=true] .tower {transform:translateY(-9px)}
+@media(prefers-reduced-motion:no-preference){
+  .tower {transition:transform .3s}
+  .plot:hover .tower {transform:translateY(-9px)}
+  .map-scroll {scroll-behavior:smooth}
+}
+.city-info {border-top:1px solid var(--line);padding-top:24px}
+.city-info h3 {font-size:clamp(32px,3.1vw,62px);line-height:1.04;margin:18px 0}
+.city-info p {margin-bottom:22px;max-width:38ch}
+.city-info small,.city-index small,.pager span {font:13px monospace;text-transform:uppercase;letter-spacing:.05em}
+.pager {margin-top:36px;border-top:1px solid var(--line)}
+.pager button {font-size:28px;width:48px}
+.city-index {justify-content:start;column-gap:28px;row-gap:0;border-top:1px solid var(--line)}
+.city-index button {padding:12px 0;border-bottom:2px solid transparent}
+.city-index [aria-pressed=true] {border-color:currentColor;color:#973615}
+.city-index small {margin-right:6px}
+@media(max-width:767px){
+  .plot circle {r:24px}
+  .plot text {font-size:21px}
+  .city-grid {grid-template-columns:100%;margin:20px 0}
+  .city-tools {padding-top:20px;gap:8px}
+  .city-tools .modes,.city-index button {font-size:13px}
+  .city-index {column-gap:16px}
+  .pager {margin-top:22px}
+  .city-info {padding-top:16px}
+  .city-info h3 {margin:10px 0}
+}

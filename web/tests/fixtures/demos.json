@@ -26,5 +26,33 @@
     },
     "status": "demo",
     "assets": []
+  },
+  {
+    "id": "demo-003",
+    "slug": "casa-mirador",
+    "title": "Casa Mirador",
+    "text": "Tres niveles abiertos hacia el paisaje, con terrazas orientadas al valle.",
+    "floors": 3,
+    "color": "#c2785b",
+    "plot": {
+      "x": 0,
+      "y": 0
+    },
+    "status": "demo",
+    "assets": []
+  },
+  {
+    "id": "demo-004",
+    "slug": "edificio-alameda",
+    "title": "Edificio Alameda",
+    "text": "Una fachada de ladrillo y balcones escalonados frente a una alameda.",
+    "floors": 6,
+    "color": "#bb6049",
+    "plot": {
+      "x": 1,
+      "y": 0
+    },
+    "status": "demo",
+    "assets": []
   }
 ]

@@ -4,7 +4,7 @@ import projects from "../../src/data/projects.json";
 import demos from "../fixtures/demos.json";
 import { catalog, nextPlot, publishedProjects } from "../../src/lib/catalog";
 
-const rows = [0, 1].map(x => ({ plot: { x, y: 0 } })).concat(demos);
+const rows = demos;
 const photo = { src: "/projects/casa/fachada.webp", width: 900, height: 700, alt: "Fachada sobre el patio" };
 const live = { ...demos[0], status: "published", assets: [photo] };
 
