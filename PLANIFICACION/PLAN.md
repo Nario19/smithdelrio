@@ -1,6 +1,6 @@
 # Smithdelrio · guía de ejecución
 
-**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 04.1 · **Bloqueos actuales** revisión de rama pendiente antes de integrar en main.
+**Última revisión del plan** 13 de diciembre de 2026 · **Próximo paso** 05.1 · **Bloqueos actuales** 04.1 y 04.3 pendientes de material autorizado. Se puede avanzar en diseño..
 
 [Stack tecnológico](STACK_TECNOLOGICO.md) · [Contexto](CONTEXTO.md) · [Memoria](../MEMORY.md) · [Reglas](../AGENTS.md)
 
@@ -121,10 +121,12 @@ Abrir una solicitud de cambios hacia main, revisar y fusionar. Tras la fusión, 
 
 ## 04 · Inventariar y validar las obras
 
+[Inventario y pendientes](INVENTARIO.md). El JSON y los ejemplos están preparados. Faltan imágenes autorizadas. Usar getPublishedProjects para el mapa y el sitemap cuando se implementen.
+
 - [ ] 04.1 Revisar Vivienda multifamiliar y Residencial Las Colinas con el estudio. Solicitar logo, renders originales, permisos, textos, ubicaciones publicables y contactos. Dejar sin rellenar datos desconocidos. Retirar cotas ficticias.
-- [ ] 04.2 Crear las carpetas del [stack](STACK_TECNOLOGICO.md). Definir esquema Zod para id, slug, title, text, floors, color, plot, status y assets según [escalabilidad](../CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md).
+- [x] 04.2 Crear las carpetas del [stack](STACK_TECNOLOGICO.md). Definir esquema Zod para id, slug, title, text, floors, color, plot, status y assets según [escalabilidad](../CALIDAD_DE_SOFTWARE/ESCALABILIDAD.md).
 - [ ] 04.3 Crear web/src/data/projects.json. Marcar las referencias pendientes como draft. Mantener Casa Patio y Torre Jardín como demo en datos de prueba. Preparar imágenes optimizadas y textos alternativos.
-- [ ] 04.4 Implementar lectura en servidor y filtrado por published antes de generar páginas, mapa y sitemap. Rechazar IDs, rutas y parcelas duplicadas. Probar con Vitest datos incorrectos y exclusión de borradores.
+- [x] 04.4 Implementar lectura en servidor y filtrado por published antes de generar páginas, mapa y sitemap. Rechazar IDs, rutas y parcelas duplicadas. Probar con Vitest datos incorrectos y exclusión de borradores.
 
 **Salida** Una sola fuente de datos genera el catálogo y las pruebas detectan entradas inválidas.
 
@@ -233,3 +235,4 @@ npx.cmd vercel deploy --prod
 | 2026-12-13 | 01.4 | main, commit 041ee39 y etiqueta mvp-html verificada. | 02.1 Confirmar propietario del remoto o seguir localmente con 03.1. |
 | 2026-12-13 | 02.3 | origin/main y mvp-html verificados en GitHub. | 03.1 Crear rama feat/base-web. |
 | 2026-12-13 | 03.6 | feat/base-web. Lint, tipos, Vitest, build y Playwright verificados. Reinstalar con npm ci según [README](../web/README.md). | Revisar rama antes de fusionar y preparar inventario 04.1. |
+| 2026-12-13 | 04.2 y 04.4 | feat/catalogo. 17 pruebas unitarias, 2 de navegador, compilación, tipos y lint correctos. | 05.1 manteniendo 04.1 y 04.3 abiertos. |

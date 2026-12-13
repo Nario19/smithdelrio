@@ -1,0 +1,30 @@
+[
+  {
+    "id": "demo-001",
+    "slug": "casa-patio",
+    "title": "Casa Patio",
+    "text": "Ejemplo conceptual de vivienda con patio central.",
+    "floors": 2,
+    "color": "#ab8965",
+    "plot": {
+      "x": 0,
+      "y": 1
+    },
+    "status": "demo",
+    "assets": []
+  },
+  {
+    "id": "demo-002",
+    "slug": "torre-jardin",
+    "title": "Torre Jardín",
+    "text": "Ejemplo conceptual de terrazas con jardines.",
+    "floors": 5,
+    "color": "#829288",
+    "plot": {
+      "x": 1,
+      "y": 1
+    },
+    "status": "demo",
+    "assets": []
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sdr-001",
+    "slug": "vivienda-multifamiliar",
+    "title": "Vivienda multifamiliar",
+    "text": "Dos marcos oscuros agrupan los balcones y contrastan con los paños de terracota.",
+    "floors": 6,
+    "color": "#cb755c",
+    "plot": {
+      "x": 0,
+      "y": 0
+    },
+    "status": "draft",
+    "assets": []
+  },
+  {
+    "id": "sdr-002",
+    "slug": "residencial-las-colinas",
+    "title": "Residencial Las Colinas",
+    "text": "La celosía de ladrillo y los balcones con vegetación destacan sobre los volúmenes blancos.",
+    "floors": 4,
+    "color": "#cf916b",
+    "plot": {
+      "x": 1,
+      "y": 0
+    },
+    "status": "draft",
+    "assets": []
+  }
+]

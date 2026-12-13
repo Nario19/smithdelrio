@@ -1,4 +1,5 @@
-﻿import Image from "next/image";
+import { ProjectIndex } from '@/components/project-index';
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
           <figcaption className="text-right font-mono text-xs">Estudio conceptual · Medidas ilustrativas</figcaption>
         </figure>
       </section>
+      <ProjectIndex />
     </main>
   );
 }
