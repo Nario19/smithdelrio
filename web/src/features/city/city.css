@@ -1,47 +1,47 @@
-.city-tools,.pager,.city-index {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.city-tools {border-top:1px solid var(--line);padding-top:10px}
-.city-tools .modes {font-size:14px}
-.city-grid {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(245px,1fr);align-items:center;gap:4vw;margin:30px 0}
-.map-scroll {overflow:auto;max-height:70vh;background:radial-gradient(ellipse,#faf8f3,transparent 70%)}
-.city-map {display:block;width:100%;--paving:#f5f0e6;--lawn:#ccd1b5;--leaf:#738462;--bud:#98a579;--road:#c5c0b7;--stripe:#f9f6ef;--front:#ece2d4;--side:#b8ac9d;--frame:#333632;--glass:#4b5859;--rail:#929d9c;--roof:#fffaf0}
+.city-tools, .pager, .city-index { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.city-tools { border-top: 1px solid #000000; padding-top: 16px; }
+.city-tools .modes { font-size: 12px; }
+.city-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(245px, 1fr); align-items: center; gap: 4vw; margin: 32px 0; }
+.map-scroll { overflow: auto; max-height: 70vh; background: #ffffff; border: 1px solid var(--line); }
+.city-map { display: block; width: 100%; --paving: #f5f5f5; --lawn: #d5d9ce; --leaf: #738462; --bud: #98a579; --road: #c9c9c9; --stripe: #ffffff; --front: #ece8e1; --side: #b9b4ac; --frame: #222222; --glass: #4b5859; --rail: #929d9c; --roof: #ffffff; }
 
-.city-map.white {--paving:#fff;--lawn:#e8e6e2;--leaf:#cfcdc6;--bud:#faf9f7;--road:#dbd8d1;--front:#efece8;--side:#bbb8b1;--wall:#f9f7f2;--frame:#dbd6cd;--glass:#b1b0aa;--rail:#efede7;--roof:#fff}
-.city-map .road {fill:var(--road)}
-.city-map .shade {fill:#312816;opacity:.17}
-.city-map.plan {--stripe:#77716a}
-.city-map.plan :is(path,ellipse,rect):not([stroke-dasharray]) {stroke:#504c45;stroke-width:1;fill:#f9f7f1}
-.city-map.plan .shade {display:none}
-.plot {cursor:pointer;outline:none}
-.plot circle {fill:var(--ink);stroke:var(--paper);stroke-width:2}
-.plot text {font:17px monospace;fill:white}
-.plot:is(:hover,:focus-visible,[aria-pressed=true]) circle {fill:var(--accent);stroke-width:4}
-.plot:focus-visible circle {stroke:#1b1813;stroke-width:5}
-.plot[aria-pressed=true] .tower {transform:translateY(-9px)}
-@media(prefers-reduced-motion:no-preference){
-  .tower {transition:transform .3s}
-  .plot:hover .tower {transform:translateY(-9px)}
-  .map-scroll {scroll-behavior:smooth}
+.city-map.white { --paving: #fff; --lawn: #e8e8e8; --leaf: #cfcfcf; --bud: #fafafa; --road: #dbdbdb; --front: #efefef; --side: #bbbbbb; --wall: #f9f9f9; --frame: #d6d6d6; --glass: #b0b0b0; --rail: #ededed; --roof: #fff; }
+.city-map .road { fill: var(--road); }
+.city-map .shade { fill: #000000; opacity: .14; }
+.city-map.plan { --stripe: #666666; }
+.city-map.plan :is(path, ellipse, rect):not([stroke-dasharray]) { stroke: #333333; stroke-width: 1; fill: #ffffff; }
+.city-map.plan .shade { display: none; }
+.plot { cursor: pointer; outline: none; }
+.plot circle { fill: #000000; stroke: #ffffff; stroke-width: 2; }
+.plot text { font: 17px monospace; fill: #ffffff; }
+.plot:is(:hover, :focus-visible, [aria-pressed=true]) circle { fill: #b64c28; stroke-width: 4; }
+.plot:focus-visible circle { stroke: #000000; stroke-width: 5; }
+.plot[aria-pressed=true] .tower { transform: translateY(-9px); }
+@media (prefers-reduced-motion: no-preference) {
+  .tower { transition: transform .3s; }
+  .plot:hover .tower { transform: translateY(-9px); }
+  .map-scroll { scroll-behavior: smooth; }
 }
-.city-info {border-top:1px solid var(--line);padding-top:24px}
-.city-info h3 {font-size:clamp(32px,3.1vw,62px);line-height:1.04;margin:18px 0}
-.city-info p {margin-bottom:22px;max-width:38ch}
-.city-info small,.city-index small,.pager span {font:13px monospace;text-transform:uppercase;letter-spacing:.05em}
-.pager {margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
-.pager button {display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #1918152e;border-radius:999px;font-size:18px;background:transparent}
-.pager button:hover {background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.city-index {justify-content:start;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
-.city-index button {padding:0 16px;border:1px solid #1918151f;border-radius:999px;font-size:14px;background:transparent}
-.city-index button:hover {border-color:#19181555;color:var(--ink)}
-.city-index [aria-pressed=true] {border-color:var(--accent);background:#b64c2814;color:#7d2a0e}
-.city-index small {margin-right:6px}
-@media(max-width:767px){
-  .plot circle {r:24px}
-  .plot text {font-size:21px}
-  .city-grid {grid-template-columns:100%;margin:20px 0}
-  .city-tools {padding-top:20px;gap:8px}
-  .city-tools .modes,.city-index button {font-size:13px}
-  .city-index {column-gap:16px}
-  .pager {margin-top:22px}
-  .city-info {padding-top:16px}
-  .city-info h3 {margin:10px 0}
+.city-info { border-top: 1px solid #000000; padding-top: 24px; }
+.city-info h3 { font-size: clamp(32px, 3.1vw, 58px); line-height: 1; margin: 14px 0 16px; text-transform: uppercase; }
+.city-info p { margin-bottom: 22px; max-width: 38ch; line-height: 1.55; }
+.city-info small, .city-index small, .pager span { font: 12px monospace; text-transform: uppercase; letter-spacing: .06em; }
+.pager { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pager button { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 1px solid #000000; background: transparent; color: #000000; }
+.pager button:hover { background: #000000; color: #ffffff; opacity: 1; }
+.city-index { justify-content: start; gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.city-index button { padding: 0 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; background: #ffffff; color: #000000; }
+.city-index button:hover { background: #0000000f; opacity: 1; }
+.city-index [aria-pressed=true] { background: #000000; color: #ffffff; }
+.city-index [aria-pressed=true]:hover { background: #000000; color: #ffffff; }
+.city-index small { margin-right: 6px; }
+@media (max-width: 767px) {
+  .plot circle { r: 24px; }
+  .plot text { font-size: 21px; }
+  .city-grid { grid-template-columns: 100%; margin: 20px 0; }
+  .city-tools { padding-top: 18px; gap: 10px; }
+  .city-tools .modes, .city-index button { font-size: 12px; }
+  .pager { margin-top: 22px; }
+  .city-info { padding-top: 16px; }
+  .city-info h3 { margin: 10px 0; }
 }

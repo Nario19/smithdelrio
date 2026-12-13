@@ -20,6 +20,9 @@ test("portada, modos, navegación y contacto", async ({ page }) => {
   }
   await page.getByRole("link", { name: "Servicios" }).click();
   await expect(page.locator("#servicios")).toBeInViewport();
+  if (await page.locator(".menu").isVisible()) {
+    await page.locator(".menu").click();
+  }
   await page.getByRole("link", { name: /Contacto/ }).click();
   await expect(page.locator("footer")).toBeInViewport();
   await expect(page.locator("footer a").first()).toHaveAttribute("href", "mailto:smithdelrio@gmail.com");

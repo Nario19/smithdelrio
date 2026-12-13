@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 
-export type RailSection = { id: string; label: string };
+export type RailSection = { id: string; label: string; tone: "light" | "dark" };
 
 const sections: RailSection[] = [
-  { id: "portada", label: "Portada" },
-  { id: "manifiesto", label: "Cifras" },
-  { id: "proyectos", label: "Ciudad" },
-  { id: "portafolio", label: "Portafolio" },
-  { id: "estudio", label: "Estudio" },
-  { id: "equipo", label: "Equipo" },
-  { id: "servicios", label: "Servicios" },
-  { id: "contacto", label: "Contacto" },
+  { id: "portada", label: "Portada", tone: "light" },
+  { id: "manifiesto", label: "Cifras", tone: "dark" },
+  { id: "proyectos", label: "Ciudad", tone: "dark" },
+  { id: "portafolio", label: "Portafolio", tone: "dark" },
+  { id: "estudio", label: "Estudio", tone: "dark" },
+  { id: "equipo", label: "Equipo", tone: "dark" },
+  { id: "servicios", label: "Servicios", tone: "dark" },
+  { id: "contacto", label: "Contacto", tone: "light" },
 ];
 
 export function SectionRail() {
@@ -31,12 +31,14 @@ export function SectionRail() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target.id) setActive(visible[0].target.id);
       },
-      { rootMargin: "-28% 0px -42% 0px", threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: "-30% 0px -40% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  const currentTone = sections.find(s => s.id === active)?.tone ?? "dark";
 
   function jump(id: string) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,7 +46,7 @@ export function SectionRail() {
   }
 
   return (
-    <aside className="section-rail" aria-label="Indicador de secciones">
+    <aside className={`section-rail is-${currentTone}`} aria-label="Indicador de secciones">
       <ul>
         {sections.map(sec => {
           const isCurrent = active === sec.id;

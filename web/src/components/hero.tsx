@@ -4,7 +4,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
 import { viewLabels, viewMode } from "@/lib/view-mode";
-import { ArrowDown, ArrowUpRight, RefreshCw, RotateCcw, RotateCw } from "./icons";
+import { ArrowUpRight, RefreshCw, RotateCcw, RotateCw } from "./icons";
 import { Elevation } from "./elevation";
 import "@/features/hero/hero.css";
 
@@ -41,7 +41,7 @@ export function Hero() {
 
   useEffect(() => {
     if (reduced) return;
-    const timer = window.setTimeout(() => setSettled(true), 1050);
+    const timer = window.setTimeout(() => setSettled(true), 1000);
     return () => window.clearTimeout(timer);
   }, [reduced]);
 
@@ -57,18 +57,8 @@ export function Hero() {
   }, [fail]);
 
   return (
-    <section id="portada" className={`hero wrap${settled ? " is-settled" : " is-intro"}`} aria-label="Portada">
-      <div className="intro">
-        <p className="eyebrow">Arquitectura y proyectos urbanos</p>
-        <h1 className="hero-title">Cada metro<br /> tiene propósito<span>.</span></h1>
-        <p className="location">Arquitectura contemporánea, diseño estructural y ejecución integral en Huancayo y Chachapoyas, Perú.</p>
-        <div className="hero-actions">
-          <a className="cta" href="#proyectos">Ver proyectos <ArrowUpRight size={17} /></a>
-          <a className="contact" href="#portafolio">Portafolio 2023–2025 <ArrowUpRight size={15} /></a>
-        </div>
-      </div>
-
-      <figure className="hero-visual">
+    <section id="portada" className={`hero${settled ? " is-settled" : " is-intro"}`} aria-label="Portada">
+      <div className="hero-backdrop">
         <div id="hero-scene" className={`scene ${mode}`}>
           {state !== "ready" && (mode === "plan" ? <Elevation /> : (
             <div className="crop">
@@ -77,8 +67,8 @@ export function Hero() {
                 alt="Maqueta conceptual de fachada con balcones y paños de terracota"
                 fill
                 preload
-                sizes="(min-width: 768px) 94vw, 160vw"
-                className="object-cover object-[100%_56%]"
+                sizes="100vw"
+                className="object-cover object-center"
               />
             </div>
           ))}
@@ -90,32 +80,47 @@ export function Hero() {
             </div>
           )}
         </div>
-        <figcaption aria-live="polite">
-          {state === "loading"
-            ? "Cargando modelo…"
-            : state === "failed"
-              ? "3D no disponible. Puedes usar las tres vistas estáticas."
-              : active
-                ? "Modelo aproximado · Arrastra para girar"
-                : "Vista conceptual" + (mode !== "plan" ? " · Medidas ilustrativas" : "")}
-        </figcaption>
-        {state === "ready" && (
-          <div className="model-actions">
-            <button aria-label="Girar a la izquierda" onClick={() => setAngle(a => a - 0.28)}><RotateCcw size={17} /></button>
-            {!reduced && <button onClick={() => setReplay(r => r + 1)}><RefreshCw size={14} /> Repetir construcción</button>}
-            <button aria-label="Girar a la derecha" onClick={() => setAngle(a => a + 0.28)}><RotateCw size={17} /></button>
-          </div>
-        )}
-      </figure>
+        <div className="hero-scrim" aria-hidden="true" />
+      </div>
 
-      <div className="hero-foot">
-        <a className="inline-link" href="#manifiesto"><ArrowDown size={15} /> Desliza para explorar</a>
-        <div className="modes" role="group" aria-label="Vista de portada">
-          {viewMode.options.map((key, i) => (
-            <button key={key} aria-pressed={mode === key} onClick={() => setMode(key)}>
-              <small>0{i + 1}</small> {viewLabels[key]}
-            </button>
-          ))}
+      <div className="hero-overlay">
+        <div className="hero-copy">
+          <h1 className="hero-title">Cada metro<br /> tiene propósito<span>.</span></h1>
+          <p className="hero-sub">
+            Diseñamos arquitectura contemporánea, estructuras, interiores y proyectos urbanos en Huancayo y Chachapoyas.
+          </p>
+        </div>
+
+        <div className="hero-bar">
+          <div className="hero-links">
+            <a className="hero-link" href="#proyectos">Ver proyectos <ArrowUpRight size={15} /></a>
+            <figcaption className="hero-caption" aria-live="polite">
+              {state === "loading"
+                ? "Cargando modelo…"
+                : state === "failed"
+                  ? "3D no disponible. Puedes usar las tres vistas estáticas."
+                  : active
+                    ? "Modelo interactivo · Arrastra para girar"
+                    : "Vista conceptual"}
+            </figcaption>
+          </div>
+
+          <div className="hero-controls">
+            {state === "ready" && (
+              <div className="model-actions">
+                <button type="button" aria-label="Girar a la izquierda" onClick={() => setAngle(a => a - 0.28)}><RotateCcw size={15} /></button>
+                {!reduced && <button type="button" onClick={() => setReplay(r => r + 1)}><RefreshCw size={13} /> Repetir construcción</button>}
+                <button type="button" aria-label="Girar a la derecha" onClick={() => setAngle(a => a + 0.28)}><RotateCw size={15} /></button>
+              </div>
+            )}
+            <div className="modes modes--hero" role="group" aria-label="Vista de portada">
+              {viewMode.options.map((key, i) => (
+                <button key={key} type="button" aria-pressed={mode === key} onClick={() => setMode(key)}>
+                  <small>0{i + 1}</small> {viewLabels[key]}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
