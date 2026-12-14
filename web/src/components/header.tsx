@@ -58,7 +58,7 @@ export function Header() {
           <svg aria-hidden="true" viewBox="0 0 100 32">
             <path d="M0 27H34V5H54 M66 31V5H100" stroke="currentColor" strokeWidth="8" fill="none" />
           </svg>
-          <span>SMITHDELRIO</span>
+          <span>SMITH DEL RIO</span>
         </Link>
 
         <div className="mast-right">
