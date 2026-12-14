@@ -62,7 +62,47 @@ button { cursor: pointer; min-height: 44px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 20px;
   padding: clamp(14px, 2vh, 22px) clamp(20px, 3.6vw, 44px);
+}
+
+.mast-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+}
+
+.mast-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.7vw, 26px);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.mast-links a {
+  position: relative;
+  padding-block: 6px;
+  white-space: nowrap;
+}
+.mast-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .24s ease;
+}
+.mast-links a:hover { opacity: 1; }
+.mast-links a:hover::after { transform: scaleX(1); }
+
+@media (max-width: 1080px) {
+  .mast-links { display: none; }
 }
 
 .brand {
@@ -497,7 +537,7 @@ footer a:hover { opacity: .68; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  a, button, nav, .nav-links a, .burger span, .crop, .reveal, .rail-square, .rail-tip, .deck-card { transition: none; }
+  a, button, nav, .nav-links a, .mast-links a::after, .burger span, .crop, .reveal, .rail-square, .rail-tip, .deck-card { transition: none; }
   .deck-card.is-exiting { animation: none; opacity: 0; }
   .reveal { opacity: 1; transform: none; }
 }

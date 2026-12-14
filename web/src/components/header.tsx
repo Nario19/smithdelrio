@@ -61,21 +61,35 @@ export function Header() {
           <span>SMITHDELRIO</span>
         </Link>
 
-        <button
-          type="button"
-          className="menu"
-          ref={toggle}
-          aria-expanded={open}
-          aria-controls="nav"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setOpen(v => !v)}
-        >
-          <span className="burger" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-        </button>
+        <div className="mast-right">
+          {!open && (
+            <div className="mast-links" role="navigation" aria-label="Accesos rápidos">
+              <Link href="/#portada">Inicio</Link>
+              <Link href="/#proyectos">Nuestros proyectos</Link>
+              <Link href="/#portafolio">Más proyectos</Link>
+              <Link href="/#estudio">Quiénes somos</Link>
+              <Link href="/#equipo">Equipo</Link>
+              <Link href="/#servicios">Servicios</Link>
+              <Link href="/#contacto">Contacto</Link>
+            </div>
+          )}
+
+          <button
+            type="button"
+            className="menu"
+            ref={toggle}
+            aria-expanded={open}
+            aria-controls="nav"
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            onClick={() => setOpen(v => !v)}
+          >
+            <span className="burger" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+        </div>
       </div>
 
       <nav id="nav" aria-label="Principal" className={open ? "open" : ""} onClick={() => setOpen(false)}>
