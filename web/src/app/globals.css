@@ -101,7 +101,7 @@ button { cursor: pointer; min-height: 44px; }
 .mast-links a:hover { opacity: 1; }
 .mast-links a:hover::after { transform: scaleX(1); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .mast-links { display: none; }
 }
 
@@ -385,7 +385,7 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* Clean chapter separation */
-#portada, #manifiesto, #proyectos, #portafolio, #estudio, #equipo, #servicios, #contacto { scroll-margin-top: 72px; }
+#portada, #manifiesto, #proyectos, #portafolio, #galeria-proyectos, #estudio, #equipo, #servicios, #contacto { scroll-margin-top: 72px; }
 #proyectos, footer, .detail { padding-block: clamp(56px, 7vw, 112px); }
 .archive-section {
   min-height: calc(100svh - 72px);
@@ -502,7 +502,278 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 .service-row strong { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 34px); text-transform: uppercase; margin-bottom: 4px; }
 .service-row p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
 
-/* Project detail & Black MVRDV Footer */
+/* +Proyectos B/N -> Color architectural mosaic grid & detail sheet */
+.mosaic-section {
+  padding-block: clamp(56px, 7vw, 112px);
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+}
+.mosaic-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.mosaic-head h2 { margin-bottom: 0; }
+.mosaic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.mosaic-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #141414;
+  text-align: center;
+}
+.mosaic-tile:hover { opacity: 1; }
+.mosaic-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.04);
+  transition: filter .45s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.mosaic-tile:hover img,
+.mosaic-tile:focus-visible img {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.04);
+}
+.mosaic-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .74) 100%);
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.mosaic-tile:hover .mosaic-caption,
+.mosaic-tile:focus-visible .mosaic-caption {
+  opacity: 1;
+}
+.mosaic-caption strong {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 28px);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.mosaic-caption small {
+  margin-top: 4px;
+  font: 11px monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .9);
+}
+
+/* Project detail modal & standalone 2-column architectural sheet */
+.proj-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, .62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow-y: auto;
+  padding: clamp(16px, 3vh, 36px) clamp(12px, 3vw, 40px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.proj-modal-sheet {
+  width: min(100%, 1240px);
+  background: #ffffff;
+  color: #000000;
+  padding: clamp(20px, 3vw, 40px);
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, .45);
+}
+.proj-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.proj-modal-top .eyebrow { margin-bottom: 0; }
+.proj-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: #000000;
+}
+.proj-modal-close:hover { background: #000000; color: #ffffff; border-color: #000000; opacity: 1; }
+
+.detail-shell { margin-top: 28px; }
+.proj-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: clamp(24px, 3.6vw, 48px);
+  align-items: start;
+}
+.proj-carousel {
+  position: relative;
+  background: #f5f5f5;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.proj-carousel img {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+  margin-inline: auto;
+  background: #f5f5f5;
+}
+.proj-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: rgba(0, 0, 0, .58);
+  color: #ffffff;
+}
+.proj-nav:hover { background: #000000; opacity: 1; }
+.proj-nav--prev { left: 12px; }
+.proj-nav--next { right: 12px; }
+.proj-counter {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, .72);
+  color: #ffffff;
+  font: 11px monospace;
+  letter-spacing: .08em;
+}
+.proj-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.proj-thumb {
+  width: 72px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  border: 2px solid transparent;
+  overflow: hidden;
+  background: #f0f0f0;
+  opacity: .62;
+}
+.proj-thumb.is-active,
+.proj-thumb:hover { border-color: #000000; opacity: 1; }
+.proj-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.proj-concept {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.proj-concept h3 {
+  font-size: clamp(22px, 2vw, 28px);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.proj-concept p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 66ch;
+}
+
+.proj-sidebar { display: flex; flex-direction: column; gap: 22px; }
+.proj-sidebar-title {
+  font-size: clamp(28px, 2.8vw, 40px);
+  text-transform: uppercase;
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #000000;
+}
+.proj-spec-group h4 {
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+.proj-spec-group dl { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.proj-spec-group dt { font-size: 12px; font-weight: 600; color: #000000; }
+.proj-spec-group dd { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.proj-permalink { align-self: flex-start; margin-top: 4px; }
+
+/* Persistent floating WhatsApp button (bottom-right) */
+.wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid rgba(0, 0, 0, .12);
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .28);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.wa-float:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px -10px rgba(0, 0, 0, .34);
+}
+.wa-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .mosaic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .proj-detail { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .mosaic-grid { grid-template-columns: 1fr; }
+  .wa-float { right: 14px; bottom: 14px; padding: 6px; }
+  .wa-label { display: none; }
+}
+
+/* Detail & Black MVRDV Footer */
 .detail { padding-top: clamp(100px, 12vh, 150px); }
 .detail h1 { font-size: clamp(44px, 6vw, 96px); text-transform: uppercase; overflow-wrap: anywhere; margin: 28px 0 18px; }
 .detail .lead, .gallery { margin-top: 28px; }
@@ -537,7 +808,7 @@ footer a:hover { opacity: .68; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  a, button, nav, .nav-links a, .mast-links a::after, .burger span, .crop, .reveal, .rail-square, .rail-tip, .deck-card { transition: none; }
+  a, button, nav, .nav-links a, .mast-links a::after, .burger span, .crop, .reveal, .rail-square, .rail-tip, .deck-card, .mosaic-tile img, .mosaic-caption { transition: none; }
   .deck-card.is-exiting { animation: none; opacity: 0; }
   .reveal { opacity: 1; transform: none; }
 }

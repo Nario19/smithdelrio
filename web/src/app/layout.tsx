@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { Header } from "@/components/header";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { ArrowUp, ArrowUpRight } from "@/components/icons";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        <WhatsAppFloat />
       </body>
     </html>
   );

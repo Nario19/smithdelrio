@@ -9,6 +9,7 @@ const sections: RailSection[] = [
   { id: "manifiesto", label: "Trayectoria", tone: "dark" },
   { id: "proyectos", label: "Nuestros proyectos", tone: "dark" },
   { id: "portafolio", label: "Más proyectos", tone: "dark" },
+  { id: "galeria-proyectos", label: "+Proyectos", tone: "dark" },
   { id: "estudio", label: "Quiénes somos", tone: "dark" },
   { id: "equipo", label: "Equipo", tone: "dark" },
   { id: "servicios", label: "Servicios", tone: "dark" },

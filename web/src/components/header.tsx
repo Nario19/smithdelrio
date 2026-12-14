@@ -67,6 +67,7 @@ export function Header() {
               <Link href="/#portada">Inicio</Link>
               <Link href="/#proyectos">Nuestros proyectos</Link>
               <Link href="/#portafolio">Más proyectos</Link>
+              <Link href="/#galeria-proyectos">+Proyectos</Link>
               <Link href="/#estudio">Quiénes somos</Link>
               <Link href="/#equipo">Equipo</Link>
               <Link href="/#servicios">Servicios</Link>
@@ -98,6 +99,7 @@ export function Header() {
             <Link href="/#portada">Inicio</Link>
             <Link href="/#proyectos">Nuestros proyectos</Link>
             <Link href="/#portafolio">Más proyectos</Link>
+            <Link href="/#galeria-proyectos">+Proyectos</Link>
             <Link href="/#estudio">Quiénes somos</Link>
             <Link href="/#equipo">Nuestro equipo de trabajo</Link>
             <Link href="/#servicios">Servicios</Link>

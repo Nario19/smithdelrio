@@ -4,10 +4,12 @@ import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/hero";
 import { ProjectIndex } from "@/components/project-index";
 import { BrochureArchive } from "@/components/brochure-archive";
+import { ProjectGalleryGrid } from "@/components/project-gallery-grid";
 import { SectionRail } from "@/components/section-rail";
 import { Reveal } from "@/components/reveal";
 import { ArrowRight } from "@/components/icons";
 import { brochureProjects, studioInfo, totalAreaM2 } from "@/data/brochure";
+import { visibleProjects } from "@/lib/visible-projects";
 
 export function generateMetadata() {
   return pageMetadata(
@@ -44,6 +46,8 @@ export default function Home() {
       <ProjectIndex />
 
       <BrochureArchive />
+
+      <ProjectGalleryGrid projects={visibleProjects()} />
 
       <section id="estudio" className="wrap block-section">
         <p className="eyebrow">03&emsp;Quiénes somos</p>
