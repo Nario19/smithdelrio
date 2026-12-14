@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { viewLabels, viewMode } from "@/lib/view-mode";
 import { RefreshCw } from "./icons";
 import "@/features/hero/hero.css";
@@ -13,34 +12,20 @@ function SlopeBlueprint() {
       viewBox="0 0 1200 785"
       preserveAspectRatio="xMidYMid slice"
       role="img"
-      aria-label="Plano arquitectónico de The Slope · Pichanaki"
+      aria-label="Plano arquitectónico de portada"
     >
       <g className="bp-grid" stroke="currentColor" strokeWidth="0.7" opacity="0.22" fill="none">
         <path d="M0 142H1200 M0 258H1200 M0 422H1200 M0 576H1200" strokeDasharray="6 8" />
         <path d="M30 0V785 M392 0V785 M732 0V785 M1168 0V785" strokeDasharray="6 8" />
       </g>
       <g className="bp-lines" stroke="currentColor" strokeWidth="2.1" fill="none" strokeLinecap="square" strokeLinejoin="miter">
-        {/* Base / fundación */}
         <path d="M24 576H1174" />
-        {/* Cubierta asimétrica principal (The Slope) */}
         <path d="M30 576V422L732 142L1168 258V576" />
         <path d="M46 576V432L732 162L1148 272V576" strokeWidth="1.4" />
-        {/* Volumen lateral izquierdo acristalado */}
         <path d="M168 576V384 M236 576V356 M312 576V326 M392 576V294 M466 576V266 M502 576V250" strokeWidth="1.5" />
-        <path d="M168 468H392 M392 436H502" strokeWidth="1.3" />
-        {/* Volumen central de piedra y acceso */}
         <path d="M566 576V422H620V576" />
-        <path d="M642 292H706V322H642Z M642 426H706V470H642Z" strokeWidth="1.3" />
-        {/* Cuerpo derecho: doble altura y dos balcones en voladizo */}
         <path d="M712 576V172 M792 576V192 M932 576V228 M1024 576V252 M1112 576V274" strokeWidth="1.5" />
-        {/* Balcón 1 */}
-        <path d="M704 408H828V430H704Z" />
-        <path d="M710 408V346H822V408" strokeWidth="1.3" />
-        {/* Balcón 2 */}
-        <path d="M906 408H1074V430H906Z" />
-        <path d="M912 408V346H1068V408" strokeWidth="1.3" />
-        {/* Ventanales y celosías derechas */}
-        <path d="M840 278H904V312H840Z M840 428H904V474H840Z" strokeWidth="1.3" />
+        <path d="M704 408H828V430H704Z M906 408H1074V430H906Z" />
       </g>
     </svg>
   );
@@ -48,15 +33,20 @@ function SlopeBlueprint() {
 
 export function Hero() {
   const [mode, setMode] = useState<keyof typeof viewLabels>("materials");
-  const [replay, setReplay] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [settled, setSettled] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
       setReduced(media.matches);
-      if (media.matches) setSettled(true);
+      if (media.matches) {
+        setSettled(true);
+        videoRef.current?.pause();
+      } else {
+        void videoRef.current?.play().catch(() => {});
+      }
     };
     update();
     media.addEventListener("change", update);
@@ -69,26 +59,30 @@ export function Hero() {
     return () => window.clearTimeout(timer);
   }, [reduced]);
 
+  function replayVideo() {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = 0;
+    void video.play().catch(() => {});
+  }
+
   return (
     <section id="portada" className={`hero${settled ? " is-settled" : " is-intro"}`} aria-label="Portada">
       <div className="hero-backdrop">
-        <div key={replay} id="hero-scene" className={`scene slope-stage mode-${mode}${reduced ? " is-reduced" : ""}`}>
-          {/* Capa fotográfica real de The Slope · Pichanaki con animación de construcción */}
-          <div className="slope-photo">
-            <Image
-              src="/brochure/the-slope.webp"
-              alt="The Slope · Pichanaki — vivienda contemporánea de cubierta inclinada por Smithdelrio"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
+        <div id="hero-scene" className={`scene slope-stage mode-${mode}${reduced ? " is-reduced" : ""}`}>
+          <video
+            ref={videoRef}
+            className="hero-video"
+            src="/hero.mp4"
+            poster="/brochure/the-slope.webp"
+            autoPlay={!reduced}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Video arquitectónico de portada de Smithdelrio"
+          />
 
-          {/* Línea luminosa de barrido ascendente durante la construcción */}
-          {!reduced && <div className="slope-scanline" aria-hidden="true" />}
-
-          {/* Trazo arquitectónico (blueprint) alineado a la geometría de The Slope */}
           <div className="slope-wireframe" aria-hidden={mode !== "plan"}>
             <SlopeBlueprint />
           </div>
@@ -105,13 +99,13 @@ export function Hero() {
         </div>
 
         <figcaption className="sr-only" aria-live="polite">
-          The Slope · Pichanaki — vista {viewLabels[mode]}
+          Portada en movimiento — vista {viewLabels[mode]}
         </figcaption>
 
         <div className="hero-controls">
           {!reduced && (
             <div className="model-actions">
-              <button type="button" onClick={() => setReplay(r => r + 1)}>
+              <button type="button" onClick={replayVideo}>
                 <RefreshCw size={13} /> Repetir construcción
               </button>
             </div>

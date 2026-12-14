@@ -54,11 +54,13 @@ export function Header() {
       }}
     >
       <div className="mast">
-        <Link className="brand" href="/" onClick={() => setOpen(false)}>
-          <svg aria-hidden="true" viewBox="0 0 100 32">
-            <path d="M0 27H34V5H54 M66 31V5H100" stroke="currentColor" strokeWidth="8" fill="none" />
+        <Link className="brand" href="/" onClick={() => setOpen(false)} aria-label="SMITHDELRIO">
+          <svg aria-hidden="true" viewBox="0 0 100 36">
+            <path d="M0 30H35V6H54 M66 36V6H100" stroke="currentColor" strokeWidth="9.5" fill="none" />
           </svg>
-          <span>SMITH DEL RIO</span>
+          <span className="brand-word" aria-hidden="true">
+            {"SMITHDELRIO".split("").map((ch, i) => <span key={i}>{ch}</span>)}
+          </span>
         </Link>
 
         <div className="mast-right">

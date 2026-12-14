@@ -25,123 +25,42 @@
   background: #111214;
 }
 
-/* Foto real de The Slope · Pichanaki construyéndose de cimientos a cubierta */
-.slope-photo {
+.hero-video {
   position: absolute;
   inset: 0;
-  will-change: clip-path, filter, transform;
-  animation: slopeRise 2.7s cubic-bezier(.22, 1, .36, 1) forwards;
-}
-.slope-photo img {
-  transition: filter .65s ease, opacity .55s ease, transform .8s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: filter .6s ease, opacity .55s ease;
 }
 
-/* Modos de representación de portada */
-.slope-stage.mode-white .slope-photo img {
+.slope-stage.mode-white .hero-video {
   filter: grayscale(100%) brightness(1.16) contrast(.88);
 }
-.slope-stage.mode-plan .slope-photo img {
-  opacity: .14;
+
+.slope-stage.mode-plan .hero-video {
+  opacity: .16;
   filter: grayscale(100%) contrast(1.2);
 }
 
-/* Línea ascendente de construcción */
-.slope-scanline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .95) 50%, transparent 100%);
-  box-shadow: 0 0 18px 3px rgba(255, 255, 255, .6);
-  animation: slopeScan 1.9s cubic-bezier(.22, 1, .36, 1) .45s forwards;
-  opacity: 0;
-}
-
-/* Blueprint arquitectónico de The Slope */
 .slope-wireframe {
   position: absolute;
   inset: 0;
   z-index: 2;
   color: #ffffff;
   pointer-events: none;
-  animation: slopeWireFade 2.8s ease forwards;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.slope-stage.mode-plan .slope-wireframe {
+  opacity: .94;
 }
 .slope-blueprint {
   width: 100%;
   height: 100%;
   display: block;
-}
-.slope-blueprint .bp-lines path {
-  stroke-dasharray: 2200;
-  stroke-dashoffset: 2200;
-  animation: slopeTrace 1.5s cubic-bezier(.25, .9, .3, 1) forwards;
-}
-
-/* En modo Plano el blueprint queda fijo y nítido */
-.slope-stage.mode-plan .slope-wireframe {
-  animation: none;
-  opacity: .94;
-}
-.slope-stage.mode-plan .slope-blueprint .bp-lines path {
-  stroke-dashoffset: 0;
-}
-
-@keyframes slopeTrace {
-  0% { stroke-dashoffset: 2200; }
-  100% { stroke-dashoffset: 0; }
-}
-
-@keyframes slopeRise {
-  0% {
-    clip-path: inset(100% 0 0 0);
-    filter: grayscale(100%) brightness(1.12) contrast(1.06);
-    transform: scale(1.06);
-  }
-  20% {
-    clip-path: inset(100% 0 0 0);
-    filter: grayscale(100%) brightness(1.12) contrast(1.06);
-    transform: scale(1.06);
-  }
-  72% {
-    clip-path: inset(0% 0 0 0);
-    filter: grayscale(92%) brightness(1.06) contrast(1.04);
-    transform: scale(1.02);
-  }
-  100% {
-    clip-path: inset(0% 0 0 0);
-    filter: grayscale(0%) brightness(1) contrast(1);
-    transform: scale(1);
-  }
-}
-
-@keyframes slopeScan {
-  0% { bottom: 0%; opacity: 0; }
-  10% { opacity: 1; }
-  88% { opacity: .95; }
-  100% { bottom: 100%; opacity: 0; }
-}
-
-@keyframes slopeWireFade {
-  0% { opacity: .95; }
-  58% { opacity: .82; }
-  100% { opacity: 0; }
-}
-
-.slope-stage.is-reduced .slope-photo {
-  animation: none;
-  clip-path: none;
-  filter: none;
-  transform: none;
-}
-.slope-stage.is-reduced .slope-wireframe {
-  animation: none;
-  opacity: 0;
-}
-.slope-stage.is-reduced.mode-plan .slope-wireframe {
-  opacity: .94;
 }
 
 .hero-scrim {
@@ -150,8 +69,8 @@
   z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, .14) 56%, rgba(0, 0, 0, .74) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, .54) 0%, rgba(0, 0, 0, .14) 44%, rgba(0, 0, 0, 0) 72%);
+    linear-gradient(180deg, rgba(0, 0, 0, .44) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, .14) 56%, rgba(0, 0, 0, .74) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, .52) 0%, rgba(0, 0, 0, .14) 44%, rgba(0, 0, 0, 0) 72%);
 }
 
 .hero-overlay {
@@ -252,6 +171,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-copy { transition: none; transform: none !important; }
-  .slope-photo, .slope-scanline, .slope-wireframe, .slope-blueprint .bp-lines path { animation: none !important; }
-  .slope-photo { clip-path: none; filter: none; transform: none; }
 }
