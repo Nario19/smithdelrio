@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { repositoryOnly } from "@/lib/site-mode";
 import { pageMetadata } from "@/lib/seo";
 import { Hero } from "@/components/hero";
@@ -61,7 +62,18 @@ export default function Home() {
 
       <section id="equipo" className="wrap block-section">
         <p className="eyebrow">04&emsp;Equipo de trabajo</p>
-        <h2>Arquitectura y<br />precisión técnica<span>.</span></h2>
+        <div className="team-lead">
+          <h2>Arquitectura y<br />precisión técnica<span>.</span></h2>
+          <Reveal className="team-photo">
+            <Image
+              src="/team.webp"
+              alt="Equipo de trabajo de Smithdelrio: Dany Smith Ríos Chanca, Wendi Guadalupe Llatance Oyarce, Neecker Arturo Llatance Oyarce, Pool Hanz Ríos Chahua y Karla Vanessa Anglas Palomino"
+              width={1400}
+              height={1056}
+              sizes="(min-width: 768px) 44vw, 92vw"
+            />
+          </Reveal>
+        </div>
         <div className="team-grid">
           {studioInfo.team.map(member => (
             <Reveal key={member.name} className="team-card">
