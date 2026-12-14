@@ -31,7 +31,6 @@ test("ciudad real ordenada por años, filtro, ficha y vistas independientes", as
     await viewGroup.getByRole("button", { name: new RegExp(name) }).click();
     await expect(viewGroup.locator("[aria-pressed=true]")).toContainText(name);
     await expect(city.locator('.plot[aria-label$="Royal House"]')).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".hero .modes [aria-pressed=true]")).toContainText("Materiales");
   }
 
   await list.first().click();

@@ -80,7 +80,9 @@ export function ProjectGalleryGrid({ projects }: { projects: Project[] }) {
                   alt={cover.alt}
                   width={cover.width}
                   height={cover.height}
-                  sizes="(min-width: 1100px) 24vw, (min-width: 640px) 46vw, 94vw"
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(min-width: 1100px) 32vw, (min-width: 640px) 48vw, 96vw"
                 />
                 <span className="mosaic-caption">
                   <strong>{project.title}</strong>

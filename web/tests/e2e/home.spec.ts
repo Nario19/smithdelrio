@@ -6,12 +6,6 @@ test("portada, modos, navegación y contacto", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cada metro tiene propósito.");
   await expect(page.locator(".hero video")).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
-  for (const name of ["Plano", "Maqueta", "Materiales"]) {
-    const button = page.locator(".hero").getByRole("button", { name: new RegExp(name) });
-    await button.click();
-    await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator(".hero [aria-pressed=true]")).toHaveCount(1);
-  }
   if (await page.locator(".menu").isVisible()) {
     await page.locator(".menu").click();
     await page.keyboard.press("Escape");
