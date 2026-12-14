@@ -17,11 +17,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/(projects|brochure)/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
-        source: "/(hero\\.mp4|team\\.webp)",
+        source: "/media/(images|videos)/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];

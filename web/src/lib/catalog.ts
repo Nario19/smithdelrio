@@ -3,7 +3,11 @@ import { z } from "zod";
 const key = z.string().max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const label = z.string().trim().min(1);
 const asset = z.strictObject({
-  src: z.union([z.string().regex(/^\/media\/[0-9a-f-]{36}\.webp$/), z.string().regex(/^\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.(?:avif|webp)$/)]),
+  src: z.union([
+    z.string().regex(/^\/media\/[0-9a-f-]{36}\.webp$/),
+    z.string().regex(/^\/media\/images\/proyectos\/[a-z0-9-]+\/[a-z0-9-]+\.(?:avif|webp)$/),
+    z.string().regex(/^\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.(?:avif|webp)$/),
+  ]),
   alt: label,
   width: z.int().positive(),
   height: z.int().positive(),

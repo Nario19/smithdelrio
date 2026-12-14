@@ -7,7 +7,7 @@ test("la portada reproduce el video sin controles superpuestos", async ({ page }
   const hero = page.locator(".hero");
   const video = hero.locator("video.hero-video");
   await expect(video).toBeVisible();
-  await expect(video).toHaveAttribute("src", "/hero.mp4");
+  await expect(video).toHaveAttribute("src", "/media/videos/portada/hero.mp4");
   await expect(hero.locator(".modes")).toHaveCount(0);
   await expect(hero.getByRole("button", { name: "Repetir construcción" })).toHaveCount(0);
   expect(errors).toEqual([]);

@@ -37,8 +37,8 @@ export function Hero() {
           <video
             ref={videoRef}
             className="hero-video"
-            src="/hero.mp4"
-            poster="/brochure/the-slope.webp"
+            src="/media/videos/portada/hero.mp4"
+            poster="/media/images/brochure/the-slope.webp"
             autoPlay={!reduced}
             muted
             loop

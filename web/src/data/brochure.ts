@@ -70,7 +70,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Psje. Los Claveles, Huancayo",
     year: 2025,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/double-block.webp", width: 1080, height: 1080 },
+    image: { src: "/media/images/brochure/double-block.webp", width: 1080, height: 1080 },
   },
   {
     id: "valle",
@@ -82,7 +82,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Psje. Calmell del Solar, Huancayo",
     year: 2025,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/valle.webp", width: 1080, height: 1080 },
+    image: { src: "/media/images/brochure/valle.webp", width: 1080, height: 1080 },
   },
   {
     id: "royal-house",
@@ -94,7 +94,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Urb. La Planicie, Huancayo",
     year: 2025,
     scope: "Arquitectura, Interiores y Especialidades",
-    image: { src: "/brochure/royal-house.webp", width: 1080, height: 1080 },
+    image: { src: "/media/images/brochure/royal-house.webp", width: 1080, height: 1080 },
   },
   {
     id: "sandoval",
@@ -106,7 +106,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "El Tambo, Huancayo",
     year: 2025,
     scope: "Diseño de Interiores y Especialidades",
-    image: { src: "/brochure/sandoval.webp", width: 1200, height: 1200 },
+    image: { src: "/media/images/brochure/sandoval.webp", width: 1200, height: 1200 },
   },
   {
     id: "vertice-4",
@@ -118,7 +118,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Pilcomayo, Huancayo",
     year: 2024,
     scope: "Arquitectura, Interiores y Especialidades",
-    image: { src: "/brochure/vertice-4.webp", width: 1080, height: 1080 },
+    image: { src: "/media/images/brochure/vertice-4.webp", width: 1080, height: 1080 },
   },
   {
     id: "las-colinas-2024",
@@ -130,7 +130,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "San Antonio, Huancayo",
     year: 2024,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/las-colinas-2024.webp", width: 1080, height: 1080 },
+    image: { src: "/media/images/brochure/las-colinas-2024.webp", width: 1080, height: 1080 },
   },
   {
     id: "black-box",
@@ -142,7 +142,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "El Tambo, Huancayo",
     year: 2024,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/black-box.webp", width: 1080, height: 1080 },
+    image: { src: "/media/images/brochure/black-box.webp", width: 1080, height: 1080 },
   },
   {
     id: "casa-blanca",
@@ -154,7 +154,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Chilca, Huancayo",
     year: 2024,
     scope: "Arquitectura, Interiores y Especialidades",
-    image: { src: "/brochure/casa-blanca.webp", width: 1080, height: 1080 },
+    image: { src: "/media/images/brochure/casa-blanca.webp", width: 1080, height: 1080 },
   },
   {
     id: "residencial-lux",
@@ -166,7 +166,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Huancayo",
     year: 2024,
     scope: "Diseño de Interiores y Especialidades",
-    image: { src: "/brochure/residencial-lux.webp", width: 818, height: 1032 },
+    image: { src: "/media/images/brochure/residencial-lux.webp", width: 818, height: 1032 },
   },
   {
     id: "the-lattice",
@@ -178,7 +178,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Chilca, Huancayo",
     year: 2023,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/the-lattice.webp", width: 1200, height: 675 },
+    image: { src: "/media/images/brochure/the-lattice.webp", width: 1200, height: 675 },
   },
   {
     id: "la-huandina",
@@ -190,7 +190,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Orcotuna, Concepción",
     year: 2023,
     scope: "Planteamiento General, Estructura Metálica e Interiores",
-    image: { src: "/brochure/la-huandina.webp", width: 1200, height: 675 },
+    image: { src: "/media/images/brochure/la-huandina.webp", width: 1200, height: 675 },
   },
   {
     id: "prisma-cero",
@@ -202,7 +202,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Huancayo, Junín",
     year: 2023,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/prisma-cero.webp", width: 1200, height: 675 },
+    image: { src: "/media/images/brochure/prisma-cero.webp", width: 1200, height: 675 },
   },
   {
     id: "huarivilca",
@@ -214,7 +214,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Huancán, Huancayo",
     year: 2023,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/huarivilca.webp", width: 1200, height: 675 },
+    image: { src: "/media/images/brochure/huarivilca.webp", width: 1200, height: 675 },
   },
   {
     id: "slat-house",
@@ -226,7 +226,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Pilcomayo, Huancayo",
     year: 2023,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/slat-house.webp", width: 1200, height: 675 },
+    image: { src: "/media/images/brochure/slat-house.webp", width: 1200, height: 675 },
   },
   {
     id: "prisma-pop",
@@ -238,7 +238,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "El Tambo, Huancayo",
     year: 2023,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/prisma-pop.webp", width: 1200, height: 675 },
+    image: { src: "/media/images/brochure/prisma-pop.webp", width: 1200, height: 675 },
   },
   {
     id: "the-slope",
@@ -250,7 +250,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Pichanaki, Junín",
     year: 2023,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/the-slope.webp", width: 1200, height: 785 },
+    image: { src: "/media/images/brochure/the-slope.webp", width: 1200, height: 785 },
   },
   {
     id: "the-spine",
@@ -262,7 +262,7 @@ export const brochureProjects: BrochureProject[] = [
     location: "Huancayo",
     year: 2023,
     scope: "Arquitectura y Desarrollo de Especialidades",
-    image: { src: "/brochure/the-spine.webp", width: 1200, height: 675 },
+    image: { src: "/media/images/brochure/the-spine.webp", width: 1200, height: 675 },
   },
 ];
 

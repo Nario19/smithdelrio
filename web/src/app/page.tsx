@@ -70,7 +70,7 @@ export default function Home() {
           <h2>Nuestro equipo<br />de trabajo<span>.</span></h2>
           <Reveal className="team-photo">
             <Image
-              src="/team.webp"
+              src="/media/images/equipo/team.webp"
               alt="Equipo de trabajo de Smithdelrio: Dany Smith Ríos Chanca, Wendi Guadalupe Llatance Oyarce, Neecker Arturo Llatance Oyarce, Pool Hanz Ríos Chahua y Karla Vanessa Anglas Palomino"
               width={1400}
               height={1056}
