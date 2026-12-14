@@ -117,9 +117,9 @@ export function BrochureArchive() {
                       zIndex: STACK_DEPTH + 1,
                     }
                   : {
-                      transform: `translate3d(0, ${-depth * 14}px, 0) scale(${1 - depth * 0.048})`,
+                      transform: `translate3d(0, ${-depth * 18}px, 0) scale(${1 - depth * 0.055})`,
                       zIndex: STACK_DEPTH - depth,
-                      filter: depth > 0 ? `brightness(${1 - depth * 0.055})` : undefined,
+                      filter: depth > 0 ? `brightness(${1 - depth * 0.04})` : undefined,
                     };
 
                 return (
@@ -192,26 +192,8 @@ export function BrochureArchive() {
                   <ArrowRight size={18} />
                 </button>
               </div>
-              <p className="deck-hint">Haz clic o arrastra la tarjeta central</p>
             </div>
           </div>
-        </div>
-
-        <div className="deck-index" role="group" aria-label="Índice de más proyectos">
-          {visible.map((project, i) => (
-            <button
-              key={project.id}
-              type="button"
-              aria-pressed={i === safeIndex}
-              onClick={() => {
-                if (i === safeIndex) return;
-                setExiting(null);
-                setIndex(i);
-              }}
-            >
-              <small>{project.number}</small> {project.title}
-            </button>
-          ))}
         </div>
       </div>
     </section>
