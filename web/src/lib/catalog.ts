@@ -14,6 +14,7 @@ const project = z.strictObject({
   slug: key,
   title: label,
   text: label,
+  year: z.int().min(2000).max(2100).optional(),
   floors: z.int().positive(),
   color: z.string().regex(/^#[0-9a-f]{6}$/i),
   plot: z.strictObject({ x: z.int(), y: z.int() }),

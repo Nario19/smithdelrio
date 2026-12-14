@@ -26,11 +26,14 @@ export default async function ProjectPage({ params }: Props) {
     <main id="contenido" tabIndex={-1} className="wrap detail">
       <Link className="contact" href="/#proyectos"><ArrowLeft size={15} /> Volver a proyectos</Link>
       <h1>{project.title}<span>.</span></h1>
-      {project.status === "demo" && <p className="eyebrow">Ejemplo conceptual</p>}
+      <p className="eyebrow">
+        {project.year ? `${project.year} · ` : ""}
+        {project.status === "demo" ? "Ejemplo conceptual" : `${project.assets.length} ${project.assets.length === 1 ? "render" : "renders"}`}
+      </p>
       <p className="lead">{project.text}</p>
       <div className="gallery">
-        {project.assets.map(asset => <Image unoptimized key={asset.src} {...asset} alt={asset.alt}/>)}
-        {!project.assets.length && <Elevation floors={project.floors} color={project.color}/>}
+        {project.assets.map(asset => <Image key={asset.src} {...asset} alt={asset.alt} sizes="(min-width: 768px) 84vw, 94vw" />)}
+        {!project.assets.length && <Elevation floors={project.floors} color={project.color} />}
       </div>
     </main>
   );

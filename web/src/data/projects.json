@@ -1,30 +1,938 @@
 [
   {
     "id": "sdr-001",
-    "slug": "vivienda-multifamiliar",
-    "title": "Vivienda multifamiliar",
-    "text": "Dos marcos oscuros agrupan los balcones y contrastan con los paños de terracota.",
-    "floors": 6,
-    "color": "#cb755c",
+    "slug": "local-huancan-2026",
+    "title": "Local Huancán",
+    "text": "Proyecto comercial y de recepciones en Huancán, Huancayo.",
+    "year": 2026,
+    "floors": 3,
+    "color": "#7a6f66",
     "plot": {
       "x": 0,
       "y": 0
     },
-    "status": "draft",
-    "assets": []
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/local-huancan-2026/render-01.webp",
+        "alt": "Local Huancán (2026) — vista arquitectónica 1",
+        "width": 1024,
+        "height": 1152
+      },
+      {
+        "src": "/projects/local-huancan-2026/render-02.webp",
+        "alt": "Local Huancán (2026) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 853
+      },
+      {
+        "src": "/projects/local-huancan-2026/render-03.webp",
+        "alt": "Local Huancán (2026) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 853
+      },
+      {
+        "src": "/projects/local-huancan-2026/render-04.webp",
+        "alt": "Local Huancán (2026) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 853
+      },
+      {
+        "src": "/projects/local-huancan-2026/render-05.webp",
+        "alt": "Local Huancán (2026) — vista arquitectónica 5",
+        "width": 1280,
+        "height": 853
+      },
+      {
+        "src": "/projects/local-huancan-2026/render-06.webp",
+        "alt": "Local Huancán (2026) — vista arquitectónica 6",
+        "width": 1280,
+        "height": 709
+      }
+    ]
   },
   {
     "id": "sdr-002",
-    "slug": "residencial-las-colinas",
-    "title": "Residencial Las Colinas",
-    "text": "La celosía de ladrillo y los balcones con vegetación destacan sobre los volúmenes blancos.",
-    "floors": 4,
-    "color": "#cf916b",
+    "slug": "double-block",
+    "title": "Double Block",
+    "text": "Vivienda multifamiliar de 1,100 m² en Psje. Los Claveles, Huancayo.",
+    "year": 2025,
+    "floors": 6,
+    "color": "#585652",
     "plot": {
       "x": 1,
       "y": 0
     },
-    "status": "draft",
-    "assets": []
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/double-block/render-01.webp",
+        "alt": "Double Block (2025) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/double-block/render-02.webp",
+        "alt": "Double Block (2025) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/double-block/render-03.webp",
+        "alt": "Double Block (2025) — vista arquitectónica 3",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/double-block/render-04.webp",
+        "alt": "Double Block (2025) — vista arquitectónica 4",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/double-block/render-05.webp",
+        "alt": "Double Block (2025) — vista arquitectónica 5",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/double-block/render-06.webp",
+        "alt": "Double Block (2025) — vista arquitectónica 6",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "sdr-003",
+    "slug": "royal-house",
+    "title": "Royal House",
+    "text": "Vivienda multifamiliar de 230 m² en Urb. La Planicie, Huancayo.",
+    "year": 2025,
+    "floors": 4,
+    "color": "#b68c6e",
+    "plot": {
+      "x": 0,
+      "y": 1
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/royal-house/render-01.webp",
+        "alt": "Royal House (2025) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/royal-house/render-02.webp",
+        "alt": "Royal House (2025) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/royal-house/render-03.webp",
+        "alt": "Royal House (2025) — vista arquitectónica 3",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/royal-house/render-04.webp",
+        "alt": "Royal House (2025) — vista arquitectónica 4",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/royal-house/render-05.webp",
+        "alt": "Royal House (2025) — vista arquitectónica 5",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/royal-house/render-06.webp",
+        "alt": "Royal House (2025) — vista arquitectónica 6",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-004",
+    "slug": "multifamiliar-valle",
+    "title": "Multifamiliar Valle",
+    "text": "Vivienda multifamiliar de 690 m² en Psje. Calmell del Solar, Huancayo.",
+    "year": 2025,
+    "floors": 5,
+    "color": "#8c7d70",
+    "plot": {
+      "x": 1,
+      "y": 1
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/multifamiliar-valle/render-01.webp",
+        "alt": "Multifamiliar Valle (2025) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/multifamiliar-valle/render-02.webp",
+        "alt": "Multifamiliar Valle (2025) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "sdr-005",
+    "slug": "sandoval",
+    "title": "Sandoval",
+    "text": "Ampliación y remodelación de vivienda multifamiliar de 200 m² en El Tambo, Huancayo.",
+    "year": 2025,
+    "floors": 4,
+    "color": "#c29d7d",
+    "plot": {
+      "x": 2,
+      "y": 0
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/sandoval/render-01.webp",
+        "alt": "Sandoval (2025) — vista arquitectónica 1",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/projects/sandoval/render-02.webp",
+        "alt": "Sandoval (2025) — vista arquitectónica 2",
+        "width": 720,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-006",
+    "slug": "contreras-02",
+    "title": "Contreras 02",
+    "text": "Proyecto residencial contemporáneo desarrollado en 2025.",
+    "year": 2025,
+    "floors": 5,
+    "color": "#4d4c49",
+    "plot": {
+      "x": 0,
+      "y": 2
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/contreras-02/render-01.webp",
+        "alt": "Contreras 02 (2025) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/contreras-02/render-02.webp",
+        "alt": "Contreras 02 (2025) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "sdr-007",
+    "slug": "casa-blanca",
+    "title": "Casa Blanca",
+    "text": "Ampliación de vivienda multifamiliar de 225 m² en Chilca, Huancayo.",
+    "year": 2024,
+    "floors": 4,
+    "color": "#d8d4cd",
+    "plot": {
+      "x": 2,
+      "y": 1
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/casa-blanca/render-01.webp",
+        "alt": "Casa Blanca (2024) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/casa-blanca/render-02.webp",
+        "alt": "Casa Blanca (2024) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/casa-blanca/render-03.webp",
+        "alt": "Casa Blanca (2024) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/casa-blanca/render-04.webp",
+        "alt": "Casa Blanca (2024) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/casa-blanca/render-05.webp",
+        "alt": "Casa Blanca (2024) — vista arquitectónica 5",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/casa-blanca/render-06.webp",
+        "alt": "Casa Blanca (2024) — vista arquitectónica 6",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-008",
+    "slug": "multifamiliar-guzman",
+    "title": "Multifamiliar Guzmán",
+    "text": "Proyecto de vivienda multifamiliar contemporánea en Huancayo.",
+    "year": 2024,
+    "floors": 5,
+    "color": "#a67559",
+    "plot": {
+      "x": 1,
+      "y": 2
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/multifamiliar-guzman/render-01.webp",
+        "alt": "Multifamiliar Guzmán (2024) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/multifamiliar-guzman/render-02.webp",
+        "alt": "Multifamiliar Guzmán (2024) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/multifamiliar-guzman/render-03.webp",
+        "alt": "Multifamiliar Guzmán (2024) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/multifamiliar-guzman/render-04.webp",
+        "alt": "Multifamiliar Guzmán (2024) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/multifamiliar-guzman/render-05.webp",
+        "alt": "Multifamiliar Guzmán (2024) — vista arquitectónica 5",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-009",
+    "slug": "contreras",
+    "title": "Contreras",
+    "text": "Edificio residencial y diseño de interiores desarrollado en 2024.",
+    "year": 2024,
+    "floors": 5,
+    "color": "#3d3b38",
+    "plot": {
+      "x": 2,
+      "y": 2
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/contreras/render-01.webp",
+        "alt": "Contreras (2024) — vista arquitectónica 1",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/contreras/render-02.webp",
+        "alt": "Contreras (2024) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/contreras/render-03.webp",
+        "alt": "Contreras (2024) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/contreras/render-04.webp",
+        "alt": "Contreras (2024) — vista arquitectónica 4",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/projects/contreras/render-05.webp",
+        "alt": "Contreras (2024) — vista arquitectónica 5",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/projects/contreras/render-06.webp",
+        "alt": "Contreras (2024) — vista arquitectónica 6",
+        "width": 905,
+        "height": 1280
+      }
+    ]
+  },
+  {
+    "id": "sdr-010",
+    "slug": "remodelacion-vivienda-lux",
+    "title": "Residencial Lux",
+    "text": "Remodelación de vivienda multifamiliar de 60 m² en Huancayo.",
+    "year": 2024,
+    "floors": 3,
+    "color": "#9c856f",
+    "plot": {
+      "x": 3,
+      "y": 0
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/remodelacion-vivienda-lux/render-01.webp",
+        "alt": "Residencial Lux (2024) — vista arquitectónica 1",
+        "width": 864,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "sdr-011",
+    "slug": "las-colinas",
+    "title": "Las Colinas",
+    "text": "Vivienda unifamiliar y residencia estudiantil de 360 m² en San Antonio, Huancayo.",
+    "year": 2024,
+    "floors": 4,
+    "color": "#cf916b",
+    "plot": {
+      "x": 0,
+      "y": 3
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/las-colinas/render-01.webp",
+        "alt": "Las Colinas (2024) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/las-colinas/render-02.webp",
+        "alt": "Las Colinas (2024) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/las-colinas/render-03.webp",
+        "alt": "Las Colinas (2024) — vista arquitectónica 3",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/las-colinas/render-04.webp",
+        "alt": "Las Colinas (2024) — vista arquitectónica 4",
+        "width": 905,
+        "height": 1280
+      }
+    ]
+  },
+  {
+    "id": "sdr-012",
+    "slug": "rafael-barzola",
+    "title": "Rafael Barzola",
+    "text": "Proyecto residencial de arquitectura contemporánea desarrollado en 2023.",
+    "year": 2023,
+    "floors": 5,
+    "color": "#b66d52",
+    "plot": {
+      "x": 3,
+      "y": 1
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/rafael-barzola/render-01.webp",
+        "alt": "Rafael Barzola (2023) — vista arquitectónica 1",
+        "width": 1072,
+        "height": 1080
+      },
+      {
+        "src": "/projects/rafael-barzola/render-02.webp",
+        "alt": "Rafael Barzola (2023) — vista arquitectónica 2",
+        "width": 1072,
+        "height": 1080
+      },
+      {
+        "src": "/projects/rafael-barzola/render-03.webp",
+        "alt": "Rafael Barzola (2023) — vista arquitectónica 3",
+        "width": 1072,
+        "height": 1080
+      },
+      {
+        "src": "/projects/rafael-barzola/render-04.webp",
+        "alt": "Rafael Barzola (2023) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-013",
+    "slug": "kevin",
+    "title": "Proyecto Kevin",
+    "text": "Vivienda residencial contemporánea con integración de terrazas.",
+    "year": 2023,
+    "floors": 4,
+    "color": "#7d776f",
+    "plot": {
+      "x": 1,
+      "y": 3
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/kevin/render-01.webp",
+        "alt": "Proyecto Kevin (2023) — vista arquitectónica 1",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/kevin/render-02.webp",
+        "alt": "Proyecto Kevin (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/kevin/render-03.webp",
+        "alt": "Proyecto Kevin (2023) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-014",
+    "slug": "familia-rios",
+    "title": "Familia Ríos",
+    "text": "Vivienda multifamiliar contemporánea diseñada para la familia Ríos.",
+    "year": 2023,
+    "floors": 5,
+    "color": "#8e6b58",
+    "plot": {
+      "x": 3,
+      "y": 2
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/familia-rios/render-01.webp",
+        "alt": "Familia Ríos (2023) — vista arquitectónica 1",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/familia-rios/render-02.webp",
+        "alt": "Familia Ríos (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/familia-rios/render-03.webp",
+        "alt": "Familia Ríos (2023) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/familia-rios/render-04.webp",
+        "alt": "Familia Ríos (2023) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-015",
+    "slug": "orcotuna",
+    "title": "La Huandina · Orcotuna",
+    "text": "Vivienda-huerto de 1,270 m² en cuatro bloques en Orcotuna, Concepción.",
+    "year": 2023,
+    "floors": 3,
+    "color": "#7f8f6b",
+    "plot": {
+      "x": 2,
+      "y": 3
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/orcotuna/render-01.webp",
+        "alt": "La Huandina · Orcotuna (2023) — vista arquitectónica 1",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/orcotuna/render-02.webp",
+        "alt": "La Huandina · Orcotuna (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/orcotuna/render-03.webp",
+        "alt": "La Huandina · Orcotuna (2023) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/orcotuna/render-04.webp",
+        "alt": "La Huandina · Orcotuna (2023) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/orcotuna/render-05.webp",
+        "alt": "La Huandina · Orcotuna (2023) — vista arquitectónica 5",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/orcotuna/render-06.webp",
+        "alt": "La Huandina · Orcotuna (2023) — vista arquitectónica 6",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-016",
+    "slug": "bonifacio",
+    "title": "Proyecto Bonifacio",
+    "text": "Vivienda contemporánea de líneas limpias desarrollada en 2023.",
+    "year": 2023,
+    "floors": 4,
+    "color": "#a89b8d",
+    "plot": {
+      "x": 3,
+      "y": 3
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/bonifacio/render-01.webp",
+        "alt": "Proyecto Bonifacio (2023) — vista arquitectónica 1",
+        "width": 824,
+        "height": 1080
+      },
+      {
+        "src": "/projects/bonifacio/render-02.webp",
+        "alt": "Proyecto Bonifacio (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 794
+      }
+    ]
+  },
+  {
+    "id": "sdr-017",
+    "slug": "block-barbacoa",
+    "title": "Block Barbacoa",
+    "text": "Espacio social y volumen arquitectónico de barbacoa y recreación.",
+    "year": 2023,
+    "floors": 2,
+    "color": "#6b5d54",
+    "plot": {
+      "x": 4,
+      "y": 0
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/block-barbacoa/render-01.webp",
+        "alt": "Block Barbacoa (2023) — vista arquitectónica 1",
+        "width": 952,
+        "height": 1080
+      },
+      {
+        "src": "/projects/block-barbacoa/render-02.webp",
+        "alt": "Block Barbacoa (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/block-barbacoa/render-03.webp",
+        "alt": "Block Barbacoa (2023) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-018",
+    "slug": "house-colors",
+    "title": "House Colors",
+    "text": "Vivienda multifamiliar con acentos cromáticos y composición de balcones.",
+    "year": 2023,
+    "floors": 5,
+    "color": "#cb755c",
+    "plot": {
+      "x": 0,
+      "y": 4
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/house-colors/render-01.webp",
+        "alt": "House Colors (2023) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/house-colors/render-02.webp",
+        "alt": "House Colors (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/house-colors/render-03.webp",
+        "alt": "House Colors (2023) — vista arquitectónica 3",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/house-colors/render-04.webp",
+        "alt": "House Colors (2023) — vista arquitectónica 4",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "sdr-019",
+    "slug": "deyvi",
+    "title": "Proyecto Deyvi",
+    "text": "Proyecto residencial multifamiliar con fachada contemporánea.",
+    "year": 2023,
+    "floors": 5,
+    "color": "#687075",
+    "plot": {
+      "x": 4,
+      "y": 1
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/deyvi/render-01.webp",
+        "alt": "Proyecto Deyvi (2023) — vista arquitectónica 1",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/deyvi/render-02.webp",
+        "alt": "Proyecto Deyvi (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/deyvi/render-03.webp",
+        "alt": "Proyecto Deyvi (2023) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/deyvi/render-04.webp",
+        "alt": "Proyecto Deyvi (2023) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-020",
+    "slug": "ferrocarril",
+    "title": "Proyecto Ferrocarril",
+    "text": "Propuesta arquitectónica urbana y residencial en Huancayo.",
+    "year": 2023,
+    "floors": 6,
+    "color": "#55585c",
+    "plot": {
+      "x": 1,
+      "y": 4
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/ferrocarril/render-01.webp",
+        "alt": "Proyecto Ferrocarril (2023) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/ferrocarril/render-02.webp",
+        "alt": "Proyecto Ferrocarril (2023) — vista arquitectónica 2",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "sdr-021",
+    "slug": "local-huari",
+    "title": "Local Huarivilca",
+    "text": "Local de recepciones de 605 m² en Huancán, Huancayo.",
+    "year": 2023,
+    "floors": 2,
+    "color": "#9a7a63",
+    "plot": {
+      "x": 4,
+      "y": 2
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/local-huari/render-01.webp",
+        "alt": "Local Huarivilca (2023) — vista arquitectónica 1",
+        "width": 1280,
+        "height": 720
+      }
+    ]
+  },
+  {
+    "id": "sdr-022",
+    "slug": "pilcomayo",
+    "title": "Slat House · Pilcomayo",
+    "text": "Vivienda multifamiliar de 600 m² en Pilcomayo, Huancayo.",
+    "year": 2023,
+    "floors": 5,
+    "color": "#8b6f5c",
+    "plot": {
+      "x": 2,
+      "y": 4
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/pilcomayo/render-01.webp",
+        "alt": "Slat House · Pilcomayo (2023) — vista arquitectónica 1",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/pilcomayo/render-02.webp",
+        "alt": "Slat House · Pilcomayo (2023) — vista arquitectónica 2",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/pilcomayo/render-03.webp",
+        "alt": "Slat House · Pilcomayo (2023) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/pilcomayo/render-04.webp",
+        "alt": "Slat House · Pilcomayo (2023) — vista arquitectónica 4",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/pilcomayo/render-05.webp",
+        "alt": "Slat House · Pilcomayo (2023) — vista arquitectónica 5",
+        "width": 1080,
+        "height": 1080
+      },
+      {
+        "src": "/projects/pilcomayo/render-06.webp",
+        "alt": "Slat House · Pilcomayo (2023) — vista arquitectónica 6",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "sdr-023",
+    "slug": "pichanaki",
+    "title": "The Slope · Pichanaki",
+    "text": "Vivienda unifamiliar de 250 m² en Pichanaki, Junín.",
+    "year": 2023,
+    "floors": 3,
+    "color": "#6f8266",
+    "plot": {
+      "x": 4,
+      "y": 3
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/pichanaki/render-01.webp",
+        "alt": "The Slope · Pichanaki (2023) — vista arquitectónica 1",
+        "width": 831,
+        "height": 467
+      }
+    ]
+  },
+  {
+    "id": "sdr-024",
+    "slug": "puente-urbano",
+    "title": "Puente Urbano",
+    "text": "Proyecto de infraestructura y arquitectura urbana desarrollado en 2023.",
+    "year": 2023,
+    "floors": 2,
+    "color": "#7c848a",
+    "plot": {
+      "x": 3,
+      "y": 4
+    },
+    "status": "published",
+    "assets": [
+      {
+        "src": "/projects/puente-urbano/render-01.webp",
+        "alt": "Puente Urbano (2023) — vista arquitectónica 1",
+        "width": 1280,
+        "height": 905
+      },
+      {
+        "src": "/projects/puente-urbano/render-02.webp",
+        "alt": "Puente Urbano (2023) — vista arquitectónica 2",
+        "width": 500,
+        "height": 500
+      },
+      {
+        "src": "/projects/puente-urbano/render-03.webp",
+        "alt": "Puente Urbano (2023) — vista arquitectónica 3",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/puente-urbano/render-04.webp",
+        "alt": "Puente Urbano (2023) — vista arquitectónica 4",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "/projects/puente-urbano/render-05.webp",
+        "alt": "Puente Urbano (2023) — vista arquitectónica 5",
+        "width": 240,
+        "height": 720
+      },
+      {
+        "src": "/projects/puente-urbano/render-06.webp",
+        "alt": "Puente Urbano (2023) — vista arquitectónica 6",
+        "width": 1280,
+        "height": 720
+      }
+    ]
   }
 ]

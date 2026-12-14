@@ -1,12 +1,10 @@
-import { repositoryOnly } from "./site-mode";
 import "server-only";
+import { repositoryOnly } from "./site-mode";
 import { getPublishedProjects } from "./projects";
-import { catalog } from "./catalog";
-import demos from "../../tests/fixtures/demos.json";
+import { publishedProjects } from "./catalog";
+import seed from "@/data/projects.json";
 
 export function visibleProjects() {
-  if (repositoryOnly()) return catalog.parse(demos).filter(p => p.status === "demo");
-  const published = getPublishedProjects();
-  if (process.env.NODE_ENV !== "development" || published.length) return published;
-  return catalog.parse(demos).filter(p => p.status === "demo");
+  if (repositoryOnly()) return publishedProjects(seed);
+  return getPublishedProjects();
 }

@@ -34,9 +34,9 @@ test("índice y acceso directo a fichas", async ({ page }) => {
   await page.locator(".menu").click();
   await page.locator("#nav").getByRole("link", { name: "Ciudad", exact: true }).click();
   await expect(page.locator("#proyectos")).toBeInViewport();
-  await page.getByRole("link", { name: /Casa Patio/ }).click();
-  await page.waitForURL("**/proyectos/casa-patio"); await page.reload();
-  await expect(page.locator("h1")).toContainText("Casa Patio");
+  await page.getByRole("link", { name: /Local Huancán/ }).click();
+  await page.waitForURL("**/proyectos/local-huancan-2026"); await page.reload();
+  await expect(page.locator("h1")).toContainText("Local Huancán");
   await page.getByRole("link", { name: /Volver a proyectos/ }).click();
   await expect(page.locator("#proyectos")).toBeInViewport();
 
