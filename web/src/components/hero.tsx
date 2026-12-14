@@ -60,13 +60,12 @@ export function Hero() {
     <section id="portada" className={`hero${settled ? " is-settled" : " is-intro"}`} aria-label="Portada">
       <div className="hero-backdrop">
         <div id="hero-scene" className={`scene ${mode}`}>
-          {state !== "ready" && (mode === "plan" ? <Elevation /> : (
+          {state === "failed" && (mode === "plan" ? <Elevation /> : (
             <div className="crop">
               <Image
-                src="/maqueta.png"
-                alt="Maqueta conceptual de fachada con balcones y paños de terracota"
+                src="/brochure/double-block.webp"
+                alt="Vista arquitectónica contemporánea de Smithdelrio"
                 fill
-                preload
                 sizes="100vw"
                 className="object-cover object-center"
               />
