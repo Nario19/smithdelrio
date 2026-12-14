@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [overLight, setOverLight] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -20,12 +21,16 @@ export function Header() {
   useEffect(() => {
     const hero = document.getElementById("portada");
     if (!hero) {
-      const id = requestAnimationFrame(() => setOverLight(true));
+      const id = requestAnimationFrame(() => {
+        setScrolled(true);
+        setOverLight(true);
+      });
       return () => cancelAnimationFrame(id);
     }
     const update = () => {
       const rect = hero.getBoundingClientRect();
-      setOverLight(rect.bottom <= 72);
+      setScrolled(window.scrollY > 16);
+      setOverLight(rect.bottom <= 80);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -40,7 +45,7 @@ export function Header() {
 
   return (
     <header
-      className={`mast-bar${open ? " menu-open" : ""}${darkTone ? " is-dark" : " is-light"}`}
+      className={`mast-bar${open ? " menu-open" : ""}${scrolled ? " is-scrolled" : ""}${darkTone ? " is-dark" : " is-light"}`}
       onKeyDown={e => {
         if (e.key === "Escape" && open) {
           setOpen(false);
@@ -77,24 +82,25 @@ export function Header() {
         <div className="nav-inner">
           <div className="nav-links">
             <Link href="/#portada">Inicio</Link>
-            <Link href="/#proyectos">Ciudad</Link>
-            <Link href="/#portafolio">Portafolio</Link>
-            <Link href="/#estudio">Estudio</Link>
-            <Link href="/#equipo">Equipo</Link>
+            <Link href="/#proyectos">Nuestros proyectos</Link>
+            <Link href="/#portafolio">Más proyectos</Link>
+            <Link href="/#estudio">Quiénes somos</Link>
+            <Link href="/#equipo">Nuestro equipo de trabajo</Link>
             <Link href="/#servicios">Servicios</Link>
             <Link href="/#contacto">Contacto</Link>
           </div>
           <div className="nav-tags" aria-label="Especialidades y sedes">
             <div className="nav-tag-row">
-              <Link href="/#portafolio">Residencial</Link>
-              <Link href="/#portafolio">Comercial</Link>
-              <Link href="/#portafolio">Interiores</Link>
+              <Link href="/#proyectos">Residencial</Link>
+              <Link href="/#proyectos">Comercial</Link>
+              <Link href="/#proyectos">Interiores</Link>
               <Link href="/#servicios">Estructuras</Link>
               <Link href="/#proyectos">Urbanismo</Link>
             </div>
             <div className="nav-tag-row nav-tag-row--muted">
               <span>Huancayo</span>
               <span>Chachapoyas</span>
+              <span>2026</span>
               <span>2025</span>
               <span>2024</span>
               <span>2023</span>

@@ -32,7 +32,7 @@ test("portada, modos, navegación y contacto", async ({ page }) => {
 test("índice y acceso directo a fichas", async ({ page }) => {
   await page.goto("/");
   await page.locator(".menu").click();
-  await page.locator("#nav").getByRole("link", { name: "Ciudad", exact: true }).click();
+  await page.locator("#nav").getByRole("link", { name: "Nuestros proyectos", exact: true }).click();
   await expect(page.locator("#proyectos")).toBeInViewport();
   await page.getByRole("link", { name: /Local Huancán/ }).click();
   await page.waitForURL("**/proyectos/local-huancan-2026"); await page.reload();

@@ -46,8 +46,8 @@ export default function Home() {
       <BrochureArchive />
 
       <section id="estudio" className="wrap block-section">
-        <p className="eyebrow">03&emsp;Estudio</p>
-        <h2>Dos ciudades.<br />Un estudio<span>.</span></h2>
+        <p className="eyebrow">03&emsp;Quiénes somos</p>
+        <h2>Quiénes somos<span>.</span></h2>
         <div className="studio-pillars">
           <Reveal className="pillar">
             <h3>Misión</h3>
@@ -61,9 +61,9 @@ export default function Home() {
       </section>
 
       <section id="equipo" className="wrap block-section">
-        <p className="eyebrow">04&emsp;Equipo de trabajo</p>
+        <p className="eyebrow">04&emsp;Nuestro equipo de trabajo</p>
         <div className="team-lead">
-          <h2>Arquitectura y<br />precisión técnica<span>.</span></h2>
+          <h2>Nuestro equipo<br />de trabajo<span>.</span></h2>
           <Reveal className="team-photo">
             <Image
               src="/team.webp"

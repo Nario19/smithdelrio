@@ -16,8 +16,8 @@ export function BrochureArchive() {
       <div className="wrap">
         <div className="archive-head">
           <div>
-            <p className="eyebrow">02&emsp;Portafolio 2023–2025</p>
-            <h2>Obras del brochure<span>.</span></h2>
+            <p className="eyebrow">02&emsp;Más proyectos</p>
+            <h2>Más proyectos<span>.</span></h2>
           </div>
           <div className="modes" role="group" aria-label="Filtrar portafolio por año">
             {years.map(year => (

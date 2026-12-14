@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 export type RailSection = { id: string; label: string; tone: "light" | "dark" };
 
 const sections: RailSection[] = [
-  { id: "portada", label: "Portada", tone: "light" },
-  { id: "manifiesto", label: "Cifras", tone: "dark" },
-  { id: "proyectos", label: "Ciudad", tone: "dark" },
-  { id: "portafolio", label: "Portafolio", tone: "dark" },
-  { id: "estudio", label: "Estudio", tone: "dark" },
+  { id: "portada", label: "Inicio", tone: "light" },
+  { id: "manifiesto", label: "Trayectoria", tone: "dark" },
+  { id: "proyectos", label: "Nuestros proyectos", tone: "dark" },
+  { id: "portafolio", label: "Más proyectos", tone: "dark" },
+  { id: "estudio", label: "Quiénes somos", tone: "dark" },
   { id: "equipo", label: "Equipo", tone: "dark" },
   { id: "servicios", label: "Servicios", tone: "dark" },
   { id: "contacto", label: "Contacto", tone: "light" },
