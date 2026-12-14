@@ -1,49 +1,48 @@
 import { test, expect } from "@playwright/test";
 
-test("el 3D se construye al cargar y permite girar, repetir y cambiar de vista",async({page})=>{
-  const errors:string[]=[];
-  page.on("pageerror",error=>errors.push(error.message));
+test("la portada construye The Slope al cargar y permite repetir y cambiar de vista", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
   const hero = page.locator(".hero");
-  await expect(hero.getByRole("button",{name:"Explorar 3D"})).toHaveCount(0);
-  const replay=hero.getByRole("button",{name:"Repetir construcción"});
-  await expect(replay).toBeVisible({timeout:20000});
-  await expect(hero.locator("canvas")).toBeVisible();
+  const img = hero.locator(".slope-photo img");
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+
+  const replay = hero.getByRole("button", { name: "Repetir construcción" });
+  await expect(replay).toBeVisible();
   await replay.click();
-  await hero.getByRole("button",{name:"Girar a la derecha"}).press("Enter");
-  for(const name of ["Plano","Maqueta","Materiales"]) {
-    const button=hero.getByRole("button",{name:new RegExp(name)});
+
+  for (const name of ["Plano", "Maqueta", "Materiales"]) {
+    const button = hero.getByRole("button", { name: new RegExp(name) });
     await button.click();
-    await expect(button).toHaveAttribute("aria-pressed","true");
-    await expect(hero.locator("canvas")).toBeVisible();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    if (name === "Plano") await expect(hero.locator(".slope-blueprint")).toBeVisible();
   }
   expect(errors).toEqual([]);
 });
 
-test("sin WebGL se conserva la portada y el enlace al portafolio",async({page})=>{
-  await page.addInitScript(()=>{
+test("sin WebGL se conserva la portada y la navegación a proyectos", async ({ page }) => {
+  await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
-    Object.defineProperty(HTMLCanvasElement.prototype,"getContext",{
-      value:function(type:string,...args:unknown[]){
-        return type==="webgl2" ? null : Reflect.apply(original,this,[type,...args]);
-      }
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value: function (type: string, ...args: unknown[]) {
+        return type === "webgl2" ? null : Reflect.apply(original, this, [type, ...args]);
+      },
     });
   });
   await page.goto("/");
-  await expect(page.locator("figcaption")).toContainText("3D no disponible");
+  await expect(page.locator(".hero .slope-photo img")).toBeVisible();
   await page.locator(".hero .modes button").first().click();
-  await expect(page.locator(".hero .elevation")).toBeVisible();
+  await expect(page.locator(".hero .slope-blueprint")).toBeVisible();
   await page.locator(".menu").click();
   await page.locator("#nav").getByRole("link", { name: "Nuestros proyectos", exact: true }).click();
   await expect(page.locator("#proyectos")).toBeInViewport();
 });
 
-test("con movimiento reducido no se anima y se recupera de una pérdida de contexto",async({page})=>{
-  await page.emulateMedia({reducedMotion:"reduce"});
+test("con movimiento reducido no se anima la construcción", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".model-actions")).toBeVisible({timeout:20000});
-  await expect(page.getByText("Repetir construcción")).toHaveCount(0);
-  await page.locator(".hero canvas").dispatchEvent("webglcontextlost");
-  await expect(page.locator("figcaption")).toContainText("3D no disponible");
-  await expect(page.locator(".hero img")).toBeVisible();
+  await expect(page.locator(".hero .slope-photo img")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Repetir construcción" })).toHaveCount(0);
 });

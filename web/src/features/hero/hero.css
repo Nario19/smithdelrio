@@ -6,7 +6,7 @@
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  background: radial-gradient(circle at 58% 42%, #3a342e 0%, #1c1a18 52%, #11100f 100%);
+  background: #111214;
   color: #ffffff;
 }
 
@@ -21,43 +21,142 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  aspect-ratio: auto;
-  mask-image: none;
+  overflow: hidden;
+  background: #111214;
 }
 
-.hero .crop {
+/* Foto real de The Slope · Pichanaki construyéndose de cimientos a cubierta */
+.slope-photo {
   position: absolute;
   inset: 0;
-  transition: filter .5s ease;
+  will-change: clip-path, filter, transform;
+  animation: slopeRise 2.7s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.slope-photo img {
+  transition: filter .65s ease, opacity .55s ease, transform .8s ease;
 }
 
-.hero .elevation {
+/* Modos de representación de portada */
+.slope-stage.mode-white .slope-photo img {
+  filter: grayscale(100%) brightness(1.16) contrast(.88);
+}
+.slope-stage.mode-plan .slope-photo img {
+  opacity: .14;
+  filter: grayscale(100%) contrast(1.2);
+}
+
+/* Línea ascendente de construcción */
+.slope-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .95) 50%, transparent 100%);
+  box-shadow: 0 0 18px 3px rgba(255, 255, 255, .6);
+  animation: slopeScan 1.9s cubic-bezier(.22, 1, .36, 1) .45s forwards;
+  opacity: 0;
+}
+
+/* Blueprint arquitectónico de The Slope */
+.slope-wireframe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  color: #ffffff;
+  pointer-events: none;
+  animation: slopeWireFade 2.8s ease forwards;
+}
+.slope-blueprint {
   width: 100%;
   height: 100%;
-  background: #f5f5f5;
+  display: block;
+}
+.slope-blueprint .bp-lines path {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  animation: slopeTrace 1.5s cubic-bezier(.25, .9, .3, 1) forwards;
 }
 
-.model-stage {
-  position: absolute;
-  inset: 0;
-  cursor: grab;
-  background: radial-gradient(ellipse 46% 12% at 54% 78%, rgba(0, 0, 0, .42), transparent);
+/* En modo Plano el blueprint queda fijo y nítido */
+.slope-stage.mode-plan .slope-wireframe {
+  animation: none;
+  opacity: .94;
 }
-.model-stage:active { cursor: grabbing; }
+.slope-stage.mode-plan .slope-blueprint .bp-lines path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes slopeTrace {
+  0% { stroke-dashoffset: 2200; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes slopeRise {
+  0% {
+    clip-path: inset(100% 0 0 0);
+    filter: grayscale(100%) brightness(1.12) contrast(1.06);
+    transform: scale(1.06);
+  }
+  20% {
+    clip-path: inset(100% 0 0 0);
+    filter: grayscale(100%) brightness(1.12) contrast(1.06);
+    transform: scale(1.06);
+  }
+  72% {
+    clip-path: inset(0% 0 0 0);
+    filter: grayscale(92%) brightness(1.06) contrast(1.04);
+    transform: scale(1.02);
+  }
+  100% {
+    clip-path: inset(0% 0 0 0);
+    filter: grayscale(0%) brightness(1) contrast(1);
+    transform: scale(1);
+  }
+}
+
+@keyframes slopeScan {
+  0% { bottom: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  88% { opacity: .95; }
+  100% { bottom: 100%; opacity: 0; }
+}
+
+@keyframes slopeWireFade {
+  0% { opacity: .95; }
+  58% { opacity: .82; }
+  100% { opacity: 0; }
+}
+
+.slope-stage.is-reduced .slope-photo {
+  animation: none;
+  clip-path: none;
+  filter: none;
+  transform: none;
+}
+.slope-stage.is-reduced .slope-wireframe {
+  animation: none;
+  opacity: 0;
+}
+.slope-stage.is-reduced.mode-plan .slope-wireframe {
+  opacity: .94;
+}
 
 .hero-scrim {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, .38) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, .18) 60%, rgba(0, 0, 0, .78) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .18) 44%, rgba(0, 0, 0, 0) 72%);
+    linear-gradient(180deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, .14) 56%, rgba(0, 0, 0, .74) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, .54) 0%, rgba(0, 0, 0, .14) 44%, rgba(0, 0, 0, 0) 72%);
 }
 
 .hero-overlay {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   width: 100%;
   padding: 120px clamp(20px, 3.6vw, 48px) clamp(24px, 3.6vh, 42px);
   display: flex;
@@ -98,7 +197,7 @@
 .hero-sub {
   font-size: clamp(13px, 1.05vw, 15px);
   line-height: 1.5;
-  color: rgba(255, 255, 255, .92);
+  color: rgba(255, 255, 255, .94);
   max-width: 48ch;
   margin: 0;
 }
@@ -127,16 +226,15 @@
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid rgba(255, 255, 255, .36);
-  background: rgba(0, 0, 0, .35);
+  background: rgba(0, 0, 0, .42);
   color: #ffffff;
   font-size: 12px;
   letter-spacing: .03em;
 }
-.model-actions button:hover { background: #ffffff; border-color: #ffffff; color: #000000; }
-.model-actions button[aria-label] { width: 44px; padding: 0; }
+.model-actions button:hover { background: #ffffff; border-color: #ffffff; color: #000000; opacity: 1; }
 
 .modes--hero {
-  background: rgba(0, 0, 0, .35);
+  background: rgba(0, 0, 0, .42);
   border-color: rgba(255, 255, 255, .36);
 }
 .modes--hero button { color: #ffffff; }
@@ -154,4 +252,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-copy { transition: none; transform: none !important; }
+  .slope-photo, .slope-scanline, .slope-wireframe, .slope-blueprint .bp-lines path { animation: none !important; }
+  .slope-photo { clip-path: none; filter: none; transform: none; }
 }
