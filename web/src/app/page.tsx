@@ -106,6 +106,41 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <section id="proceso" className="wrap process-section">
+        <p className="eyebrow">06&emsp;Cómo trabajamos</p>
+        <h2>Del terreno a la obra<span>.</span></h2>
+        <ol className="process-grid">
+          <li className="process-step">
+            <Reveal>
+              <span className="process-num">01</span>
+              <h3>Terreno y briefing</h3>
+              <p>Evaluamos el terreno, la normativa urbana, tus necesidades funcionales y el alcance del proyecto.</p>
+            </Reveal>
+          </li>
+          <li className="process-step">
+            <Reveal>
+              <span className="process-num">02</span>
+              <h3>Diseño arquitectónico y 3D</h3>
+              <p>Optimizamos cada metro cuadrado con propuestas claras, recorridos y visualización realista.</p>
+            </Reveal>
+          </li>
+          <li className="process-step">
+            <Reveal>
+              <span className="process-num">03</span>
+              <h3>Estructuras y especialidades</h3>
+              <p>Desarrollamos ingeniería sismorresistente e instalaciones coordinadas en expediente técnico completo.</p>
+            </Reveal>
+          </li>
+          <li className="process-step">
+            <Reveal>
+              <span className="process-num">04</span>
+              <h3>Ejecución y supervisión</h3>
+              <p>Acompañamos la construcción con control técnico riguroso, calidad constructiva y cumplimiento de plazos.</p>
+            </Reveal>
+          </li>
+        </ol>
+      </section>
     </main>
   );
 }

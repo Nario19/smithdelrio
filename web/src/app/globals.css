@@ -391,7 +391,7 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* Clean chapter separation */
-#portada, #manifiesto, #proyectos, #portafolio, #galeria-proyectos, #estudio, #equipo, #servicios, #contacto { scroll-margin-top: 72px; }
+#portada, #manifiesto, #proyectos, #portafolio, #galeria-proyectos, #estudio, #equipo, #servicios, #proceso, #contacto { scroll-margin-top: 72px; }
 #proyectos, footer, .detail { padding-block: clamp(56px, 7vw, 112px); }
 .archive-section {
   min-height: calc(100svh - 72px);
@@ -730,7 +730,9 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 .proj-spec-group dl { display: flex; flex-direction: column; gap: 10px; margin: 0; }
 .proj-spec-group dt { font-size: 12px; font-weight: 600; color: #000000; }
 .proj-spec-group dd { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
-.proj-permalink { align-self: flex-start; margin-top: 4px; }
+.proj-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 6px; }
+.proj-quote-btn { width: 100%; justify-content: center; }
+.proj-permalink { align-self: flex-start; width: 100%; justify-content: center; }
 
 /* Persistent floating WhatsApp button (bottom-right) */
 .wa-float {
@@ -775,6 +777,109 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
   .mosaic-grid { column-count: 1; }
   .wa-float { right: 14px; bottom: 14px; padding: 6px; }
   .wa-label { display: none; }
+}
+
+/* Cómo trabajamos (4 pasos) */
+.process-section {
+  padding-block: clamp(56px, 7vw, 112px);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #000000;
+  border-left: 1px solid var(--line);
+}
+.process-step {
+  padding: 28px 24px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+}
+.process-num {
+  display: inline-block;
+  font: 12px monospace;
+  letter-spacing: .1em;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.process-step h3 {
+  font-size: clamp(24px, 2vw, 30px);
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.process-step p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Cotizador rápido a WhatsApp en Contacto */
+.quote-form {
+  margin-bottom: 44px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: #0d0d0d;
+}
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+.quote-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.quote-field--full { grid-column: 1 / -1; }
+.quote-field span {
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: rgba(255, 255, 255, .82);
+}
+.quote-field input,
+.quote-field select {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: #141414;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: var(--font-sans);
+}
+.quote-field input::placeholder { color: rgba(255, 255, 255, .52); }
+.quote-field input:focus,
+.quote-field select:focus { border-color: #ffffff; outline: none; }
+.quote-submit {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #000000;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.quote-submit:hover { background: transparent; color: #ffffff; opacity: 1; }
+
+@media (max-width: 1024px) {
+  .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .quote-grid { grid-template-columns: 1fr; }
+  .quote-submit { width: 100%; justify-content: center; }
 }
 
 /* Detail & Black MVRDV Footer */

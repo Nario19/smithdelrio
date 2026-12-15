@@ -6,7 +6,7 @@ import { useState } from "react";
 import type { Project } from "@/lib/catalog";
 import { studioInfo } from "@/data/brochure";
 import { Elevation } from "./elevation";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "./icons";
+import { ArrowUpRight, ChevronLeft, ChevronRight, WhatsApp } from "./icons";
 
 export function ProjectDetailView({
   project,
@@ -131,11 +131,24 @@ export function ProjectDetailView({
           </dl>
         </div>
 
-        {showPermalink && (
-          <Link className="contact proj-permalink" href={`/proyectos/${project.slug}`}>
-            Abrir página completa <ArrowUpRight size={15} />
-          </Link>
-        )}
+        <div className="proj-actions">
+          <a
+            className="cta proj-quote-btn"
+            href={`https://wa.me/51999999159?text=${encodeURIComponent(
+              `Hola Smithdelrio, vi el proyecto "${project.title}" en su web y quisiera cotizar un proyecto similar.`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsApp size={16} /> Cotizar un proyecto similar <ArrowUpRight size={15} />
+          </a>
+
+          {showPermalink && (
+            <Link className="contact proj-permalink" href={`/proyectos/${project.slug}`}>
+              Abrir página completa <ArrowUpRight size={15} />
+            </Link>
+          )}
+        </div>
       </aside>
     </div>
   );
