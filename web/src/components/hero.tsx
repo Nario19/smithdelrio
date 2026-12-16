@@ -1,74 +1,69 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Close, WhatsApp } from "./icons";
+import { ArrowUpRight } from "./icons";
 import "@/features/hero/hero.css";
 
-type HeroHotspot = {
+type LogoSegment = {
   id: string;
   number: string;
-  part: string;
-  service: string;
-  summary: string;
-  x: number;
-  y: number;
+  label: string;
+  href: string;
+  hint: string;
+  className: string;
 };
 
-const hotspots: HeroHotspot[] = [
+const logoSegments: LogoSegment[] = [
   {
-    id: "supervision",
-    number: "05",
-    part: "Azotea y pérgola",
-    service: "Supervisión Técnica",
-    summary: "Control de calidad en obra, cumplimiento normativo y acompañamiento permanente.",
-    x: 36,
-    y: 19,
-  },
-  {
-    id: "arquitectura",
+    id: "proyectos",
     number: "01",
-    part: "Fachada y volúmenes",
-    service: "Diseño Arquitectónico",
-    summary: "Anteproyectos, planos municipales y modelado 3D optimizando cada metro cuadrado.",
-    x: 61,
-    y: 42,
+    label: "Nuestros proyectos",
+    href: "/proyectos",
+    hint: "Ciudad interactiva con 24 obras reales",
+    className: "sr-bar sr-bar--1",
   },
   {
-    id: "interiores",
+    id: "galeria",
     number: "02",
-    part: "Ambientes interiores",
-    service: "Diseño de Interiores",
-    summary: "Iluminación cálida, materialidad contemporánea y mobiliario diseñado a medida.",
-    x: 45,
-    y: 52,
+    label: "+Proyectos",
+    href: "/galeria",
+    hint: "Galería arquitectónica y fichas completas",
+    className: "sr-bar sr-bar--2",
   },
   {
-    id: "estructuras",
+    id: "nosotros",
     number: "03",
-    part: "Núcleo estructural",
-    service: "Diseño Estructural y Especialidades",
-    summary: "Cálculo sismorresistente (ETABS / SAP2000) e instalaciones coordinadas.",
-    x: 56,
-    y: 66,
+    label: "Quiénes somos",
+    href: "/nosotros",
+    hint: "Misión, visión y proceso de trabajo",
+    className: "sr-bar sr-bar--3",
   },
   {
-    id: "ejecucion",
+    id: "servicios",
     number: "04",
-    part: "Planta baja y acabados",
-    service: "Ejecución de Obras",
-    summary: "Construcción llave en mano con precisión técnica, control de costos y plazos.",
-    x: 78,
-    y: 68,
+    label: "Servicios",
+    href: "/servicios",
+    hint: "Arquitectura, interiores, estructuras y obra",
+    className: "sr-bar sr-bar--4",
+  },
+  {
+    id: "contacto",
+    number: "05",
+    label: "Contacto",
+    href: "/contacto",
+    hint: "Cotizador rápido y sedes en Huancayo y Chachapoyas",
+    className: "sr-bar sr-bar--5",
   },
 ];
 
 export function Hero() {
   const [reduced, setReduced] = useState(false);
   const [settled, setSettled] = useState(false);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const active = hotspots.find(h => h.id === activeId) ?? null;
+  const activeSegment = logoSegments.find(seg => seg.id === hoveredId) ?? null;
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -88,7 +83,7 @@ export function Hero() {
 
   useEffect(() => {
     if (reduced) return;
-    const timer = window.setTimeout(() => setSettled(true), 1150);
+    const timer = window.setTimeout(() => setSettled(true), 1050);
     return () => window.clearTimeout(timer);
   }, [reduced]);
 
@@ -97,10 +92,9 @@ export function Hero() {
       id="portada"
       className={`hero${settled ? " is-settled" : " is-intro"}`}
       aria-label="Portada"
-      onKeyDown={e => {
-        if (e.key === "Escape" && activeId) setActiveId(null);
-      }}
     >
+      <h1 className="sr-only">Cada metro tiene propósito.</h1>
+
       <div className="hero-backdrop">
         <div id="hero-scene" className="scene">
           <video
@@ -121,64 +115,52 @@ export function Hero() {
         <div className="hero-scrim" aria-hidden="true" />
       </div>
 
-      {/* Puntos interactivos directos sobre la arquitectura del Home */}
-      <div className="hero-hotspots" role="group" aria-label="Explorar servicios sobre la fachada">
-        {hotspots.map(spot => {
-          const isCurrent = activeId === spot.id;
-          return (
-            <button
-              key={spot.id}
-              type="button"
-              className={`hero-spot${isCurrent ? " is-active" : ""}`}
-              style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-              aria-label={`${spot.part}: ${spot.service}`}
-              aria-expanded={isCurrent}
-              onMouseEnter={() => setActiveId(spot.id)}
-              onFocus={() => setActiveId(spot.id)}
-              onClick={() => setActiveId(prev => (prev === spot.id ? null : spot.id))}
-            >
-              <span className="hero-spot-ring" aria-hidden="true" />
-              <span className="hero-spot-core" aria-hidden="true" />
-            </button>
-          );
-        })}
-      </div>
-
       <div className="hero-overlay">
-        <div className="hero-copy">
-          <h1 className="hero-title">Cada metro<br /> tiene propósito<span>.</span></h1>
-          <p className="hero-sub">
-            Diseñamos arquitectura contemporánea, estructuras, interiores y proyectos urbanos en Huancayo y Chachapoyas.
-          </p>
-        </div>
-
-        {active && (
-          <div className="hero-spot-card" role="region" aria-label={active.service}>
-            <div className="hero-spot-top">
-              <span className="hero-spot-kicker">{active.number} · {active.part}</span>
-              <button
-                type="button"
-                className="hero-spot-close"
-                aria-label="Cerrar detalle"
-                onClick={() => setActiveId(null)}
-              >
-                <Close size={15} />
-              </button>
-            </div>
-            <h2>{active.service}</h2>
-            <p>{active.summary}</p>
-            <a
-              className="hero-spot-cta"
-              href={`https://wa.me/51999999159?text=${encodeURIComponent(
-                `Hola Smithdelrio, seleccioné "${active.part}" (${active.service}) en su portada y quisiera cotizar.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsApp size={15} /> Cotizar este servicio <ArrowUpRight size={14} />
-            </a>
+        <div
+          className={`hero-logo-nav${activeSegment ? " has-active" : ""}`}
+          role="navigation"
+          aria-label="Logo interactivo de Smithdelrio"
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          <div className="sr-monogram">
+            {logoSegments.map(seg => {
+              const isCurrent = hoveredId === seg.id;
+              return (
+                <Link
+                  key={seg.id}
+                  href={seg.href}
+                  className={`${seg.className}${isCurrent ? " is-active" : ""}`}
+                  aria-label={`Ir a ${seg.label}`}
+                  title={`${seg.label} — ${seg.hint}`}
+                  onMouseEnter={() => setHoveredId(seg.id)}
+                  onFocus={() => setHoveredId(seg.id)}
+                  onBlur={() => setHoveredId(prev => (prev === seg.id ? null : prev))}
+                />
+              );
+            })}
           </div>
-        )}
+
+          <div className="sr-wordmark" aria-hidden="true">
+            {"SMITHDELRIO".split("").map((ch, i) => (
+              <span key={i}>{ch}</span>
+            ))}
+          </div>
+
+          <div className="sr-readout" aria-live="polite">
+            {activeSegment ? (
+              <>
+                <span className="sr-readout-num">{activeSegment.number}</span>
+                <span className="sr-readout-label">{activeSegment.label}</span>
+                <ArrowUpRight size={14} className="sr-readout-arrow" />
+                <span className="sr-readout-hint">{activeSegment.hint}</span>
+              </>
+            ) : (
+              <span className="sr-readout-idle">
+                Haz clic en cada bloque del logo para explorar el estudio
+              </span>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

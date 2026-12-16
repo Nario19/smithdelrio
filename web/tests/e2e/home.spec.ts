@@ -5,6 +5,8 @@ test("portada sin scroll, navegación a páginas y contacto", async ({ page }) =
   await expect(page.locator("html")).toHaveAttribute("lang", "es-PE");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cada metro tiene propósito.");
   await expect(page.locator(".hero video")).toBeVisible();
+  await expect(page.locator(".hero-spot")).toHaveCount(0);
+  await expect(page.locator(".sr-monogram a.sr-bar")).toHaveCount(5);
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 2)).toBe(true);
 
