@@ -6,7 +6,7 @@
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-  background: #111214;
+  background: #0d0e10;
   color: #ffffff;
 }
 
@@ -14,15 +14,20 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+  background: #0d0e10;
 }
 
+/* Interactive facade starts cleanly below the fixed top navbar so they never collide */
 .hero .scene {
   position: absolute;
-  inset: 0;
+  top: 86px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% - 86px);
   overflow: hidden;
-  background: #111214;
+  background: #0d0e10;
 }
 
 .hero-facade-svg {
@@ -35,8 +40,8 @@
 
 .hero-zone-poly {
   fill: rgba(255, 255, 255, 0);
-  stroke: rgba(255, 255, 255, .2);
-  stroke-width: 1.5;
+  stroke: rgba(255, 255, 255, .18);
+  stroke-width: 1.4;
   stroke-dasharray: 6 6;
   cursor: pointer;
   outline: none;
@@ -52,21 +57,72 @@
   stroke-dasharray: none;
 }
 
+/* Service-specific architectural animations */
+.anim-layer {
+  animation: animLayerFade .3s ease both;
+}
+@keyframes animLayerFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.anim-blueprint line {
+  stroke: rgba(255, 255, 255, .78);
+  stroke-width: 1.5;
+}
+
+.anim-interiors rect {
+  fill: rgba(255, 206, 128, .28);
+  animation: warmPulse 2.2s ease-in-out infinite alternate;
+}
+@keyframes warmPulse {
+  from { opacity: .45; }
+  to { opacity: .95; }
+}
+
+.anim-obras line {
+  stroke: #f6c982;
+  stroke-width: 2.5;
+}
+
+.anim-supervision .laser-line {
+  stroke: #7ee3b8;
+  stroke-width: 2;
+  stroke-dasharray: 12 6;
+  animation: laserDash 1.4s linear infinite;
+}
+.anim-supervision circle {
+  fill: #7ee3b8;
+}
+@keyframes laserDash {
+  to { stroke-dashoffset: -36; }
+}
+
+.anim-estructuras line {
+  stroke: rgba(130, 198, 255, .82);
+  stroke-width: 2;
+  stroke-dasharray: 10 6;
+  animation: structFlow 1.8s linear infinite;
+}
+@keyframes structFlow {
+  to { stroke-dashoffset: -32; }
+}
+
 .hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, .54) 0%, rgba(0, 0, 0, .14) 15%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, .14) 64%, rgba(0, 0, 0, .74) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .38) 100%);
+    linear-gradient(180deg, rgba(13, 14, 16, .92) 0%, rgba(13, 14, 16, .68) 84px, rgba(13, 14, 16, 0) 136px, rgba(0, 0, 0, .14) 68%, rgba(0, 0, 0, .74) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .38) 100%);
 }
 
 .hero-overlay {
   position: relative;
   z-index: 5;
   width: 100%;
-  padding: 112px clamp(20px, 3.6vw, 52px) clamp(24px, 4vh, 48px);
+  padding: 104px clamp(20px, 3.6vw, 52px) clamp(22px, 3.6vh, 42px);
   display: flex;
   flex-direction: row;
   align-items: flex-end;
@@ -78,7 +134,7 @@
 /* Large interactive 5-rectangle SR logo in Home */
 .hero-logo-nav {
   pointer-events: auto;
-  width: clamp(220px, 28vw, 390px);
+  width: clamp(220px, 27vw, 380px);
   max-width: 100%;
   display: flex;
   flex-direction: column;
@@ -116,7 +172,6 @@
     box-shadow .24s ease;
 }
 
-/* Exact 5-rectangle geometry of the Smithdelrio SR mark (200x72 coordinate grid) */
 .sr-bar--1 { left: 0%; top: 70.83%; width: 30.5%; height: 26.39%; }
 .sr-bar--2 { left: 30.5%; top: 2.78%; width: 9.5%; height: 94.44%; }
 .sr-bar--3 { left: 40%; top: 2.78%; width: 14%; height: 26.39%; }
@@ -199,21 +254,21 @@
   color: rgba(255, 255, 255, .9);
 }
 
-/* Casa Glicina-inspired synchronized quote panel */
+/* Synchronized 5-service quote panel */
 .hero-quote-panel {
   pointer-events: auto;
-  width: clamp(300px, 28vw, 390px);
+  width: clamp(310px, 29vw, 410px);
   max-width: 100%;
   margin-bottom: 52px;
-  padding: 20px;
-  background: rgba(12, 12, 11, .82);
+  padding: 18px 20px;
+  background: rgba(12, 12, 11, .84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, .18);
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, .48);
 }
 
@@ -221,7 +276,7 @@
 .hq-selected {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .hq-kicker {
@@ -233,7 +288,7 @@
 
 .hq-title {
   font-family: var(--font-display);
-  font-size: clamp(26px, 2.3vw, 34px);
+  font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 700;
   text-transform: uppercase;
   line-height: .98;
@@ -242,7 +297,7 @@
 }
 
 .hq-sub {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.45;
   color: rgba(255, 255, 255, .82);
   margin: 2px 0 0;
@@ -251,13 +306,13 @@
 .hq-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .hq-row {
   width: 100%;
-  min-height: 52px;
-  padding: 10px 13px;
+  min-height: 46px;
+  padding: 8px 12px;
   border: 1px solid rgba(255, 255, 255, .14);
   background: rgba(255, 255, 255, .05);
   color: #ffffff;
@@ -287,7 +342,7 @@
 }
 
 .hq-row-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -305,7 +360,7 @@
 }
 
 .hq-row-tag {
-  font: 10.5px monospace;
+  font: 10px monospace;
   text-transform: uppercase;
   letter-spacing: .04em;
   font-weight: 600;
@@ -314,12 +369,12 @@
 .hq-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .hq-back {
   align-self: flex-start;
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 10px 0 0;
   border: 0;
   background: transparent;
@@ -334,14 +389,14 @@
 .hq-fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hq-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 10.5px;
   letter-spacing: .04em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, .82);
@@ -350,12 +405,12 @@
 .hq-field input,
 .hq-field select {
   width: 100%;
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 10px;
   border: 1px solid rgba(255, 255, 255, .24);
   background: rgba(255, 255, 255, .08);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .hq-field select option {
@@ -365,7 +420,7 @@
 
 .hq-submit {
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid #f6c982;
   background: #f6c982;
@@ -387,28 +442,34 @@
 }
 
 @media (max-width: 960px) {
+  .hero .scene {
+    top: 72px;
+    height: calc(100% - 72px);
+  }
   .hero-overlay {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-end;
-    padding: 88px 16px 76px;
-    gap: 14px;
+    padding: 82px 14px 72px;
+    gap: 10px;
   }
   .hero-logo-nav {
-    width: min(210px, 60vw);
-    gap: 8px;
+    width: min(180px, 52vw);
+    gap: 6px;
   }
   .sr-readout { display: none; }
   .hero-quote-panel {
     width: 100%;
     margin-bottom: 0;
-    padding: 14px 16px;
-    gap: 10px;
+    padding: 12px 14px;
+    gap: 8px;
   }
   .hq-sub { display: none; }
-  .hq-row { min-height: 44px; padding: 8px 10px; }
+  .hq-row { min-height: 40px; padding: 6px 10px; }
+  .hq-row-level { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-logo-nav { transition: none; transform: none !important; opacity: 1 !important; }
+  .anim-layer, .anim-interiors rect, .anim-supervision .laser-line, .anim-estructuras line { animation: none; }
 }

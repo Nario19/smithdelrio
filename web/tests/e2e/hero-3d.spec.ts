@@ -1,19 +1,22 @@
 import { test, expect } from "@playwright/test";
 
-test("la portada muestra fachada interactiva con 4 niveles y cotizador directo", async ({ page }) => {
+test("la portada muestra fachada interactiva con 5 servicios y cotizador directo", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
   const hero = page.locator(".hero");
   await expect(hero.locator("svg.hero-facade-svg")).toBeVisible();
-  await expect(hero.locator(".hero-zone-poly")).toHaveCount(4);
-  await expect(hero.locator(".hq-row")).toHaveCount(4);
+  await expect(hero.locator(".hero-zone-poly")).toHaveCount(5);
+  await expect(hero.locator(".hq-row")).toHaveCount(5);
 
-  // Sincronización y apertura del mini cotizador en el Home
+  // Sincronización y apertura del mini cotizador en el Home + campo Otra ciudad y correo
   await hero.locator(".hq-row").first().click();
   await expect(hero.locator(".hq-form")).toBeVisible();
+  await hero.locator(".hq-form select").selectOption("Otra ciudad");
+  await expect(hero.getByPlaceholder(/Lima, Tarma/)).toBeVisible();
+  await expect(hero.getByPlaceholder("correo@ejemplo.com")).toBeVisible();
   await expect(hero.getByRole("button", { name: /Cotizar por WhatsApp/ })).toBeVisible();
-  await hero.getByRole("button", { name: /Cambiar nivel/ }).click();
+  await hero.getByRole("button", { name: /Cambiar servicio/ }).click();
   await expect(hero.locator(".hq-list")).toBeVisible();
   expect(errors).toEqual([]);
 });

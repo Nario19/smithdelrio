@@ -4,29 +4,33 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, WhatsApp } from "./icons";
 
 const projectTypes = [
-  "Vivienda unifamiliar",
-  "Vivienda multifamiliar",
-  "Proyecto comercial",
-  "Diseño de interiores / Remodelación",
-  "Diseño estructural y especialidades",
+  "Diseño Arquitectónico",
+  "Diseño de Interiores",
+  "Ejecución de Obras",
+  "Supervisión Técnica",
+  "Diseño Estructural y Especialidades",
 ] as const;
 
 const cities = ["Huancayo", "Chachapoyas", "Otra ciudad"] as const;
 
 export function QuickQuoteForm() {
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [type, setType] = useState<string>(projectTypes[0]);
   const [city, setCity] = useState<string>(cities[0]);
+  const [customCity, setCustomCity] = useState("");
   const [area, setArea] = useState("");
   const [notes, setNotes] = useState("");
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const resolvedCity = city === "Otra ciudad" ? customCity.trim() || "Otra ciudad" : city;
     const lines = [
       "Hola Smithdelrio, quisiera cotizar un proyecto:",
       name.trim() ? `- Nombre: ${name.trim()}` : null,
-      `- Tipo: ${type}`,
-      `- Ciudad: ${city}`,
+      email.trim() ? `- Correo: ${email.trim()}` : null,
+      `- Servicio: ${type}`,
+      `- Ciudad: ${resolvedCity}`,
       area.trim() ? `- Área aproximada: ${area.trim()} m²` : null,
       notes.trim() ? `- Detalle: ${notes.trim()}` : null,
     ].filter(Boolean);
@@ -50,7 +54,18 @@ export function QuickQuoteForm() {
         </label>
 
         <label className="quote-field">
-          <span>Tipo de proyecto</span>
+          <span>Correo electrónico</span>
+          <input
+            type="email"
+            required={city === "Otra ciudad"}
+            placeholder="correo@ejemplo.com"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+          />
+        </label>
+
+        <label className="quote-field">
+          <span>Servicio</span>
           <select value={type} onChange={e => setType(e.target.value)}>
             {projectTypes.map(item => (
               <option key={item} value={item}>{item}</option>
@@ -66,6 +81,19 @@ export function QuickQuoteForm() {
             ))}
           </select>
         </label>
+
+        {city === "Otra ciudad" && (
+          <label className="quote-field">
+            <span>Escribe el nombre de tu ciudad</span>
+            <input
+              type="text"
+              required
+              placeholder="Ej. Lima, Tarma, Jauja"
+              value={customCity}
+              onChange={e => setCustomCity(e.target.value)}
+            />
+          </label>
+        )}
 
         <label className="quote-field">
           <span>Área aproximada (m²)</span>

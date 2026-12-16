@@ -16,16 +16,14 @@ type LogoSegment = {
   className: string;
 };
 
-type FacadeZone = {
-  id: string;
+type ServiceZone = {
+  id: "arquitectura" | "interiores" | "obras" | "supervision" | "estructuras";
   number: string;
-  level: string;
   title: string;
+  level: string;
   tag: string;
   detail: string;
   points: string;
-  badgeX: number;
-  badgeY: number;
 };
 
 const logoSegments: LogoSegment[] = [
@@ -76,66 +74,70 @@ const logoSegments: LogoSegment[] = [
   },
 ];
 
-// Coordinates calibrated to /media/images/PROYECTO/2026/local-de-recepciones-huancan/render-03.webp (1440x810)
-const facadeZones: FacadeZone[] = [
+// 5 official services from BROCHURE SMITH DEL RIO mapped to render-03.webp (1440x810)
+const serviceZones: ServiceZone[] = [
   {
-    id: "azotea",
+    id: "arquitectura",
     number: "01",
-    level: "Azotea y pérgola",
-    title: "Ampliación y Estructuras",
-    tag: "ETABS · Supervisión",
-    detail: "Ampliaciones de últimos niveles, terrazas, estructuras sismorresistentes y supervisión.",
-    points: "228,88 1324,88 1324,188 228,188",
-    badgeX: 244,
-    badgeY: 108,
-  },
-  {
-    id: "residencial",
-    number: "02",
-    level: "Niveles 3 y 4 · Fachada",
-    title: "Vivienda Multifamiliar",
-    tag: "Diseño + 3D",
-    detail: "Edificios residenciales, casas de campo y departamentos con expediente municipal completo.",
+    title: "Diseño Arquitectónico",
+    level: "Fachada y volúmenes",
+    tag: "Anteproyecto · 3D",
+    detail: "Anteproyectos, proyectos integrales residenciales, comerciales y urbanos.",
     points: "158,188 1330,188 1330,428 158,428",
-    badgeX: 176,
-    badgeY: 212,
   },
   {
     id: "interiores",
-    number: "03",
-    level: "Nivel 2 · Galería",
+    number: "02",
     title: "Diseño de Interiores",
+    level: "Galería acristalada · Nivel 2",
     tag: "Espacios · Luz",
-    detail: "Remodelaciones integrales, iluminación arquitectónica, acabados y mobiliario a medida.",
+    detail: "Espacios funcionales con identidad material, iluminación y mobiliario a medida.",
     points: "222,458 1236,458 1236,540 222,540",
-    badgeX: 240,
-    badgeY: 478,
   },
   {
-    id: "comercial",
-    number: "04",
-    level: "Planta baja · Acceso",
-    title: "Local Comercial y Obra",
+    id: "obras",
+    number: "03",
+    title: "Ejecución de Obras",
+    level: "Planta baja · Acabados",
     tag: "Llave en mano",
-    detail: "Locales comerciales, hoteles, salones de recepciones y ejecución integral de obra.",
+    detail: "Construcción con control técnico, eficiencia en plazos y acabados de precisión.",
     points: "222,540 1236,540 1236,682 222,682",
-    badgeX: 240,
-    badgeY: 562,
+  },
+  {
+    id: "supervision",
+    number: "04",
+    title: "Supervisión Técnica",
+    level: "Azotea y control de obra",
+    tag: "Calidad · Norma",
+    detail: "Acompañamiento en obra, control de calidad y cumplimiento normativo.",
+    points: "228,104 1324,104 1324,188 228,188",
+  },
+  {
+    id: "estructuras",
+    number: "05",
+    title: "Diseño Estructural y Especialidades",
+    level: "Viga cabezal y ejes",
+    tag: "ETABS · BIM",
+    detail: "Ingeniería sismorresistente y coordinación integral de especialidades técnicas.",
+    points: "142,428 1352,428 1352,458 142,458",
   },
 ];
 
 export function Hero() {
   const [settled, setSettled] = useState(false);
   const [hoveredBarId, setHoveredBarId] = useState<string | null>(null);
-  const [activeZoneId, setActiveZoneId] = useState<string>("residencial");
-  const [quotingZoneId, setQuotingZoneId] = useState<string | null>(null);
+  const [activeZoneId, setActiveZoneId] = useState<ServiceZone["id"]>("arquitectura");
+  const [quotingZoneId, setQuotingZoneId] = useState<ServiceZone["id"] | null>(null);
   const [area, setArea] = useState("250");
   const [city, setCity] = useState("Huancayo");
+  const [customCity, setCustomCity] = useState("");
+  const [email, setEmail] = useState("");
   const [clientName, setClientName] = useState("");
 
   const activeSegment = logoSegments.find(seg => seg.id === hoveredBarId) ?? null;
-  const activeZone = facadeZones.find(z => z.id === activeZoneId) ?? facadeZones[0];
-  const quotingZone = facadeZones.find(z => z.id === quotingZoneId) ?? null;
+  const currentZoneId = quotingZoneId ?? activeZoneId;
+  const activeZone = serviceZones.find(z => z.id === currentZoneId) ?? serviceZones[0];
+  const quotingZone = serviceZones.find(z => z.id === quotingZoneId) ?? null;
 
   useEffect(() => {
     window.dispatchEvent(
@@ -168,10 +170,17 @@ export function Hero() {
     event.preventDefault();
     if (!quotingZone) return;
     const areaText = area.trim() ? `${area.trim()} m²` : "por definir";
-    const who = clientName.trim() ? `Soy ${clientName.trim()}. ` : "";
-    const msg = `${who}Hola Smithdelrio, seleccioné "${quotingZone.title}" (${quotingZone.level}) en su portada. Área aproximada: ${areaText}, ubicación: ${city}. Quisiera solicitar una cotización.`;
+    const resolvedCity = city === "Otra ciudad" ? customCity.trim() || "Otra ciudad" : city;
+    const lines = [
+      `Hola Smithdelrio, quisiera cotizar el servicio de ${quotingZone.title}:`,
+      clientName.trim() ? `- Nombre: ${clientName.trim()}` : null,
+      email.trim() ? `- Correo: ${email.trim()}` : null,
+      `- Ciudad: ${resolvedCity}`,
+      `- Área aproximada: ${areaText}`,
+    ].filter(Boolean);
+
     window.open(
-      `https://wa.me/51999999159?text=${encodeURIComponent(msg)}`,
+      `https://wa.me/51999999159?text=${encodeURIComponent(lines.join("\n"))}`,
       "_blank",
       "noopener,noreferrer"
     );
@@ -188,7 +197,7 @@ export function Hero() {
     >
       <h1 className="sr-only">Cada metro tiene propósito.</h1>
 
-      {/* Fullscreen architectural elevation with pixel-locked perspective SVG contours */}
+      {/* Architectural elevation positioned safely below the top navbar */}
       <div className="hero-backdrop">
         <div id="hero-scene" className="scene">
           <svg
@@ -196,7 +205,7 @@ export function Hero() {
             viewBox="0 0 1440 810"
             preserveAspectRatio="xMidYMid slice"
             role="group"
-            aria-label="Fachada arquitectónica interactiva de Smithdelrio con cuatro niveles cotizables"
+            aria-label="Fachada arquitectónica interactiva de Smithdelrio con cinco servicios cotizables"
           >
             <defs>
               <filter id="zoneGlow" x="-15%" y="-15%" width="130%" height="130%">
@@ -217,16 +226,59 @@ export function Hero() {
               preserveAspectRatio="xMidYMid slice"
             />
 
-            {/* Subtle dark architectural veil so illuminated contour stands out crisply */}
             <rect x="0" y="0" width="1440" height="810" fill="rgba(10, 10, 12, 0.28)" pointerEvents="none" />
 
-            {facadeZones.map(zone => {
-              const isCurrent = (quotingZoneId ?? activeZoneId) === zone.id;
+            {/* Service-specific animated architectural overlays */}
+            {currentZoneId === "arquitectura" && (
+              <g className="anim-layer anim-blueprint" pointerEvents="none" aria-hidden="true">
+                <line x1="120" y1="188" x2="1368" y2="188" />
+                <line x1="120" y1="308" x2="1368" y2="308" strokeDasharray="8 6" />
+                <line x1="120" y1="428" x2="1368" y2="428" />
+                <line x1="158" y1="164" x2="158" y2="452" />
+                <line x1="1330" y1="164" x2="1330" y2="452" />
+              </g>
+            )}
+
+            {currentZoneId === "interiores" && (
+              <g className="anim-layer anim-interiors" pointerEvents="none" aria-hidden="true">
+                <rect x="228" y="462" width="1002" height="74" />
+              </g>
+            )}
+
+            {currentZoneId === "obras" && (
+              <g className="anim-layer anim-obras" pointerEvents="none" aria-hidden="true">
+                <line x1="200" y1="682" x2="1260" y2="682" />
+                <line x1="222" y1="540" x2="222" y2="696" />
+                <line x1="1236" y1="540" x2="1236" y2="696" />
+              </g>
+            )}
+
+            {currentZoneId === "supervision" && (
+              <g className="anim-layer anim-supervision" pointerEvents="none" aria-hidden="true">
+                <line className="laser-line" x1="228" y1="146" x2="1324" y2="146" />
+                <circle cx="228" cy="146" r="5" />
+                <circle cx="776" cy="146" r="5" />
+                <circle cx="1324" cy="146" r="5" />
+              </g>
+            )}
+
+            {currentZoneId === "estructuras" && (
+              <g className="anim-layer anim-estructuras" pointerEvents="none" aria-hidden="true">
+                <line x1="260" y1="104" x2="260" y2="690" />
+                <line x1="510" y1="104" x2="510" y2="690" />
+                <line x1="760" y1="104" x2="760" y2="690" />
+                <line x1="1010" y1="104" x2="1010" y2="690" />
+                <line x1="1220" y1="104" x2="1220" y2="690" />
+              </g>
+            )}
+
+            {serviceZones.map(zone => {
+              const isCurrent = currentZoneId === zone.id;
               return (
                 <polygon
                   key={zone.id}
                   points={zone.points}
-                  className={`hero-zone-poly${isCurrent ? " is-active" : ""}`}
+                  className={`hero-zone-poly hero-zone-poly--${zone.id}${isCurrent ? " is-active" : ""}`}
                   filter={isCurrent ? "url(#zoneGlow)" : undefined}
                   role="button"
                   tabIndex={0}
@@ -311,20 +363,20 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right: Casa Glicina-inspired synchronized quote panel */}
-        <aside className="hero-quote-panel" aria-label="Cotizador interactivo por nivel del edificio">
+        {/* Right: Synchronized 5-service brochure quote panel */}
+        <aside className="hero-quote-panel" aria-label="Cotizador interactivo de servicios del estudio">
           {!quotingZone ? (
             <>
               <div className="hq-head">
-                <span className="hq-kicker">Cotización directa · Huancayo y Chachapoyas</span>
-                <h2 className="hq-title">Elige tu proyecto</h2>
+                <span className="hq-kicker">Servicios · Huancayo y Chachapoyas</span>
+                <h2 className="hq-title">Cotiza tu proyecto</h2>
                 <p className="hq-sub">
-                  Pasa el cursor por el edificio o la lista y haz clic para cotizar al instante.
+                  Pasa el cursor por el edificio o elige un servicio del estudio para cotizar al instante.
                 </p>
               </div>
 
-              <div className="hq-list" role="group" aria-label="Tipos de proyecto en fachada">
-                {facadeZones.map(zone => {
+              <div className="hq-list" role="group" aria-label="Servicios oficiales de Smithdelrio">
+                {serviceZones.map(zone => {
                   const isCurrent = activeZone.id === zone.id;
                   return (
                     <button
@@ -359,7 +411,7 @@ export function Hero() {
                 className="hq-back"
                 onClick={() => setQuotingZoneId(null)}
               >
-                <ArrowLeft size={14} /> Cambiar nivel
+                <ArrowLeft size={14} /> Cambiar servicio
               </button>
 
               <div className="hq-selected">
@@ -393,15 +445,41 @@ export function Hero() {
                 </label>
               </div>
 
-              <label className="hq-field">
-                <span>Tu nombre (opcional)</span>
-                <input
-                  type="text"
-                  value={clientName}
-                  onChange={e => setClientName(e.target.value)}
-                  placeholder="Ej. Carlos Mendoza"
-                />
-              </label>
+              {city === "Otra ciudad" && (
+                <label className="hq-field">
+                  <span>Escribe el nombre de tu ciudad</span>
+                  <input
+                    type="text"
+                    required
+                    value={customCity}
+                    onChange={e => setCustomCity(e.target.value)}
+                    placeholder="Ej. Lima, Tarma, Jauja"
+                  />
+                </label>
+              )}
+
+              <div className="hq-fields">
+                <label className="hq-field">
+                  <span>Tu nombre</span>
+                  <input
+                    type="text"
+                    value={clientName}
+                    onChange={e => setClientName(e.target.value)}
+                    placeholder="Ej. Carlos Mendoza"
+                  />
+                </label>
+
+                <label className="hq-field">
+                  <span>Correo electrónico</span>
+                  <input
+                    type="email"
+                    required={city === "Otra ciudad"}
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder="correo@ejemplo.com"
+                  />
+                </label>
+              </div>
 
               <button type="submit" className="hq-submit">
                 <WhatsApp size={16} /> Cotizar por WhatsApp <ArrowUpRight size={15} />
