@@ -34,6 +34,9 @@
   object-position: center;
   display: block;
   pointer-events: none;
+  filter: contrast(1.07) saturate(1.08) brightness(1.02);
+  transform: translateZ(0);
+  backface-visibility: hidden;
   transition: filter .6s ease, opacity .55s ease;
 }
 
@@ -70,8 +73,8 @@
   z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, .44) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, .14) 56%, rgba(0, 0, 0, .74) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, .52) 0%, rgba(0, 0, 0, .14) 44%, rgba(0, 0, 0, 0) 72%);
+    linear-gradient(180deg, rgba(0, 0, 0, .46) 0%, rgba(0, 0, 0, .14) 12%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, .72) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, .44) 0%, rgba(0, 0, 0, .1) 36%, rgba(0, 0, 0, 0) 60%);
 }
 
 .hero-overlay {
