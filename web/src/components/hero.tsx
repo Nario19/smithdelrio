@@ -43,6 +43,8 @@ export function Hero() {
             muted
             loop
             playsInline
+            disablePictureInPicture
+            controlsList="nodownload noplaybackrate noremoteplayback"
             preload="metadata"
             aria-label="Video arquitectónico de portada de Smithdelrio"
           />

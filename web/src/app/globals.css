@@ -36,9 +36,16 @@ button { cursor: pointer; min-height: 44px; }
   border-bottom: 1px solid transparent;
   transition: background-color .28s ease, color .28s ease, border-color .28s ease, backdrop-filter .28s ease;
 }
-.mast-bar.is-light { color: #ffffff; }
+.mast-bar.is-light {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(12, 12, 11, .76) 0%, rgba(12, 12, 11, .52) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: rgba(255, 255, 255, .1);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
 .mast-bar.is-light.is-scrolled {
-  background: rgba(17, 16, 15, .92);
+  background: rgba(14, 13, 12, .92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: rgba(255, 255, 255, .14);
