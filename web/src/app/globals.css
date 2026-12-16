@@ -111,7 +111,18 @@ button { cursor: pointer; min-height: 44px; }
 }
 .mast-links a:hover { opacity: 1; }
 .mast-links a:hover::after,
-.mast-links a.is-active::after { transform: scaleX(1); }
+.mast-links a.is-active::after,
+.mast-links a.is-preview::after { transform: scaleX(1); }
+.mast-links a.is-preview {
+  opacity: 1;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.mast-links a.is-preview::after {
+  height: 2.5px;
+  background: var(--preview-color, currentColor);
+  box-shadow: 0 0 10px var(--preview-color, currentColor);
+}
 
 /* Home locked to 100svh with zero scroll; subpages offset below fixed navbar */
 .home-only { height: 100svh; overflow: hidden; }

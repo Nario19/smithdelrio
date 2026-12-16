@@ -145,10 +145,10 @@
 .hero-logo-nav .sr-bar:focus-visible,
 .hero-logo-nav .sr-bar.is-active {
   opacity: 1;
-  background: #d8653c;
+  background: var(--bar-color, #d8653c);
   transform: scale(1.035);
   z-index: 2;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .45), 0 10px 26px rgba(0, 0, 0, .48);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 10px 26px rgba(0, 0, 0, .5);
 }
 
 .sr-wordmark {
@@ -175,11 +175,19 @@
   text-shadow: 0 1px 8px rgba(0, 0, 0, .65);
 }
 
+.sr-readout-swatch {
+  width: 9px;
+  height: 9px;
+  background: var(--bar-color, #ffffff);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
 .sr-readout-num {
   font-family: monospace;
   font-size: 12px;
   letter-spacing: .08em;
-  color: #ff9f7c;
+  color: rgba(255, 255, 255, .86);
 }
 
 .sr-readout-label {

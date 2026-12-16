@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 
 const navItems = [
   { href: "/", label: "Inicio", menuLabel: "Inicio" },
@@ -18,7 +19,20 @@ export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
+  const [preview, setPreview] = useState<{ href: string | null; color: string | null }>({
+    href: null,
+    color: null,
+  });
   const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onPreview = (event: Event) => {
+      const detail = (event as CustomEvent<{ href: string | null; color: string | null }>).detail;
+      setPreview(detail ?? { href: null, color: null });
+    };
+    window.addEventListener("sr-nav-preview", onPreview);
+    return () => window.removeEventListener("sr-nav-preview", onPreview);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -56,12 +70,22 @@ export function Header() {
             <div className="mast-links" role="navigation" aria-label="Accesos rápidos">
               {navItems.map(item => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                const isPreview = isHome && preview.href === item.href;
+                const classes = [
+                  active ? "is-active" : "",
+                  isPreview ? "is-preview" : "",
+                ].filter(Boolean).join(" ") || undefined;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={active ? "is-active" : undefined}
+                    className={classes}
+                    style={
+                      isPreview && preview.color
+                        ? ({ "--preview-color": preview.color } as CSSProperties)
+                        : undefined
+                    }
                   >
                     {item.label}
                   </Link>

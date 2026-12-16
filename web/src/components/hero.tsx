@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { ArrowUpRight } from "./icons";
 import "@/features/hero/hero.css";
 
@@ -11,6 +12,7 @@ type LogoSegment = {
   label: string;
   href: string;
   hint: string;
+  color: string;
   className: string;
 };
 
@@ -21,6 +23,7 @@ const logoSegments: LogoSegment[] = [
     label: "Nuestros proyectos",
     href: "/proyectos",
     hint: "Ciudad interactiva con 24 obras reales",
+    color: "#d8653c",
     className: "sr-bar sr-bar--1",
   },
   {
@@ -29,6 +32,7 @@ const logoSegments: LogoSegment[] = [
     label: "+Proyectos",
     href: "/galeria",
     hint: "Galería arquitectónica y fichas completas",
+    color: "#3b82b6",
     className: "sr-bar sr-bar--2",
   },
   {
@@ -37,6 +41,7 @@ const logoSegments: LogoSegment[] = [
     label: "Quiénes somos",
     href: "/nosotros",
     hint: "Misión, visión y proceso de trabajo",
+    color: "#4f9a78",
     className: "sr-bar sr-bar--3",
   },
   {
@@ -45,6 +50,7 @@ const logoSegments: LogoSegment[] = [
     label: "Servicios",
     href: "/servicios",
     hint: "Arquitectura, interiores, estructuras y obra",
+    color: "#d49b38",
     className: "sr-bar sr-bar--4",
   },
   {
@@ -53,6 +59,7 @@ const logoSegments: LogoSegment[] = [
     label: "Contacto",
     href: "/contacto",
     hint: "Cotizador rápido y sedes en Huancayo y Chachapoyas",
+    color: "#c9566e",
     className: "sr-bar sr-bar--5",
   },
 ];
@@ -64,6 +71,23 @@ export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const activeSegment = logoSegments.find(seg => seg.id === hoveredId) ?? null;
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("sr-nav-preview", {
+        detail: activeSegment
+          ? { href: activeSegment.href, color: activeSegment.color }
+          : { href: null, color: null },
+      })
+    );
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent("sr-nav-preview", {
+          detail: { href: null, color: null },
+        })
+      );
+    };
+  }, [activeSegment]);
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -130,6 +154,7 @@ export function Hero() {
                   key={seg.id}
                   href={seg.href}
                   className={`${seg.className}${isCurrent ? " is-active" : ""}`}
+                  style={{ "--bar-color": seg.color } as CSSProperties}
                   aria-label={`Ir a ${seg.label}`}
                   title={`${seg.label} — ${seg.hint}`}
                   onMouseEnter={() => setHoveredId(seg.id)}
@@ -146,9 +171,18 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="sr-readout" aria-live="polite">
+          <div
+            className="sr-readout"
+            style={
+              activeSegment
+                ? ({ "--bar-color": activeSegment.color } as CSSProperties)
+                : undefined
+            }
+            aria-live="polite"
+          >
             {activeSegment ? (
               <>
+                <span className="sr-readout-swatch" aria-hidden="true" />
                 <span className="sr-readout-num">{activeSegment.number}</span>
                 <span className="sr-readout-label">{activeSegment.label}</span>
                 <ArrowUpRight size={14} className="sr-readout-arrow" />
