@@ -1,39 +1,47 @@
 import { expect, test } from "@playwright/test";
 
-test("portada, modos, navegación y contacto", async ({ page }) => {
+test("portada sin scroll, navegación a páginas y contacto", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "es-PE");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cada metro tiene propósito.");
   await expect(page.locator(".hero video")).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 2)).toBe(true);
+
   if (await page.locator(".menu").isVisible()) {
     await page.locator(".menu").click();
     await page.keyboard.press("Escape");
     await expect(page.locator(".menu")).toBeFocused();
     await page.locator(".menu").click();
   }
-  await page.getByRole("link", { name: "Servicios" }).click();
-  await expect(page.locator("#servicios")).toBeInViewport();
-  if (await page.locator(".menu").isVisible()) {
-    await page.locator(".menu").click();
-  }
-  await page.getByRole("link", { name: /Contacto/ }).click();
-  await expect(page.locator("footer")).toBeInViewport();
+  await page.locator("#nav").getByRole("link", { name: "Servicios", exact: true }).click();
+  await page.waitForURL("**/servicios");
+  await expect(page.locator("#servicios")).toBeVisible();
+
+  await page.locator(".menu").click();
+  await page.locator("#nav").getByRole("link", { name: "Contacto", exact: true }).click();
+  await page.waitForURL("**/contacto");
+  await expect(page.locator("footer")).toBeVisible();
   await expect(page.locator("footer a").first()).toHaveAttribute("href", "mailto:smithdelrio@gmail.com");
-  await expect(page.locator("a[href^='tel:']")).toHaveAttribute("href","tel:+51999999159");
+  await expect(page.locator("a[href^='tel:']")).toHaveAttribute("href", "tel:+51999999159");
 });
 
 test("índice y acceso directo a fichas", async ({ page }) => {
   await page.goto("/");
   await page.locator(".menu").click();
   await page.locator("#nav").getByRole("link", { name: "Nuestros proyectos", exact: true }).click();
-  await expect(page.locator("#proyectos")).toBeInViewport();
+  await page.waitForURL("**/proyectos");
+  await expect(page.locator("#proyectos")).toBeVisible();
+
   await page.getByRole("link", { name: /Local Huancán/ }).click();
-  await page.waitForURL("**/proyectos/local-huancan-2026"); await page.reload();
+  await page.waitForURL("**/proyectos/local-huancan-2026");
+  await page.reload();
   await expect(page.locator("h1")).toContainText("Local Huancán");
   await page.getByRole("link", { name: /Volver a proyectos/ }).click();
-  await expect(page.locator("#proyectos")).toBeInViewport();
+  await page.waitForURL("**/proyectos");
+  await expect(page.locator("#proyectos")).toBeVisible();
 
-  const result = await page.goto("/proyectos/obra-inexistente"); expect(result?.status()).toBe(404);
+  const result = await page.goto("/proyectos/obra-inexistente");
+  expect(result?.status()).toBe(404);
   await expect(page.locator("h1")).toContainText("Página no encontrada");
 });

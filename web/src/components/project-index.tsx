@@ -6,7 +6,7 @@ export function ProjectIndex() {
     <section id="proyectos">
       <div className="wrap">
         <p className="eyebrow">01&emsp;Nuestros proyectos</p>
-        <h2>Nuestros proyectos<span>.</span></h2>
+        <h1>Nuestros proyectos<span>.</span></h1>
         <City projects={visibleProjects()} />
       </div>
     </section>

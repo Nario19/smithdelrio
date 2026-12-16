@@ -47,7 +47,7 @@ export function ProjectGalleryGrid({ projects }: { projects: Project[] }) {
         <div className="mosaic-head">
           <div>
             <p className="eyebrow">+Proyectos · Vista galería</p>
-            <h2>+Proyectos<span>.</span></h2>
+            <h1>+Proyectos<span>.</span></h1>
           </div>
           {years.length > 0 && (
             <div role="group" aria-label="Filtrar galería por año" className="modes">

@@ -22,6 +22,7 @@ Registro de decisiones del usuario. Fecha de registro inicial 13 de diciembre de
 | D16 · 2026-12-15 | Incorporar herramientas comerciales previas a la demo: cotizador rápido conectado a WhatsApp en Contacto, botón «Cotizar un proyecto similar» en cada ficha de proyecto, sección «Cómo trabajamos» en 4 pasos y enlaces de Instagram y TikTok en el footer. | Añadidos `quick-quote-form.tsx`, botón en `project-detail-view.tsx`, sección `#proceso` en `page.tsx` y redes completas en `layout.tsx`. |
 | D17 · 2026-12-16 | Representar cada proyecto en la ciudad isométrica según su tipología real (casa con techo inclinado, edificio de departamentos con balcones y pérgola, local comercial acristalado y pabellón urbano). | Campo opcional `kind` en `catalog.ts` y `projects.json`, con 4 volúmenes SVG diferenciados en `web/src/features/city/building.tsx`. |
 | D18 · 2026-12-16 | Convertir la sección Servicios en una fachada/corte arquitectónico interactivo donde al pasar el cursor o hacer clic en cada zona del edificio se ilumina el servicio correspondiente y permite cotizarlo directo por WhatsApp. | Nuevo componente `web/src/components/interactive-facade.tsx` integrado en `#servicios`. |
+| D19 · 2026-12-16 | Convertir `/` exclusivamente en el Home a pantalla completa sin scroll, separar cada sección en su propia página (`/proyectos`, `/galeria`, `/nosotros`, `/equipo`, `/servicios`, `/contacto`) y eliminar la sección «Más proyectos». | Creadas las 6 rutas dedicadas, `SiteFooter` en páginas internas y navegación por rutas en `header.tsx`. |
 
 ## Pendiente de decisión
 

@@ -1,12 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+const navItems = [
+  { href: "/", label: "Inicio", menuLabel: "Inicio" },
+  { href: "/proyectos", label: "Nuestros proyectos", menuLabel: "Nuestros proyectos" },
+  { href: "/galeria", label: "+Proyectos", menuLabel: "+Proyectos" },
+  { href: "/nosotros", label: "Quiénes somos", menuLabel: "Quiénes somos" },
+  { href: "/equipo", label: "Equipo", menuLabel: "Nuestro equipo de trabajo" },
+  { href: "/servicios", label: "Servicios", menuLabel: "Servicios" },
+  { href: "/contacto", label: "Contacto", menuLabel: "Contacto" },
+];
+
 export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [overLight, setOverLight] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -18,34 +29,11 @@ export function Header() {
     };
   }, [open]);
 
-  useEffect(() => {
-    const hero = document.getElementById("portada");
-    if (!hero) {
-      const id = requestAnimationFrame(() => {
-        setScrolled(true);
-        setOverLight(true);
-      });
-      return () => cancelAnimationFrame(id);
-    }
-    const update = () => {
-      const rect = hero.getBoundingClientRect();
-      setScrolled(window.scrollY > 16);
-      setOverLight(rect.bottom <= 80);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  const darkTone = open || overLight;
+  const darkTone = open || !isHome;
 
   return (
     <header
-      className={`mast-bar${open ? " menu-open" : ""}${scrolled ? " is-scrolled" : ""}${darkTone ? " is-dark" : " is-light"}`}
+      className={`mast-bar${open ? " menu-open" : ""}${darkTone ? " is-dark" : " is-light"}`}
       onKeyDown={e => {
         if (e.key === "Escape" && open) {
           setOpen(false);
@@ -66,14 +54,19 @@ export function Header() {
         <div className="mast-right">
           {!open && (
             <div className="mast-links" role="navigation" aria-label="Accesos rápidos">
-              <Link href="/#portada">Inicio</Link>
-              <Link href="/#proyectos">Nuestros proyectos</Link>
-              <Link href="/#portafolio">Más proyectos</Link>
-              <Link href="/#galeria-proyectos">+Proyectos</Link>
-              <Link href="/#estudio">Quiénes somos</Link>
-              <Link href="/#equipo">Equipo</Link>
-              <Link href="/#servicios">Servicios</Link>
-              <Link href="/#contacto">Contacto</Link>
+              {navItems.map(item => {
+                const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={active ? "is-active" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </div>
           )}
 
@@ -98,22 +91,19 @@ export function Header() {
       <nav id="nav" aria-label="Principal" className={open ? "open" : ""} onClick={() => setOpen(false)}>
         <div className="nav-inner">
           <div className="nav-links">
-            <Link href="/#portada">Inicio</Link>
-            <Link href="/#proyectos">Nuestros proyectos</Link>
-            <Link href="/#portafolio">Más proyectos</Link>
-            <Link href="/#galeria-proyectos">+Proyectos</Link>
-            <Link href="/#estudio">Quiénes somos</Link>
-            <Link href="/#equipo">Nuestro equipo de trabajo</Link>
-            <Link href="/#servicios">Servicios</Link>
-            <Link href="/#contacto">Contacto</Link>
+            {navItems.map(item => (
+              <Link key={item.href} href={item.href}>
+                {item.menuLabel}
+              </Link>
+            ))}
           </div>
           <div className="nav-tags" aria-label="Especialidades y sedes">
             <div className="nav-tag-row">
-              <Link href="/#proyectos">Residencial</Link>
-              <Link href="/#proyectos">Comercial</Link>
-              <Link href="/#proyectos">Interiores</Link>
-              <Link href="/#servicios">Estructuras</Link>
-              <Link href="/#proyectos">Urbanismo</Link>
+              <Link href="/proyectos">Residencial</Link>
+              <Link href="/proyectos">Comercial</Link>
+              <Link href="/galeria">Interiores</Link>
+              <Link href="/servicios">Estructuras</Link>
+              <Link href="/proyectos">Urbanismo</Link>
             </div>
             <div className="nav-tag-row nav-tag-row--muted">
               <span>Huancayo</span>

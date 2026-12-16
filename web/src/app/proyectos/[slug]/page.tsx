@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { visibleProjects } from "@/lib/visible-projects";
 import { ArrowLeft } from "@/components/icons";
 import { ProjectDetailView } from "@/components/project-detail-view";
+import { SiteFooter } from "@/components/site-footer";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,13 +28,16 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <main id="contenido" tabIndex={-1} className="wrap detail">
-      <Link className="contact" href="/#proyectos"><ArrowLeft size={15} /> Volver a proyectos</Link>
-      <h1 className="sr-only">{project.title}</h1>
-      <div className="detail-shell">
-        <ProjectDetailView project={project} />
-      </div>
-    </main>
+    <>
+      <main id="contenido" tabIndex={-1} className="wrap detail">
+        <Link className="contact" href="/proyectos"><ArrowLeft size={15} /> Volver a proyectos</Link>
+        <h1 className="sr-only">{project.title}</h1>
+        <div className="detail-shell">
+          <ProjectDetailView project={project} />
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
 

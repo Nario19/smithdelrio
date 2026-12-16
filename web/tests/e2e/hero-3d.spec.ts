@@ -26,7 +26,8 @@ test("sin WebGL se conserva la portada y la navegación a proyectos", async ({ p
   await expect(page.locator(".hero video.hero-video")).toBeVisible();
   await page.locator(".menu").click();
   await page.locator("#nav").getByRole("link", { name: "Nuestros proyectos", exact: true }).click();
-  await expect(page.locator("#proyectos")).toBeInViewport();
+  await page.waitForURL("**/proyectos");
+  await expect(page.locator("#proyectos")).toBeVisible();
 });
 
 test("con movimiento reducido el video no se reproduce automáticamente", async ({ page }) => {

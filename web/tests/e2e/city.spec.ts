@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("ciudad real ordenada por años, filtro, ficha y vistas independientes", async ({ page }) => {
-  await page.goto("/#proyectos");
+  await page.goto("/proyectos");
   const city = page.locator("#proyectos");
   const plots = city.locator(".plot");
   const list = city.locator(".city-index button");
