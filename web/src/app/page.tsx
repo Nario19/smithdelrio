@@ -8,6 +8,7 @@ import { ProjectGalleryGrid } from "@/components/project-gallery-grid";
 import { SectionRail } from "@/components/section-rail";
 import { Reveal } from "@/components/reveal";
 import { CountUp } from "@/components/count-up";
+import { InteractiveFacade } from "@/components/interactive-facade";
 import { ArrowRight } from "@/components/icons";
 import { brochureProjects, studioInfo, totalAreaM2 } from "@/data/brochure";
 import { visibleProjects } from "@/lib/visible-projects";
@@ -90,22 +91,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="servicios" className="wrap block-section">
+      <section id="servicios" className="wrap services-interactive-section">
         <p className="eyebrow">05&emsp;Servicios</p>
         <h2>Qué hacemos<span>.</span></h2>
-        <ul className="services">
-          {studioInfo.services.map(service => (
-            <li key={service.number}>
-              <div className="service-row">
-                <span className="service-num">{service.number}</span>
-                <div>
-                  <strong>{service.title}</strong>
-                  <p>{service.detail}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <InteractiveFacade />
       </section>
 
       <section id="proceso" className="wrap process-section">
