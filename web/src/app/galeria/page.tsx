@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 export function generateMetadata() {
   return pageMetadata(
     "+Proyectos | Smithdelrio",
-    "Galería visual de los 24 proyectos arquitectónicos de Smithdelrio filtrados por año.",
+    "Galería visual de los 19 proyectos arquitectónicos de Smithdelrio filtrados por año.",
     "/galeria",
     undefined,
     !repositoryOnly()

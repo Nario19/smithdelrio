@@ -5,7 +5,7 @@ const label = z.string().trim().min(1);
 const asset = z.strictObject({
   src: z.union([
     z.string().regex(/^\/media\/[0-9a-f-]{36}\.webp$/),
-    z.string().regex(/^\/media\/images\/proyectos\/[a-z0-9-]+\/[a-z0-9-]+\.(?:avif|webp)$/),
+    z.string().regex(/^\/media\/images\/PROYECTO\/[0-9]{4}\/[a-z0-9-]+\/[a-z0-9-]+\.(?:avif|webp)$/),
     z.string().regex(/^\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.(?:avif|webp)$/),
   ]),
   alt: label,

@@ -22,7 +22,7 @@ const logoSegments: LogoSegment[] = [
     number: "01",
     label: "Nuestros proyectos",
     href: "/proyectos",
-    hint: "Ciudad interactiva con 24 obras reales",
+    hint: "Ciudad interactiva con 19 obras reales",
     color: "#d8653c",
     className: "sr-bar sr-bar--1",
   },

@@ -35,10 +35,10 @@ test("índice y acceso directo a fichas", async ({ page }) => {
   await page.waitForURL("**/proyectos");
   await expect(page.locator("#proyectos")).toBeVisible();
 
-  await page.getByRole("link", { name: /Local Huancán/ }).click();
-  await page.waitForURL("**/proyectos/local-huancan-2026");
+  await page.getByRole("link", { name: /Casa de Campo A Chachapoyas/ }).click();
+  await page.waitForURL("**/proyectos/casa-de-campo-a-chachapoyas");
   await page.reload();
-  await expect(page.locator("h1")).toContainText("Local Huancán");
+  await expect(page.locator("h1")).toContainText("Casa de Campo A Chachapoyas");
   await page.getByRole("link", { name: /Volver a proyectos/ }).click();
   await page.waitForURL("**/proyectos");
   await expect(page.locator("#proyectos")).toBeVisible();

@@ -8,15 +8,15 @@ test("ciudad real ordenada por años, filtro, ficha y vistas independientes", as
 
   await expect(city).not.toContainText("Casa Patio");
   await expect(city).not.toContainText("Torre Jardín");
-  await expect(plots).toHaveCount(24);
-  await expect(list).toHaveCount(24);
+  await expect(plots).toHaveCount(19);
+  await expect(list).toHaveCount(19);
   await expect(city.locator(".city-preview img")).toBeVisible();
 
-  // Filtrado por año 2025 (5 obras reales)
+  // Filtrado por año 2025 (4 obras reales)
   const yearGroup = city.getByRole("group", { name: "Filtrar ciudad por año" });
   await yearGroup.getByRole("button", { name: "2025" }).click();
-  await expect(plots).toHaveCount(5);
-  await expect(list).toHaveCount(5);
+  await expect(plots).toHaveCount(4);
+  await expect(list).toHaveCount(4);
   await expect(city.locator("h3")).toHaveText("Double Block");
 
   // Seleccionar una obra en el mapa y cambiar modos de vista independientes
@@ -35,16 +35,16 @@ test("ciudad real ordenada por años, filtro, ficha y vistas independientes", as
 
   await list.first().click();
   await city.getByRole("button", { name: "Proyecto anterior" }).click();
-  await expect(city.locator(".pager span")).toHaveText("05 / 05");
+  await expect(city.locator(".pager span")).toHaveText("04 / 04");
   await city.getByRole("button", { name: "Proyecto siguiente" }).click();
   await expect(city.locator('.plot[aria-label$="Double Block"]')).toHaveAttribute("aria-pressed", "true");
   await city.locator('.plot[aria-label$="Multifamiliar Valle"]').press("Space");
   await expect(city.locator("h3")).toHaveText("Multifamiliar Valle");
-  await city.locator('.plot[aria-label$="Sandoval"]').press("Enter");
-  await expect(city.locator(".city-info a")).toHaveAttribute("href", "/proyectos/sandoval");
+  await city.locator('.plot[aria-label$="Umbrales"]').press("Enter");
+  await expect(city.locator(".city-info a")).toHaveAttribute("href", "/proyectos/umbrales");
 
   // Volver a Todos
   await yearGroup.getByRole("button", { name: /Todos/ }).click();
-  await expect(plots).toHaveCount(24);
+  await expect(plots).toHaveCount(19);
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
 });
