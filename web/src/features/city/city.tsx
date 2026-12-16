@@ -10,6 +10,13 @@ import { cityLayout, numberLabel, selectionIndex } from "./geometry";
 import { Building, Parcel } from "./building";
 import "./city.css";
 
+const kindLabels = {
+  house: "Casa",
+  apartment: "Departamentos",
+  commercial: "Local comercial",
+  urban: "Proyecto urbano",
+} as const;
+
 export function City({ projects, previewId }: { projects: Project[]; previewId?: string }) {
   const ordered = useMemo(
     () => [...projects].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)),
@@ -107,7 +114,7 @@ export function City({ projects, previewId }: { projects: Project[]; previewId?:
                 }}
               >
                 <g className="tower">
-                  <Building levels={levels} color={p.color} />
+                  <Building levels={levels} color={p.color} kind={p.kind} />
                   <g transform={`translate(0 ${-102 - levels * 20})`}>
                     <path d="M0 0v26" stroke="currentColor" strokeWidth="2" />
                     <circle r="20" />
@@ -134,6 +141,7 @@ export function City({ projects, previewId }: { projects: Project[]; previewId?:
             )}
             <small>
               {current.year ? `${current.year} · ` : ""}
+              {current.kind ? `${kindLabels[current.kind]} · ` : ""}
               {current.status === "demo"
                 ? "Ejemplo conceptual"
                 : current.status === "draft"

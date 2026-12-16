@@ -5,6 +5,7 @@
     "title": "Local Huancán",
     "text": "Proyecto comercial y de recepciones en Huancán, Huancayo.",
     "year": 2026,
+    "kind": "commercial",
     "floors": 3,
     "color": "#7a6f66",
     "plot": {
@@ -57,6 +58,7 @@
     "title": "Double Block",
     "text": "Vivienda multifamiliar de 1,100 m² en Psje. Los Claveles, Huancayo.",
     "year": 2025,
+    "kind": "apartment",
     "floors": 6,
     "color": "#585652",
     "plot": {
@@ -109,6 +111,7 @@
     "title": "Royal House",
     "text": "Vivienda multifamiliar de 230 m² en Urb. La Planicie, Huancayo.",
     "year": 2025,
+    "kind": "apartment",
     "floors": 4,
     "color": "#b68c6e",
     "plot": {
@@ -161,6 +164,7 @@
     "title": "Multifamiliar Valle",
     "text": "Vivienda multifamiliar de 690 m² en Psje. Calmell del Solar, Huancayo.",
     "year": 2025,
+    "kind": "apartment",
     "floors": 5,
     "color": "#8c7d70",
     "plot": {
@@ -189,6 +193,7 @@
     "title": "Sandoval",
     "text": "Ampliación y remodelación de vivienda multifamiliar de 200 m² en El Tambo, Huancayo.",
     "year": 2025,
+    "kind": "house",
     "floors": 4,
     "color": "#c29d7d",
     "plot": {
@@ -217,6 +222,7 @@
     "title": "Contreras 02",
     "text": "Proyecto residencial contemporáneo desarrollado en 2025.",
     "year": 2025,
+    "kind": "apartment",
     "floors": 5,
     "color": "#4d4c49",
     "plot": {
@@ -245,6 +251,7 @@
     "title": "Casa Blanca",
     "text": "Ampliación de vivienda multifamiliar de 225 m² en Chilca, Huancayo.",
     "year": 2024,
+    "kind": "house",
     "floors": 4,
     "color": "#d8d4cd",
     "plot": {
@@ -297,6 +304,7 @@
     "title": "Multifamiliar Guzmán",
     "text": "Proyecto de vivienda multifamiliar contemporánea en Huancayo.",
     "year": 2024,
+    "kind": "apartment",
     "floors": 5,
     "color": "#a67559",
     "plot": {
@@ -343,6 +351,7 @@
     "title": "Contreras",
     "text": "Edificio residencial y diseño de interiores desarrollado en 2024.",
     "year": 2024,
+    "kind": "apartment",
     "floors": 5,
     "color": "#3d3b38",
     "plot": {
@@ -395,6 +404,7 @@
     "title": "Residencial Lux",
     "text": "Remodelación de vivienda multifamiliar de 60 m² en Huancayo.",
     "year": 2024,
+    "kind": "house",
     "floors": 3,
     "color": "#9c856f",
     "plot": {
@@ -417,6 +427,7 @@
     "title": "Las Colinas",
     "text": "Vivienda unifamiliar y residencia estudiantil de 360 m² en San Antonio, Huancayo.",
     "year": 2024,
+    "kind": "house",
     "floors": 4,
     "color": "#cf916b",
     "plot": {
@@ -457,6 +468,7 @@
     "title": "Rafael Barzola",
     "text": "Proyecto residencial de arquitectura contemporánea desarrollado en 2023.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 5,
     "color": "#b66d52",
     "plot": {
@@ -497,6 +509,7 @@
     "title": "Proyecto Kevin",
     "text": "Vivienda residencial contemporánea con integración de terrazas.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 4,
     "color": "#7d776f",
     "plot": {
@@ -531,6 +544,7 @@
     "title": "Familia Ríos",
     "text": "Vivienda multifamiliar contemporánea diseñada para la familia Ríos.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 5,
     "color": "#8e6b58",
     "plot": {
@@ -571,6 +585,7 @@
     "title": "La Huandina · Orcotuna",
     "text": "Vivienda-huerto de 1,270 m² en cuatro bloques en Orcotuna, Concepción.",
     "year": 2023,
+    "kind": "house",
     "floors": 3,
     "color": "#7f8f6b",
     "plot": {
@@ -623,6 +638,7 @@
     "title": "Proyecto Bonifacio",
     "text": "Vivienda contemporánea de líneas limpias desarrollada en 2023.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 4,
     "color": "#a89b8d",
     "plot": {
@@ -651,6 +667,7 @@
     "title": "Block Barbacoa",
     "text": "Espacio social y volumen arquitectónico de barbacoa y recreación.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 2,
     "color": "#6b5d54",
     "plot": {
@@ -685,6 +702,7 @@
     "title": "House Colors",
     "text": "Vivienda multifamiliar con acentos cromáticos y composición de balcones.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 5,
     "color": "#cb755c",
     "plot": {
@@ -725,6 +743,7 @@
     "title": "Proyecto Deyvi",
     "text": "Proyecto residencial multifamiliar con fachada contemporánea.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 5,
     "color": "#687075",
     "plot": {
@@ -765,6 +784,7 @@
     "title": "Proyecto Ferrocarril",
     "text": "Propuesta arquitectónica urbana y residencial en Huancayo.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 6,
     "color": "#55585c",
     "plot": {
@@ -793,6 +813,7 @@
     "title": "Local Huarivilca",
     "text": "Local de recepciones de 605 m² en Huancán, Huancayo.",
     "year": 2023,
+    "kind": "commercial",
     "floors": 2,
     "color": "#9a7a63",
     "plot": {
@@ -815,6 +836,7 @@
     "title": "Slat House · Pilcomayo",
     "text": "Vivienda multifamiliar de 600 m² en Pilcomayo, Huancayo.",
     "year": 2023,
+    "kind": "apartment",
     "floors": 5,
     "color": "#8b6f5c",
     "plot": {
@@ -867,6 +889,7 @@
     "title": "The Slope · Pichanaki",
     "text": "Vivienda unifamiliar de 250 m² en Pichanaki, Junín.",
     "year": 2023,
+    "kind": "house",
     "floors": 3,
     "color": "#6f8266",
     "plot": {
@@ -889,6 +912,7 @@
     "title": "Puente Urbano",
     "text": "Proyecto de infraestructura y arquitectura urbana desarrollado en 2023.",
     "year": 2023,
+    "kind": "urban",
     "floors": 2,
     "color": "#7c848a",
     "plot": {
