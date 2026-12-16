@@ -79,7 +79,7 @@
 
 .hero-overlay {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   width: 100%;
   padding: 120px clamp(20px, 3.6vw, 48px) clamp(24px, 3.6vh, 42px);
   display: flex;
@@ -90,6 +90,140 @@
   gap: 20px 32px;
   pointer-events: none;
 }
+
+/* Interactive hotspots directly over the Home architectural video */
+.hero-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.hero-spot:hover { opacity: 1; }
+
+.hero-spot-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, .55);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .55);
+  transition: transform .24s ease, background-color .24s ease, border-color .24s ease;
+}
+.hero-spot-ring {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, .82);
+  animation: spotPulse 2.4s ease-out infinite;
+}
+.hero-spot:hover .hero-spot-core,
+.hero-spot.is-active .hero-spot-core {
+  background: #b64c28;
+  border-color: #ffffff;
+  transform: scale(1.25);
+}
+.hero-spot.is-active .hero-spot-ring {
+  border-color: #ffffff;
+  background: rgba(182, 76, 40, .24);
+}
+
+@keyframes spotPulse {
+  0% { opacity: .85; transform: scale(.7); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
+.hero-spot-card {
+  pointer-events: auto;
+  width: min(340px, 90vw);
+  margin-bottom: 58px;
+  margin-right: 26px;
+  padding: 18px 20px;
+  background: rgba(12, 12, 11, .86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, .24);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: cardReveal .26s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-spot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hero-spot-kicker {
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: rgba(255, 255, 255, .78);
+}
+.hero-spot-close {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: transparent;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-spot-close:hover { background: #ffffff; color: #000000; opacity: 1; }
+.hero-spot-card h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+  color: #ffffff;
+}
+.hero-spot-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .88);
+  margin: 0 0 6px;
+}
+.hero-spot-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.hero-spot-cta:hover { background: transparent; color: #ffffff; opacity: 1; }
 
 .hero-copy {
   max-width: 560px;
@@ -169,10 +303,12 @@
   .hero-overlay { padding: 92px 20px 24px; gap: 18px; }
   .hero.is-intro .hero-copy { transform: translate(0, -6vh) scale(1.06); }
   .hero-title { font-size: clamp(38px, 12vw, 56px); }
+  .hero-spot-card { width: 100%; margin: 0 0 54px; }
   .hero-controls { width: 100%; padding-right: 0; }
   .modes--hero { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-copy { transition: none; transform: none !important; }
+  .hero-spot-ring, .hero-spot-card { animation: none; }
 }
