@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Project } from "@/lib/catalog";
 import { viewLabels, viewMode } from "@/lib/view-mode";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
@@ -29,26 +29,9 @@ export function City({ projects, previewId }: { projects: Project[]; previewId?:
 
   const [selected, setSelected] = useState(previewId || ordered[0]?.id);
   const [mode, setMode] = useState<keyof typeof viewLabels>("materials");
-  const viewport = useRef<HTMLDivElement>(null);
 
   const index = selectionIndex(filtered, selected);
   const layout = cityLayout(filtered);
-  const target = layout?.buildings.find(b => b.index === index);
-  const centerX = layout && target ? (target.x - layout.left) / layout.width : 0;
-  const centerY = layout && target ? (target.y - layout.top - 80 - target.levels * 10) / layout.width : 0;
-
-  useEffect(() => {
-    const frame = viewport.current;
-    if (!frame) return;
-    const center = () =>
-      frame.scrollTo({
-        left: centerX * frame.scrollWidth - frame.clientWidth / 2,
-        top: centerY * frame.scrollWidth - frame.clientHeight / 2,
-      });
-    const observer = new ResizeObserver(center);
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, [centerX, centerY]);
 
   if (!layout) return <a className="contact" href="#contacto">Solicita nuestro portafolio <ArrowUpRight size={15} /></a>;
   const { buildings, left, top, width, height } = layout;
@@ -95,11 +78,11 @@ export function City({ projects, previewId }: { projects: Project[]; previewId?:
       </div>
 
       <div className="city-grid">
-        <div className="map-scroll" ref={viewport}>
+        <div className="map-scroll">
           <svg
             className={`city-map ${mode}`}
             viewBox={`${left} ${top} ${width} ${height}`}
-            style={{ minWidth: width > 710 ? width * 0.76 : undefined }}
+            preserveAspectRatio="xMidYMid meet"
             role="group"
             aria-label="Ciudad de proyectos"
           >
