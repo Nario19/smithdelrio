@@ -378,6 +378,7 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
   text-transform: none;
   letter-spacing: -.005em;
 }
+.count-up { font-variant-numeric: tabular-nums; display: inline-block; }
 .statement-rule {
   border: 0;
   border-top: 1px solid #000000;

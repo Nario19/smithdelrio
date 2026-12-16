@@ -7,6 +7,7 @@ import { BrochureArchive } from "@/components/brochure-archive";
 import { ProjectGalleryGrid } from "@/components/project-gallery-grid";
 import { SectionRail } from "@/components/section-rail";
 import { Reveal } from "@/components/reveal";
+import { CountUp } from "@/components/count-up";
 import { ArrowRight } from "@/components/icons";
 import { brochureProjects, studioInfo, totalAreaM2 } from "@/data/brochure";
 import { visibleProjects } from "@/lib/visible-projects";
@@ -29,14 +30,14 @@ export default function Home() {
 
       <section id="manifiesto" className="statements wrap" aria-label="Trayectoria del estudio">
         <Reveal className="statement-item">
-          <h2>{brochureProjects.length} proyectos residenciales, comerciales y de interiores entre 2023 y 2025</h2>
+          <h2><CountUp value={brochureProjects.length} duration={1300} /> proyectos residenciales, comerciales y de interiores entre 2023 y 2025</h2>
           <a className="square-arrow" href="#portafolio" aria-label="Ver portafolio 2023 a 2025">
             <ArrowRight size={20} />
           </a>
         </Reveal>
         <hr className="statement-rule" />
         <Reveal className="statement-item">
-          <h2>Más de {totalAreaM2.toLocaleString("es-PE")} m² proyectados en Huancayo, Junín y Chachapoyas</h2>
+          <h2>Más de <CountUp value={totalAreaM2} duration={1750} /> m² proyectados en Huancayo, Junín y Chachapoyas</h2>
           <a className="square-arrow" href="#proyectos" aria-label="Explorar ciudad interactiva de proyectos">
             <ArrowRight size={20} />
           </a>
