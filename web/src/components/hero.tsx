@@ -23,23 +23,23 @@ type ServiceZone = {
   mobileScale: number;
 };
 
-// Calibrated to outpainted QHD cutaway (/media/images/portada/servicios-home-v2.webp, 1440x810 viewBox)
+// Calibrated to native 3K cutaway (/media/images/portada/servicios-home-v3.webp, 2720x1530 -> 1440x810 viewBox)
 const serviceZones: ServiceZone[] = [
   {
     id: "arquitectura",
     number: "01",
     shortLabel: "Arquitectura",
     title: "Diseño Arquitectónico",
-    part: "Fachada y volumetría",
+    part: "Taller, planos y maqueta",
     tag: "Planos · 3D",
-    detail: "Anteproyectos, volumetría 3D y expedientes municipales residenciales y comerciales.",
-    points: "216,272 719,272 719,507 216,507",
+    detail: "Anteproyectos, maquetas, volumetría 3D y expedientes municipales residenciales y comerciales.",
+    points: "208,229 719,229 719,483 208,483",
     accent: "#f6c982",
-    zoomTx: "36%",
-    zoomTy: "4%",
+    zoomTx: "36.5%",
+    zoomTy: "12.5%",
     zoomScale: 2.05,
     mobileTx: "26%",
-    mobileTy: "2%",
+    mobileTy: "8%",
     mobileScale: 1.45,
   },
   {
@@ -47,67 +47,67 @@ const serviceZones: ServiceZone[] = [
     number: "02",
     shortLabel: "Interiores",
     title: "Diseño de Interiores",
-    part: "Sala, madera y luz",
+    part: "Sala, madera y mobiliario",
     tag: "Espacios · Luz",
     detail: "Iluminación arquitectónica, paleta de materiales y mobiliario diseñado a medida.",
-    points: "222,507 1054,507 1054,602 222,602",
+    points: "492,485 954,485 954,588 492,588",
     accent: "#ffcf8c",
-    zoomTx: "8.5%",
-    zoomTy: "-24%",
-    zoomScale: 1.5,
-    mobileTx: "6%",
-    mobileTy: "-16%",
-    mobileScale: 1.32,
+    zoomTx: "0%",
+    zoomTy: "-32.5%",
+    zoomScale: 2.0,
+    mobileTx: "0%",
+    mobileTy: "-20%",
+    mobileScale: 1.45,
   },
   {
     id: "obras",
     number: "03",
     shortLabel: "Obras",
     title: "Ejecución de Obras",
-    part: "Planta baja en obra",
+    part: "Construcción y acabados",
     tag: "Llave en mano",
     detail: "Construcción integral con control técnico, eficiencia en plazos y acabados de precisión.",
-    points: "222,602 1228,602 1228,716 222,716",
+    points: "216,588 1230,588 1230,724 216,724",
     accent: "#f2a979",
-    zoomTx: "-0.5%",
+    zoomTx: "0%",
     zoomTy: "-15.5%",
     zoomScale: 1.32,
-    mobileTx: "0%",
+    mobileTx: "12%",
     mobileTy: "-14%",
-    mobileScale: 1.25,
+    mobileScale: 1.3,
   },
   {
     id: "supervision",
     number: "04",
     shortLabel: "Supervisión",
     title: "Supervisión Técnica",
-    part: "Azotea · Revisión en obra",
+    part: "Azotea · Control en obra",
     tag: "Calidad · RNE",
     detail: "Acompañamiento en obra, verificación de planos, control de calidad y normativa.",
-    points: "382,200 1054,200 1054,282 382,282",
+    points: "378,156 1058,156 1058,242 378,242",
     accent: "#8ee3be",
     zoomTx: "0%",
-    zoomTy: "37%",
+    zoomTy: "42%",
     zoomScale: 1.85,
     mobileTx: "0%",
-    mobileTy: "22%",
-    mobileScale: 1.45,
+    mobileTy: "28%",
+    mobileScale: 1.5,
   },
   {
     id: "estructuras",
     number: "05",
     shortLabel: "Estructuras",
     title: "Diseño Estructural y Especialidades",
-    part: "Corte estructural y MEP",
+    part: "Estructura e instalaciones MEP",
     tag: "ETABS · BIM",
     detail: "Ingeniería sismorresistente, vigas, columnas y coordinación integral de especialidades.",
-    points: "719,272 1228,272 1228,507 719,507",
+    points: "719,240 1234,240 1234,483 719,483",
     accent: "#90cdff",
-    zoomTx: "-36%",
-    zoomTy: "4%",
+    zoomTx: "-36.5%",
+    zoomTy: "11%",
     zoomScale: 2.05,
     mobileTx: "-26%",
-    mobileTy: "2%",
+    mobileTy: "8%",
     mobileScale: 1.45,
   },
 ];
@@ -227,7 +227,7 @@ export function Hero() {
             </defs>
 
             <image
-              href="/media/images/portada/servicios-home-v2.webp"
+              href="/media/images/portada/servicios-home-v3.webp"
               x="0"
               y="0"
               width="1440"
@@ -248,40 +248,40 @@ export function Hero() {
 
             {currentZoneId === "arquitectura" && (
               <g className="cue-layer cue-arquitectura" pointerEvents="none" aria-hidden="true">
-                <line x1="202" y1="272" x2="733" y2="272" />
-                <line x1="202" y1="507" x2="733" y2="507" />
-                <line x1="216" y1="258" x2="216" y2="521" />
-                <line x1="719" y1="258" x2="719" y2="521" />
+                <line x1="194" y1="229" x2="733" y2="229" />
+                <line x1="194" y1="483" x2="733" y2="483" />
+                <line x1="208" y1="215" x2="208" y2="497" />
+                <line x1="719" y1="215" x2="719" y2="497" />
               </g>
             )}
 
             {currentZoneId === "interiores" && (
               <g className="cue-layer cue-interiores" pointerEvents="none" aria-hidden="true">
-                <rect x="226" y="511" width="824" height="87" />
+                <rect x="496" y="489" width="454" height="95" />
               </g>
             )}
 
             {currentZoneId === "obras" && (
               <g className="cue-layer cue-obras" pointerEvents="none" aria-hidden="true">
-                <line x1="210" y1="716" x2="1238" y2="716" />
+                <line x1="204" y1="724" x2="1242" y2="724" />
               </g>
             )}
 
             {currentZoneId === "supervision" && (
               <g className="cue-layer cue-supervision" pointerEvents="none" aria-hidden="true">
-                <line className="level-line" x1="382" y1="242" x2="1054" y2="242" />
-                <circle cx="382" cy="242" r="4" />
-                <circle cx="812" cy="242" r="4" />
-                <circle cx="1054" cy="242" r="4" />
+                <line className="level-line" x1="378" y1="200" x2="1058" y2="200" />
+                <circle cx="378" cy="200" r="4" />
+                <circle cx="812" cy="200" r="4" />
+                <circle cx="1058" cy="200" r="4" />
               </g>
             )}
 
             {currentZoneId === "estructuras" && (
               <g className="cue-layer cue-estructuras" pointerEvents="none" aria-hidden="true">
-                <line x1="722" y1="272" x2="722" y2="507" />
-                <line x1="958" y1="272" x2="958" y2="507" />
-                <line x1="1184" y1="272" x2="1184" y2="507" />
-                <line x1="719" y1="390" x2="1228" y2="390" />
+                <line x1="722" y1="240" x2="722" y2="483" />
+                <line x1="958" y1="240" x2="958" y2="483" />
+                <line x1="1192" y1="240" x2="1192" y2="483" />
+                <line x1="719" y1="362" x2="1234" y2="362" />
               </g>
             )}
 
