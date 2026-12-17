@@ -141,13 +141,23 @@ button { cursor: pointer; min-height: 44px; }
   background: var(--preview-color, #000000);
 }
 
-/* Home locked to 100svh with zero scroll; subpages offset below fixed navbar */
+/* Home locked to 100svh with zero scroll; subpages tight and crisp below fixed navbar */
 .home-only { height: 100svh; overflow: hidden; }
 .home-only .hero { height: 100svh; min-height: 100svh; }
-.subpage-main { padding-top: clamp(94px, 11.5vh, 124px); min-height: calc(100svh - 94px); }
-.subpage-main > section:first-child { border-top: 0; }
-.subpage-main h1 { font-size: clamp(42px, 5vw, 80px); text-transform: uppercase; margin: 0 0 28px; }
-.subpage-contact { padding-top: clamp(76px, 9vh, 96px); background: #000000; }
+.subpage-main { padding-top: 76px; min-height: calc(100svh - 76px); }
+.subpage-main > section:first-child { border-top: 0; padding-top: clamp(20px, 2.6vh, 32px); }
+.subpage-main h1 {
+  font-size: clamp(38px, 4.4vw, 68px);
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, .14);
+}
+.subpage-contact { padding-top: 76px; background: #000000; }
+@media (max-width: 960px) {
+  .subpage-main { padding-top: 64px; min-height: calc(100svh - 64px); }
+  .subpage-contact { padding-top: 64px; }
+}
 .team-card h2 { font-size: 24px; text-transform: uppercase; margin: 0 0 6px; }
 .pillar h2 { font-size: clamp(24px, 2vw, 32px); text-transform: uppercase; margin: 0 0 10px; }
 

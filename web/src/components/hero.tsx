@@ -260,8 +260,8 @@ export function Hero() {
         >
           <svg
             className="hero-facade-svg"
-            viewBox="0 0 1440 810"
-            preserveAspectRatio="xMidYMid slice"
+            viewBox="0 -116 1440 926"
+            preserveAspectRatio="xMidYMax slice"
             role="group"
             aria-label="Edificio interactivo de Smithdelrio con cinco servicios cotizables"
           >
@@ -273,12 +273,25 @@ export function Hero() {
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
+              <linearGradient id="skyExtend" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#88919b" />
+                <stop offset="48%" stopColor="#a5a9ad" />
+                <stop offset="100%" stopColor="#b7afa7" />
+              </linearGradient>
+              <linearGradient id="skyFeather" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="rgba(165,169,173,0.92)" />
+                <stop offset="55%" stopColor="rgba(165,169,173,0.35)" />
+                <stop offset="100%" stopColor="rgba(165,169,173,0)" />
+              </linearGradient>
               <linearGradient id="ambientSweep" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="rgba(255,255,255,0)" />
                 <stop offset="50%" stopColor="rgba(255,236,204,0.12)" />
                 <stop offset="100%" stopColor="rgba(255,255,255,0)" />
               </linearGradient>
             </defs>
+
+            {/* Seamless twilight sky extension so the building sits slightly further back below the navbar */}
+            <rect x="0" y="-116" width="1440" height="128" fill="url(#skyExtend)" pointerEvents="none" />
 
             <image
               href="/media/images/portada/servicios-home.webp"
@@ -289,6 +302,9 @@ export function Hero() {
               preserveAspectRatio="xMidYMid slice"
               className="facade-photo"
             />
+
+            {/* Soft feather blending extended sky seamlessly into photo top edge */}
+            <rect x="0" y="-8" width="1440" height="44" fill="url(#skyFeather)" pointerEvents="none" />
 
             {/* Subtle living ambient sunlight drift across the building */}
             <rect
