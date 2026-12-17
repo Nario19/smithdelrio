@@ -38,11 +38,11 @@ button { cursor: pointer; min-height: 44px; }
 }
 .mast-bar.is-light {
   color: #ffffff;
-  background: transparent;
+  background: #0d0e10;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  border-bottom-color: transparent;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .58), 0 4px 16px rgba(0, 0, 0, .35);
+  border-bottom-color: rgba(255, 255, 255, .08);
+  text-shadow: none;
 }
 .mast-bar.is-light .brand svg,
 .mast-bar.is-light .burger {
@@ -74,7 +74,14 @@ button { cursor: pointer; min-height: 44px; }
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: clamp(18px, 2.5vh, 28px) clamp(24px, 4vw, 52px);
+  height: 80px;
+  padding: 0 clamp(24px, 4vw, 52px);
+}
+@media (max-width: 960px) {
+  .mast {
+    height: 68px;
+    padding: 0 20px;
+  }
 }
 
 .mast-right {
@@ -145,8 +152,8 @@ button { cursor: pointer; min-height: 44px; }
   display: inline-flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
-  width: clamp(106px, 9.5vw, 142px);
+  gap: 4px;
+  width: clamp(98px, 8.6vw, 128px);
 }
 .brand:hover { opacity: .8; }
 .brand svg { width: 100%; height: auto; display: block; }
