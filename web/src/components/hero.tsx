@@ -47,12 +47,12 @@ const serviceZones: ServiceZone[] = [
     zoomTx: "36.5%",
     zoomTy: "12.5%",
     zoomScale: 2.05,
-    mobilePoints: "64,694 450,694 450,892 64,892",
-    mTagX: 64,
-    mTagY: 560,
-    mobileTx: "41%",
-    mobileTy: "-19%",
-    mobileScale: 1.95,
+    mobilePoints: "44,540 450,540 450,876 44,876",
+    mTagX: 110,
+    mTagY: 356,
+    mobileTx: "42%",
+    mobileTy: "-9%",
+    mobileScale: 1.9,
   },
   {
     id: "interiores",
@@ -69,12 +69,12 @@ const serviceZones: ServiceZone[] = [
     zoomTx: "0%",
     zoomTy: "-32.5%",
     zoomScale: 2.0,
-    mobilePoints: "280,894 626,894 626,974 280,974",
-    mTagX: 220,
-    mTagY: 1126,
+    mobilePoints: "274,878 632,878 632,1008 274,1008",
+    mTagX: 210,
+    mTagY: 1226,
     mobileTx: "0%",
     mobileTy: "-37%",
-    mobileScale: 2.0,
+    mobileScale: 1.95,
   },
   {
     id: "obras",
@@ -91,10 +91,10 @@ const serviceZones: ServiceZone[] = [
     zoomTx: "0%",
     zoomTy: "-15.5%",
     zoomScale: 1.32,
-    mobilePoints: "68,974 838,974 838,1084 68,1084",
-    mTagX: 68,
-    mTagY: 1126,
-    mobileTx: "10%",
+    mobilePoints: "48,1008 856,1008 856,1190 48,1190",
+    mTagX: 110,
+    mTagY: 1226,
+    mobileTx: "8%",
     mobileTy: "-17%",
     mobileScale: 1.35,
   },
@@ -113,11 +113,11 @@ const serviceZones: ServiceZone[] = [
     zoomTx: "0%",
     zoomTy: "42%",
     zoomScale: 1.85,
-    mobilePoints: "194,638 706,638 706,704 194,704",
-    mTagX: 194,
-    mTagY: 560,
+    mobilePoints: "180,440 718,440 718,554 180,554",
+    mTagX: 180,
+    mTagY: 356,
     mobileTx: "0%",
-    mobileTy: "-7%",
+    mobileTy: "9%",
     mobileScale: 1.65,
   },
   {
@@ -135,12 +135,12 @@ const serviceZones: ServiceZone[] = [
     zoomTx: "-36.5%",
     zoomTy: "11%",
     zoomScale: 2.05,
-    mobilePoints: "450,702 840,702 840,892 450,892",
-    mTagX: 140,
-    mTagY: 560,
+    mobilePoints: "450,550 856,550 856,876 450,876",
+    mTagX: 110,
+    mTagY: 356,
     mobileTx: "-42%",
-    mobileTy: "-19%",
-    mobileScale: 1.95,
+    mobileTy: "-10%",
+    mobileScale: 1.9,
   },
 ];
 
@@ -250,7 +250,7 @@ export function Hero() {
   }
 
   const stageImg = isMobile
-    ? "/media/images/portada/servicios-home-mobile-v1.webp"
+    ? "/media/images/portada/servicios-home-mobile-v2.webp"
     : "/media/images/portada/servicios-home-v3.webp";
   const stageW = isMobile ? 1530 : 2720;
   const stageH = isMobile ? 2720 : 1530;
