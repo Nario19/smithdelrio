@@ -13,19 +13,24 @@ type ServiceZone = {
   part: string;
   tag: string;
   detail: string;
-  points: string;
   accent: string;
+  // Desktop 16:9 (1440x810 viewBox)
+  points: string;
   tagX: number;
   tagY: number;
   zoomTx: string;
   zoomTy: string;
   zoomScale: number;
+  // Mobile 9:16 (900x1600 viewBox)
+  mobilePoints: string;
+  mTagX: number;
+  mTagY: number;
   mobileTx: string;
   mobileTy: string;
   mobileScale: number;
 };
 
-// Calibrated to native 3K cutaway (/media/images/portada/servicios-home-v3.webp, 2720x1530 -> 1440x810 viewBox)
+// Calibrated to native 3K desktop (2720x1530 -> 1440x810) and native 3K mobile (1530x2720 -> 900x1600)
 const serviceZones: ServiceZone[] = [
   {
     id: "arquitectura",
@@ -35,16 +40,19 @@ const serviceZones: ServiceZone[] = [
     part: "Taller, planos y maqueta",
     tag: "Planos · 3D",
     detail: "Anteproyectos, maquetas, volumetría 3D y expedientes municipales residenciales y comerciales.",
-    points: "208,229 719,229 719,483 208,483",
     accent: "#f6c982",
+    points: "208,229 719,229 719,483 208,483",
     tagX: 208,
     tagY: 174,
     zoomTx: "36.5%",
     zoomTy: "12.5%",
     zoomScale: 2.05,
-    mobileTx: "26%",
-    mobileTy: "8%",
-    mobileScale: 1.45,
+    mobilePoints: "64,694 450,694 450,892 64,892",
+    mTagX: 64,
+    mTagY: 560,
+    mobileTx: "41%",
+    mobileTy: "-19%",
+    mobileScale: 1.95,
   },
   {
     id: "interiores",
@@ -54,16 +62,19 @@ const serviceZones: ServiceZone[] = [
     part: "Sala, madera y mobiliario",
     tag: "Espacios · Luz",
     detail: "Iluminación arquitectónica, paleta de materiales y mobiliario diseñado a medida.",
-    points: "492,485 954,485 954,588 492,588",
     accent: "#ffcf8c",
+    points: "492,485 954,485 954,588 492,588",
     tagX: 214,
     tagY: 514,
     zoomTx: "0%",
     zoomTy: "-32.5%",
     zoomScale: 2.0,
+    mobilePoints: "280,894 626,894 626,974 280,974",
+    mTagX: 220,
+    mTagY: 1126,
     mobileTx: "0%",
-    mobileTy: "-20%",
-    mobileScale: 1.45,
+    mobileTy: "-37%",
+    mobileScale: 2.0,
   },
   {
     id: "obras",
@@ -73,16 +84,19 @@ const serviceZones: ServiceZone[] = [
     part: "Construcción y acabados",
     tag: "Llave en mano",
     detail: "Construcción integral con control técnico, eficiencia en plazos y acabados de precisión.",
-    points: "216,588 1230,588 1230,724 216,724",
     accent: "#f2a979",
+    points: "216,588 1230,588 1230,724 216,724",
     tagX: 34,
     tagY: 530,
     zoomTx: "0%",
     zoomTy: "-15.5%",
     zoomScale: 1.32,
-    mobileTx: "12%",
-    mobileTy: "-14%",
-    mobileScale: 1.3,
+    mobilePoints: "68,974 838,974 838,1084 68,1084",
+    mTagX: 68,
+    mTagY: 1126,
+    mobileTx: "10%",
+    mobileTy: "-17%",
+    mobileScale: 1.35,
   },
   {
     id: "supervision",
@@ -92,16 +106,19 @@ const serviceZones: ServiceZone[] = [
     part: "Azotea · Control en obra",
     tag: "Calidad · RNE",
     detail: "Acompañamiento en obra, verificación de planos, control de calidad y normativa.",
-    points: "378,156 1058,156 1058,242 378,242",
     accent: "#8ee3be",
+    points: "378,156 1058,156 1058,242 378,242",
     tagX: 1072,
     tagY: 176,
     zoomTx: "0%",
     zoomTy: "42%",
     zoomScale: 1.85,
+    mobilePoints: "194,638 706,638 706,704 194,704",
+    mTagX: 194,
+    mTagY: 560,
     mobileTx: "0%",
-    mobileTy: "28%",
-    mobileScale: 1.5,
+    mobileTy: "-7%",
+    mobileScale: 1.65,
   },
   {
     id: "estructuras",
@@ -111,24 +128,27 @@ const serviceZones: ServiceZone[] = [
     part: "Estructura e instalaciones MEP",
     tag: "ETABS · BIM",
     detail: "Ingeniería sismorresistente, vigas, columnas y coordinación integral de especialidades.",
-    points: "719,240 1234,240 1234,483 719,483",
     accent: "#90cdff",
+    points: "719,240 1234,240 1234,483 719,483",
     tagX: 820,
     tagY: 184,
     zoomTx: "-36.5%",
     zoomTy: "11%",
     zoomScale: 2.05,
-    mobileTx: "-26%",
-    mobileTy: "8%",
-    mobileScale: 1.45,
+    mobilePoints: "450,702 840,702 840,892 450,892",
+    mTagX: 140,
+    mTagY: 560,
+    mobileTx: "-42%",
+    mobileTy: "-19%",
+    mobileScale: 1.95,
   },
 ];
 
 export function Hero() {
+  const [isMobile, setIsMobile] = useState(false);
   const [activeZoneId, setActiveZoneId] = useState<ServiceZone["id"]>("arquitectura");
   const [quotingZoneId, setQuotingZoneId] = useState<ServiceZone["id"] | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
-  const [mobileFocused, setMobileFocused] = useState(false);
   const [userInteracting, setUserInteracting] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [area, setArea] = useState("250");
@@ -141,6 +161,14 @@ export function Hero() {
   const currentZoneId = quotingZoneId ?? activeZoneId;
   const activeZone = serviceZones.find(z => z.id === currentZoneId) ?? serviceZones[0];
   const quotingZone = serviceZones.find(z => z.id === quotingZoneId) ?? null;
+
+  useEffect(() => {
+    const mq = matchMedia("(max-width: 960px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Pause auto-cycling during pointer/touch interaction and resume automatically after inactivity
   function markInteractive(zoneId?: ServiceZone["id"]) {
@@ -183,6 +211,7 @@ export function Hero() {
   }, [userInteracting, quotingZoneId, panelOpen]);
 
   function handleSceneMove(e: MouseEvent<HTMLElement>) {
+    if (isMobile) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -193,12 +222,10 @@ export function Hero() {
     setActiveZoneId(zoneId);
     setQuotingZoneId(zoneId);
     setPanelOpen(true);
-    setMobileFocused(true);
   }
 
   function resetView() {
     setQuotingZoneId(null);
-    setMobileFocused(false);
     setPanelOpen(false);
   }
 
@@ -222,6 +249,13 @@ export function Hero() {
     );
   }
 
+  const stageImg = isMobile
+    ? "/media/images/portada/servicios-home-mobile-v1.webp"
+    : "/media/images/portada/servicios-home-v3.webp";
+  const stageW = isMobile ? 1530 : 2720;
+  const stageH = isMobile ? 2720 : 1530;
+  const viewBox = isMobile ? "0 0 900 1600" : "0 0 1440 810";
+
   return (
     <section
       id="portada"
@@ -235,37 +269,34 @@ export function Hero() {
     >
       <h1 className="sr-only">Cada metro tiene propósito.</h1>
 
-      {/* Full-bleed native 3K architectural cutaway */}
+      {/* Full-bleed native 3K architectural cutaway (dedicated 16:9 desktop & 9:16 mobile) */}
       <div
         className={`hero-stage-wrap${quotingZone ? " is-zoomed" : ""}`}
         onClick={() => {
-          if (quotingZone || mobileFocused) resetView();
+          if (quotingZone || panelOpen) resetView();
         }}
       >
         <div
           id="hero-scene"
-          className={`hero-stage${quotingZone ? " is-zoomed" : ""}${mobileFocused ? " is-mobile-focused" : ""}`}
+          className={`hero-stage${quotingZone ? " is-zoomed" : ""}`}
           style={
             {
               "--rx": quotingZone ? "0deg" : `${tilt.rx.toFixed(2)}deg`,
               "--ry": quotingZone ? "0deg" : `${tilt.ry.toFixed(2)}deg`,
               "--zone-accent": activeZone.accent,
-              "--zoom-tx": quotingZone ? quotingZone.zoomTx : "0%",
-              "--zoom-ty": quotingZone ? quotingZone.zoomTy : "0%",
-              "--zoom-scale": quotingZone ? String(quotingZone.zoomScale) : "1.015",
-              "--m-tx": mobileFocused || quotingZone ? activeZone.mobileTx : "0%",
-              "--m-ty": mobileFocused || quotingZone ? activeZone.mobileTy : "0%",
-              "--m-scale": mobileFocused || quotingZone ? String(activeZone.mobileScale) : "1",
+              "--zoom-tx": quotingZone ? (isMobile ? quotingZone.mobileTx : quotingZone.zoomTx) : "0%",
+              "--zoom-ty": quotingZone ? (isMobile ? quotingZone.mobileTy : quotingZone.zoomTy) : "0%",
+              "--zoom-scale": quotingZone ? String(isMobile ? quotingZone.mobileScale : quotingZone.zoomScale) : "1.01",
             } as CSSProperties
           }
         >
-          {/* Native HTML 3K img decodes at full 2720x1530 resolution even at 2x zoom (no SVG bitmap blur) */}
+          {/* Native HTML 3K img decodes at full resolution even at 2x zoom */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/media/images/portada/servicios-home-v3.webp"
+            src={stageImg}
             alt="Corte arquitectónico interactivo de los cinco servicios de Smithdelrio"
-            width={2720}
-            height={1530}
+            width={stageW}
+            height={stageH}
             decoding="async"
             fetchPriority="high"
             className="facade-photo-img"
@@ -273,7 +304,7 @@ export function Hero() {
 
           <svg
             className="hero-facade-svg"
-            viewBox="0 0 1440 810"
+            viewBox={viewBox}
             preserveAspectRatio="xMidYMid slice"
             role="group"
             aria-label="Edificio interactivo de Smithdelrio con cinco servicios cotizables"
@@ -298,12 +329,12 @@ export function Hero() {
               x="-420"
               y="0"
               width="520"
-              height="810"
+              height={isMobile ? 1600 : 810}
               fill="url(#ambientSweep)"
               pointerEvents="none"
             />
 
-            {currentZoneId === "arquitectura" && (
+            {!isMobile && currentZoneId === "arquitectura" && (
               <g className="cue-layer cue-arquitectura" pointerEvents="none" aria-hidden="true">
                 <line x1="194" y1="229" x2="733" y2="229" />
                 <line x1="194" y1="483" x2="733" y2="483" />
@@ -312,19 +343,19 @@ export function Hero() {
               </g>
             )}
 
-            {currentZoneId === "interiores" && (
+            {!isMobile && currentZoneId === "interiores" && (
               <g className="cue-layer cue-interiores" pointerEvents="none" aria-hidden="true">
                 <rect x="496" y="489" width="454" height="95" />
               </g>
             )}
 
-            {currentZoneId === "obras" && (
+            {!isMobile && currentZoneId === "obras" && (
               <g className="cue-layer cue-obras" pointerEvents="none" aria-hidden="true">
                 <line x1="204" y1="724" x2="1242" y2="724" />
               </g>
             )}
 
-            {currentZoneId === "supervision" && (
+            {!isMobile && currentZoneId === "supervision" && (
               <g className="cue-layer cue-supervision" pointerEvents="none" aria-hidden="true">
                 <line className="level-line" x1="378" y1="200" x2="1058" y2="200" />
                 <circle cx="378" cy="200" r="4" />
@@ -333,7 +364,7 @@ export function Hero() {
               </g>
             )}
 
-            {currentZoneId === "estructuras" && (
+            {!isMobile && currentZoneId === "estructuras" && (
               <g className="cue-layer cue-estructuras" pointerEvents="none" aria-hidden="true">
                 <line x1="722" y1="240" x2="722" y2="483" />
                 <line x1="958" y1="240" x2="958" y2="483" />
@@ -347,7 +378,7 @@ export function Hero() {
               return (
                 <polygon
                   key={zone.id}
-                  points={zone.points}
+                  points={isMobile ? zone.mobilePoints : zone.points}
                   className={`hero-zone-poly${isCurrent ? " is-active" : ""}`}
                   style={{ "--zone-accent": zone.accent } as CSSProperties}
                   filter={isCurrent ? "url(#softGlow)" : undefined}
@@ -380,16 +411,16 @@ export function Hero() {
             {!quotingZone && (
               <foreignObject
                 key={activeZone.id}
-                x={activeZone.tagX}
-                y={activeZone.tagY}
-                width="520"
-                height="56"
+                x={isMobile ? activeZone.mTagX : activeZone.tagX}
+                y={isMobile ? activeZone.mTagY : activeZone.tagY}
+                width={isMobile ? "660" : "520"}
+                height={isMobile ? "82" : "56"}
                 className="zone-svg-label"
                 pointerEvents="none"
                 aria-hidden="true"
               >
                 <div
-                  className="zone-callout-pill"
+                  className={`zone-callout-pill${isMobile ? " zone-callout-pill--mobile" : ""}`}
                   style={{ "--zone-accent": activeZone.accent } as CSSProperties}
                 >
                   <span className="zone-callout-dot" />
@@ -404,7 +435,7 @@ export function Hero() {
           <div className="hero-scrim" aria-hidden="true" />
         </div>
 
-        {(quotingZone || mobileFocused) && (
+        {quotingZone && (
           <button
             type="button"
             className="hero-zoom-reset"
@@ -418,7 +449,7 @@ export function Hero() {
         )}
       </div>
 
-      {/* Unified single WhatsApp + Cotizador control (collapsed by default on desktop so building shines) */}
+      {/* Unified single WhatsApp + Cotizador control (collapsed by default on BOTH desktop & mobile) */}
       <div className="hero-overlay">
         <div className="hero-socials" aria-label="Redes sociales de Smithdelrio">
           <a
@@ -450,7 +481,7 @@ export function Hero() {
           </a>
         </div>
 
-        {!panelOpen && !quotingZone && (
+        {!panelOpen && !quotingZone ? (
           <button
             type="button"
             className="hq-wa-launcher"
@@ -461,192 +492,152 @@ export function Hero() {
               <WhatsApp size={22} />
             </span>
           </button>
-        )}
+        ) : (
+          <aside className="hero-quote-panel" aria-label="Cotizador unificado por WhatsApp">
+            {!quotingZone ? (
+              <>
+                <div className="hq-head">
+                  <div className="hq-head-row">
+                    <span className="hq-kicker">
+                      <WhatsApp size={13} /> Cotizador directo · WhatsApp
+                    </span>
+                    <button
+                      type="button"
+                      className="hq-hide-btn"
+                      aria-label="Ocultar cotizador"
+                      title="Ocultar"
+                      onClick={() => setPanelOpen(false)}
+                    >
+                      <Close size={14} />
+                    </button>
+                  </div>
+                  <h2 className="hq-title">Cotiza tu proyecto</h2>
+                  <p className="hq-sub">
+                    Elige un servicio o toca directamente el edificio para cotizar por WhatsApp.
+                  </p>
+                </div>
 
-        <aside
-          className={`hero-quote-panel${!panelOpen && !quotingZone ? " is-collapsed-desktop" : ""}`}
-          aria-label="Cotizador unificado por WhatsApp"
-        >
-          {!quotingZone ? (
-            <>
-              <div className="hq-head">
-                <div className="hq-head-row">
-                  <span className="hq-kicker">
-                    <WhatsApp size={13} /> Cotizador directo · WhatsApp
-                  </span>
+                <div className="hq-list" role="group" aria-label="Servicios oficiales de Smithdelrio">
+                  {serviceZones.map(zone => {
+                    const isCurrent = activeZone.id === zone.id;
+                    return (
+                      <button
+                        key={zone.id}
+                        type="button"
+                        className={`hq-row${isCurrent ? " is-active" : ""}`}
+                        style={{ "--zone-accent": zone.accent } as CSSProperties}
+                        aria-pressed={isCurrent}
+                        onMouseEnter={() => markInteractive(zone.id)}
+                        onFocus={() => markInteractive(zone.id)}
+                        onClick={() => openZoneQuote(zone.id)}
+                      >
+                        <span className="hq-row-main">
+                          <span className="hq-row-title">{zone.title}</span>
+                          <span className="hq-row-level">{zone.part}</span>
+                        </span>
+                        <span className="hq-row-meta">
+                          <span className="hq-row-tag">{zone.tag}</span>
+                          <ArrowUpRight size={14} />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <form className="hq-form" onSubmit={handleQuoteSubmit}>
+                <div className="hq-form-bar">
                   <button
                     type="button"
-                    className="hq-hide-btn"
-                    aria-label="Ocultar cotizador"
-                    title="Ocultar"
-                    onClick={() => setPanelOpen(false)}
+                    className="hq-back"
+                    onClick={() => setQuotingZoneId(null)}
                   >
-                    <Close size={14} />
+                    <ArrowLeft size={14} /> Cambiar servicio
+                  </button>
+                  <button
+                    type="button"
+                    className="hq-close-btn"
+                    aria-label="Cerrar cotizador"
+                    onClick={resetView}
+                  >
+                    <Close size={15} />
                   </button>
                 </div>
-                <h2 className="hq-title">Cotiza tu proyecto</h2>
-                <p className="hq-sub">
-                  Pasa el cursor o haz clic en un servicio para cotizar directo por WhatsApp.
-                </p>
-              </div>
 
-              {/* Mobile horizontal pills — tapping selects, pauses auto-cycle & centers that zone */}
-              <div className="hq-pills" role="tablist" aria-label="Servicios en móvil">
-                {serviceZones.map(zone => {
-                  const isCurrent = activeZone.id === zone.id;
-                  return (
-                    <button
-                      key={zone.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isCurrent}
-                      className={`hq-pill${isCurrent ? " is-active" : ""}`}
-                      style={{ "--zone-accent": zone.accent } as CSSProperties}
-                      onClick={() => {
-                        markInteractive(zone.id);
-                        setMobileFocused(true);
-                      }}
-                    >
-                      <span>{zone.number}</span> {zone.shortLabel}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hq-mobile-cta">
-                <div className="hq-mobile-info">
-                  <strong>{activeZone.title}</strong>
-                  <p>{activeZone.detail}</p>
+                <div className="hq-selected">
+                  <span className="hq-kicker">{quotingZone.number} · {quotingZone.part}</span>
+                  <h2 className="hq-title">{quotingZone.title}</h2>
+                  <p className="hq-sub">{quotingZone.detail}</p>
                 </div>
-                <button
-                  type="button"
-                  className="hq-submit hq-submit--wa"
-                  onClick={() => openZoneQuote(activeZone.id)}
-                >
-                  <WhatsApp size={16} /> Cotizar {activeZone.shortLabel} por WhatsApp <ArrowUpRight size={14} />
+
+                <div className="hq-fields">
+                  <label className="hq-field">
+                    <span>Área aprox. (m²)</span>
+                    <input
+                      type="number"
+                      min={20}
+                      max={50000}
+                      value={area}
+                      onChange={e => setArea(e.target.value)}
+                      placeholder="250"
+                    />
+                  </label>
+
+                  <label className="hq-field">
+                    <span>Ubicación</span>
+                    <select value={city} onChange={e => setCity(e.target.value)}>
+                      <option value="Huancayo">Huancayo</option>
+                      <option value="El Tambo">El Tambo</option>
+                      <option value="Chilca">Chilca</option>
+                      <option value="Chachapoyas">Chachapoyas</option>
+                      <option value="Otra ciudad">Otra ciudad</option>
+                    </select>
+                  </label>
+                </div>
+
+                {city === "Otra ciudad" && (
+                  <label className="hq-field">
+                    <span>Escribe el nombre de tu ciudad</span>
+                    <input
+                      type="text"
+                      required
+                      value={customCity}
+                      onChange={e => setCustomCity(e.target.value)}
+                      placeholder="Ej. Lima, Tarma, Jauja"
+                    />
+                  </label>
+                )}
+
+                <div className="hq-fields">
+                  <label className="hq-field">
+                    <span>Tu nombre</span>
+                    <input
+                      type="text"
+                      value={clientName}
+                      onChange={e => setClientName(e.target.value)}
+                      placeholder="Ej. Carlos Mendoza"
+                    />
+                  </label>
+
+                  <label className="hq-field">
+                    <span>Correo electrónico</span>
+                    <input
+                      type="email"
+                      required={city === "Otra ciudad"}
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      placeholder="correo@ejemplo.com"
+                    />
+                  </label>
+                </div>
+
+                <button type="submit" className="hq-submit hq-submit--wa">
+                  <WhatsApp size={16} /> Cotizar por WhatsApp <ArrowUpRight size={15} />
                 </button>
-              </div>
-
-              <div className="hq-list" role="group" aria-label="Servicios oficiales de Smithdelrio">
-                {serviceZones.map(zone => {
-                  const isCurrent = activeZone.id === zone.id;
-                  return (
-                    <button
-                      key={zone.id}
-                      type="button"
-                      className={`hq-row${isCurrent ? " is-active" : ""}`}
-                      style={{ "--zone-accent": zone.accent } as CSSProperties}
-                      aria-pressed={isCurrent}
-                      onMouseEnter={() => markInteractive(zone.id)}
-                      onFocus={() => markInteractive(zone.id)}
-                      onClick={() => openZoneQuote(zone.id)}
-                    >
-                      <span className="hq-row-main">
-                        <span className="hq-row-title">{zone.title}</span>
-                        <span className="hq-row-level">{zone.part}</span>
-                      </span>
-                      <span className="hq-row-meta">
-                        <span className="hq-row-tag">{zone.tag}</span>
-                        <ArrowUpRight size={14} />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </>
-          ) : (
-            <form className="hq-form" onSubmit={handleQuoteSubmit}>
-              <div className="hq-form-bar">
-                <button
-                  type="button"
-                  className="hq-back"
-                  onClick={() => setQuotingZoneId(null)}
-                >
-                  <ArrowLeft size={14} /> Cambiar servicio
-                </button>
-                <button
-                  type="button"
-                  className="hq-close-btn"
-                  aria-label="Cerrar cotizador"
-                  onClick={resetView}
-                >
-                  <Close size={15} />
-                </button>
-              </div>
-
-              <div className="hq-selected">
-                <span className="hq-kicker">{quotingZone.number} · {quotingZone.part}</span>
-                <h2 className="hq-title">{quotingZone.title}</h2>
-                <p className="hq-sub">{quotingZone.detail}</p>
-              </div>
-
-              <div className="hq-fields">
-                <label className="hq-field">
-                  <span>Área aprox. (m²)</span>
-                  <input
-                    type="number"
-                    min={20}
-                    max={50000}
-                    value={area}
-                    onChange={e => setArea(e.target.value)}
-                    placeholder="250"
-                  />
-                </label>
-
-                <label className="hq-field">
-                  <span>Ubicación</span>
-                  <select value={city} onChange={e => setCity(e.target.value)}>
-                    <option value="Huancayo">Huancayo</option>
-                    <option value="El Tambo">El Tambo</option>
-                    <option value="Chilca">Chilca</option>
-                    <option value="Chachapoyas">Chachapoyas</option>
-                    <option value="Otra ciudad">Otra ciudad</option>
-                  </select>
-                </label>
-              </div>
-
-              {city === "Otra ciudad" && (
-                <label className="hq-field">
-                  <span>Escribe el nombre de tu ciudad</span>
-                  <input
-                    type="text"
-                    required
-                    value={customCity}
-                    onChange={e => setCustomCity(e.target.value)}
-                    placeholder="Ej. Lima, Tarma, Jauja"
-                  />
-                </label>
-              )}
-
-              <div className="hq-fields">
-                <label className="hq-field">
-                  <span>Tu nombre</span>
-                  <input
-                    type="text"
-                    value={clientName}
-                    onChange={e => setClientName(e.target.value)}
-                    placeholder="Ej. Carlos Mendoza"
-                  />
-                </label>
-
-                <label className="hq-field">
-                  <span>Correo electrónico</span>
-                  <input
-                    type="email"
-                    required={city === "Otra ciudad"}
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    placeholder="correo@ejemplo.com"
-                  />
-                </label>
-              </div>
-
-              <button type="submit" className="hq-submit hq-submit--wa">
-                <WhatsApp size={16} /> Cotizar por WhatsApp <ArrowUpRight size={15} />
-              </button>
-            </form>
-          )}
-        </aside>
+              </form>
+            )}
+          </aside>
+        )}
       </div>
     </section>
   );

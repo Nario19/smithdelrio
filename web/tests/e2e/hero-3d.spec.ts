@@ -8,15 +8,9 @@ test("la portada muestra un único edificio animado con 5 servicios y cotizador 
   await expect(hero.locator("svg.hero-facade-svg")).toBeVisible();
   await expect(hero.locator(".hero-zone-poly")).toHaveCount(5);
 
-  // Abrir el cotizador (desktop: launcher unificado -> lista; móvil: botón Cotizar)
-  const mobile = (page.viewportSize()?.width ?? 1280) <= 960;
-  if (mobile) {
-    await hero.locator(".hq-pill").nth(1).click();
-    await hero.locator(".hq-mobile-cta .hq-submit").click();
-  } else {
-    await hero.locator(".hq-wa-launcher").click();
-    await hero.locator(".hq-row").nth(1).click();
-  }
+  // Abrir el cotizador unificado desde la píldora cerrada (igual en escritorio y móvil)
+  await hero.locator(".hq-wa-launcher").click();
+  await hero.locator(".hq-row").nth(1).click();
 
   await expect(hero.locator(".hq-form")).toBeVisible();
   await hero.locator(".hq-form select").selectOption("Otra ciudad");
