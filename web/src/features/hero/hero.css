@@ -28,16 +28,21 @@
   position: relative;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
   transform-origin: 50% 50%;
-  transform: translate(var(--zoom-tx, 0%), var(--zoom-ty, 0%)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--zoom-scale, 1.015));
+  transform: translate(var(--zoom-tx, 0%), var(--zoom-ty, 0%)) scale(var(--zoom-scale, 1.015));
   transition: transform .68s var(--ease-expo);
-  will-change: transform;
 }
 
-.facade-photo {
-  image-rendering: -webkit-optimize-contrast;
-  filter: contrast(1.04) saturate(1.04);
+.facade-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  filter: contrast(1.03) saturate(1.03);
 }
 
 .hero-zoom-reset {
@@ -241,9 +246,38 @@
   flex-shrink: 0;
 }
 
-/* Floating adjacent service label in SVG */
+/* Floating auto-fit service label inside SVG foreignObject */
 .zone-svg-label {
+  overflow: visible;
   animation: zoneLabelIn .32s var(--ease-ui) both;
+}
+.zone-callout-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 16px;
+  background: rgba(12, 13, 15, .88);
+  border: 1.5px solid var(--zone-accent, #f6c982);
+  border-radius: 2px;
+  color: #ffffff;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .42);
+}
+.zone-callout-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--zone-accent, #f6c982);
+  flex-shrink: 0;
+}
+.zone-callout-text {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1;
 }
 @keyframes zoneLabelIn {
   from { opacity: 0; }

@@ -17,7 +17,6 @@ type ServiceZone = {
   accent: string;
   tagX: number;
   tagY: number;
-  tagW: number;
   zoomTx: string;
   zoomTy: string;
   zoomScale: number;
@@ -39,8 +38,7 @@ const serviceZones: ServiceZone[] = [
     points: "208,229 719,229 719,483 208,483",
     accent: "#f6c982",
     tagX: 208,
-    tagY: 180,
-    tagW: 256,
+    tagY: 174,
     zoomTx: "36.5%",
     zoomTy: "12.5%",
     zoomScale: 2.05,
@@ -58,9 +56,8 @@ const serviceZones: ServiceZone[] = [
     detail: "Iluminación arquitectónica, paleta de materiales y mobiliario diseñado a medida.",
     points: "492,485 954,485 954,588 492,588",
     accent: "#ffcf8c",
-    tagX: 234,
+    tagX: 214,
     tagY: 514,
-    tagW: 244,
     zoomTx: "0%",
     zoomTy: "-32.5%",
     zoomScale: 2.0,
@@ -78,9 +75,8 @@ const serviceZones: ServiceZone[] = [
     detail: "Construcción integral con control técnico, eficiencia en plazos y acabados de precisión.",
     points: "216,588 1230,588 1230,724 216,724",
     accent: "#f2a979",
-    tagX: 216,
-    tagY: 734,
-    tagW: 232,
+    tagX: 34,
+    tagY: 530,
     zoomTx: "0%",
     zoomTy: "-15.5%",
     zoomScale: 1.32,
@@ -99,8 +95,7 @@ const serviceZones: ServiceZone[] = [
     points: "378,156 1058,156 1058,242 378,242",
     accent: "#8ee3be",
     tagX: 1072,
-    tagY: 178,
-    tagW: 242,
+    tagY: 176,
     zoomTx: "0%",
     zoomTy: "42%",
     zoomScale: 1.85,
@@ -118,9 +113,8 @@ const serviceZones: ServiceZone[] = [
     detail: "Ingeniería sismorresistente, vigas, columnas y coordinación integral de especialidades.",
     points: "719,240 1234,240 1234,483 719,483",
     accent: "#90cdff",
-    tagX: 900,
-    tagY: 190,
-    tagW: 334,
+    tagX: 820,
+    tagY: 184,
     zoomTx: "-36.5%",
     zoomTy: "11%",
     zoomScale: 2.05,
@@ -257,6 +251,18 @@ export function Hero() {
             } as CSSProperties
           }
         >
+          {/* Native HTML 3K img decodes at full 2720x1530 resolution even at 2x zoom (no SVG bitmap blur) */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/images/portada/servicios-home-v3.webp"
+            alt="Corte arquitectónico interactivo de los cinco servicios de Smithdelrio"
+            width={2720}
+            height={1530}
+            decoding="async"
+            fetchPriority="high"
+            className="facade-photo-img"
+          />
+
           <svg
             className="hero-facade-svg"
             viewBox="0 0 1440 810"
@@ -278,16 +284,6 @@ export function Hero() {
                 <stop offset="100%" stopColor="rgba(255,255,255,0)" />
               </linearGradient>
             </defs>
-
-            <image
-              href="/media/images/portada/servicios-home-v3.webp"
-              x="0"
-              y="0"
-              width="1440"
-              height="810"
-              preserveAspectRatio="xMidYMid slice"
-              className="facade-photo"
-            />
 
             <rect
               className="ambient-light-sweep"
@@ -372,38 +368,28 @@ export function Hero() {
               );
             })}
 
-            {/* Floating architectural label right beside the active illuminated zone (hidden when zoomed into form) */}
+            {/* Auto-fit HTML pill inside foreignObject so text NEVER overflows its frame */}
             {!quotingZone && (
-              <g
+              <foreignObject
                 key={activeZone.id}
+                x={activeZone.tagX}
+                y={activeZone.tagY}
+                width="520"
+                height="56"
                 className="zone-svg-label"
-                transform={`translate(${activeZone.tagX}, ${activeZone.tagY})`}
                 pointerEvents="none"
                 aria-hidden="true"
               >
-                <rect
-                  x="0"
-                  y="0"
-                  width={activeZone.tagW}
-                  height="38"
-                  rx="2"
-                  fill="rgba(12, 13, 15, 0.86)"
-                  stroke={activeZone.accent}
-                  strokeWidth="1.2"
-                />
-                <rect x="12" y="14" width="8" height="8" fill={activeZone.accent} />
-                <text
-                  x="30"
-                  y="24"
-                  fill="#ffffff"
-                  fontSize="14.5"
-                  fontWeight="600"
-                  letterSpacing="0.8"
-                  fontFamily="Inter, Arial, sans-serif"
+                <div
+                  className="zone-callout-pill"
+                  style={{ "--zone-accent": activeZone.accent } as CSSProperties}
                 >
-                  {activeZone.number} · {activeZone.title.toUpperCase()}
-                </text>
-              </g>
+                  <span className="zone-callout-dot" />
+                  <span className="zone-callout-text">
+                    {activeZone.number} · {activeZone.title}
+                  </span>
+                </div>
+              </foreignObject>
             )}
           </svg>
 
