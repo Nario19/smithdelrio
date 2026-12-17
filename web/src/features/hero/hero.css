@@ -32,11 +32,9 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transform-origin: var(--zoom-origin, 50% 50%);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--zoom-scale, 1.02));
-  transition:
-    transform .8s cubic-bezier(.22, 1, .36, 1),
-    transform-origin .8s cubic-bezier(.22, 1, .36, 1);
+  transform-origin: 50% 50%;
+  transform: translate(var(--zoom-tx, 0%), var(--zoom-ty, 0%)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--zoom-scale, 1.02));
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
 }
 
@@ -438,7 +436,7 @@
   }
 
   .hero-stage { transform: scale(1); }
-  .hero-stage.is-zoomed { transform: scale(var(--zoom-scale, 1.6)); }
+  .hero-stage.is-zoomed { transform: translate(var(--zoom-tx, 0%), var(--zoom-ty, 0%)) scale(var(--zoom-scale, 1.6)); }
 
   .hero-overlay {
     position: relative;

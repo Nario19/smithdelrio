@@ -26,7 +26,8 @@ type ServiceZone = {
   detail: string;
   points: string;
   accent: string;
-  zoomOrigin: string;
+  zoomTx: string;
+  zoomTy: string;
   zoomScale: number;
 };
 
@@ -90,8 +91,9 @@ const serviceZones: ServiceZone[] = [
     detail: "Anteproyectos, volumetría 3D y expedientes municipales residenciales y comerciales.",
     points: "88,184 720,184 720,476 88,476",
     accent: "#f6c982",
-    zoomOrigin: "26% 38%",
-    zoomScale: 1.75,
+    zoomTx: "38.5%",
+    zoomTy: "18%",
+    zoomScale: 1.95,
   },
   {
     id: "interiores",
@@ -103,8 +105,9 @@ const serviceZones: ServiceZone[] = [
     detail: "Iluminación arquitectónica, paleta de materiales y mobiliario diseñado a medida.",
     points: "94,476 1142,476 1142,592 94,592",
     accent: "#ffcf8c",
-    zoomOrigin: "36% 68%",
-    zoomScale: 1.9,
+    zoomTx: "12%",
+    zoomTy: "-25%",
+    zoomScale: 1.6,
   },
   {
     id: "obras",
@@ -116,7 +119,8 @@ const serviceZones: ServiceZone[] = [
     detail: "Construcción integral con control técnico, eficiencia en plazos y acabados de precisión.",
     points: "94,592 1354,592 1354,736 94,736",
     accent: "#f2a979",
-    zoomOrigin: "36% 86%",
+    zoomTx: "21%",
+    zoomTy: "-42%",
     zoomScale: 1.85,
   },
   {
@@ -129,8 +133,9 @@ const serviceZones: ServiceZone[] = [
     detail: "Acompañamiento en obra, verificación de planos, control de calidad y normativa.",
     points: "298,94 1142,94 1142,196 298,196",
     accent: "#8ee3be",
-    zoomOrigin: "54% 14%",
-    zoomScale: 2.15,
+    zoomTx: "-18%",
+    zoomTy: "46%",
+    zoomScale: 2.0,
   },
   {
     id: "estructuras",
@@ -142,8 +147,9 @@ const serviceZones: ServiceZone[] = [
     detail: "Ingeniería sismorresistente, vigas, columnas y coordinación integral de especialidades.",
     points: "720,196 1358,196 1358,476 720,476",
     accent: "#90cdff",
-    zoomOrigin: "78% 38%",
-    zoomScale: 1.8,
+    zoomTx: "-44%",
+    zoomTy: "16%",
+    zoomScale: 1.9,
   },
 ];
 
@@ -246,7 +252,8 @@ export function Hero() {
               "--rx": quotingZone ? "0deg" : `${tilt.rx.toFixed(2)}deg`,
               "--ry": quotingZone ? "0deg" : `${tilt.ry.toFixed(2)}deg`,
               "--zone-accent": activeZone.accent,
-              "--zoom-origin": quotingZone ? quotingZone.zoomOrigin : "50% 50%",
+              "--zoom-tx": quotingZone ? quotingZone.zoomTx : "0%",
+              "--zoom-ty": quotingZone ? quotingZone.zoomTy : "0%",
               "--zoom-scale": quotingZone ? String(quotingZone.zoomScale) : "1.02",
             } as CSSProperties
           }
