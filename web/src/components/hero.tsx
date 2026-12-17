@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { CSSProperties, FormEvent, MouseEvent } from "react";
-import { ArrowLeft, ArrowUpRight, Close, WhatsApp } from "./icons";
+import { ArrowLeft, ArrowUpRight, Close, Facebook, Instagram, TikTok, WhatsApp } from "./icons";
 import "@/features/hero/hero.css";
 
 type ServiceZone = {
@@ -338,6 +338,36 @@ export function Hero() {
 
       {/* Unified single WhatsApp + Cotizador control (collapsible on desktop, split dock on mobile) */}
       <div className="hero-overlay">
+        <div className="hero-socials" aria-label="Redes sociales de Smithdelrio">
+          <a
+            href="https://www.facebook.com/smithdelrio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook @smithdelrio"
+            title="Facebook @smithdelrio"
+          >
+            <Facebook size={17} />
+          </a>
+          <a
+            href="https://www.instagram.com/smithdelrio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram @smithdelrio"
+            title="Instagram @smithdelrio"
+          >
+            <Instagram size={17} />
+          </a>
+          <a
+            href="https://www.tiktok.com/@smithdelrio"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok @smithdelrio"
+            title="TikTok @smithdelrio"
+          >
+            <TikTok size={17} />
+          </a>
+        </div>
+
         {!panelOpen && !quotingZone ? (
           <button
             type="button"

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { Facebook, Instagram, TikTok, WhatsApp } from "./icons";
 
 const navItems = [
   { href: "/", label: "Inicio", menuLabel: "Inicio" },
@@ -134,6 +135,44 @@ export function Header() {
               <span>2025</span>
               <span>2024</span>
               <span>2023</span>
+            </div>
+            <div className="nav-socials" aria-label="Redes sociales de Smithdelrio">
+              <a
+                href="https://www.facebook.com/smithdelrio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook de Smithdelrio"
+                onClick={e => e.stopPropagation()}
+              >
+                <Facebook size={18} />
+              </a>
+              <a
+                href="https://www.instagram.com/smithdelrio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de Smithdelrio"
+                onClick={e => e.stopPropagation()}
+              >
+                <Instagram size={18} />
+              </a>
+              <a
+                href="https://www.tiktok.com/@smithdelrio"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok de Smithdelrio"
+                onClick={e => e.stopPropagation()}
+              >
+                <TikTok size={18} />
+              </a>
+              <a
+                href="https://wa.me/51999999159"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp de Smithdelrio"
+                onClick={e => e.stopPropagation()}
+              >
+                <WhatsApp size={18} />
+              </a>
             </div>
           </div>
         </div>

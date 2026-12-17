@@ -81,3 +81,60 @@ export function WhatsApp({ size = 24, className }: IconProps) {
     </svg>
   );
 }
+
+export function Facebook({ size = 18, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className ? `icon ${className}` : "icon"}
+    >
+      <path d="M13.5 22v-8.2h2.8l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12c-.3-.04-1.31-.12-2.49-.12-2.46 0-4.15 1.5-4.15 4.26v2.34H7.35v3.2h2.8V22h3.35Z" />
+    </svg>
+  );
+}
+
+export function Instagram({ size = 18, className }: IconProps) {
+  return (
+    <Icon size={size} className={className}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
+
+export function TikTok({ size = 18, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className ? `icon ${className}` : "icon"}
+    >
+      <path d="M19.32 6.55a4.83 4.83 0 0 1-3.44-1.42 4.82 4.82 0 0 1-1.4-3.13h-3.13v13.06a2.62 2.62 0 1 1-2.62-2.62c.29 0 .56.05.82.13V9.36a5.76 5.76 0 1 0 4.93 5.7V8.42a7.9 7.9 0 0 0 4.84 1.65V6.55Z" />
+    </svg>
+  );
+}
+
+export function Mail(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </Icon>
+  );
+}
+
+export function Phone(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z" />
+    </Icon>
+  );
+}
