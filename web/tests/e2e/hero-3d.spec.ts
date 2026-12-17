@@ -39,9 +39,9 @@ test("sin WebGL se conserva la portada y la navegación a proyectos", async ({ p
   await page.goto("/");
   await expect(page.locator(".hero svg.hero-facade-svg")).toBeVisible();
   await page.locator(".menu").click();
-  await page.locator("#nav").getByRole("link", { name: "Nuestros proyectos", exact: true }).click();
-  await page.waitForURL("**/proyectos");
-  await expect(page.locator("#proyectos")).toBeVisible();
+  await page.locator("#nav").getByRole("link", { name: "+Proyectos", exact: true }).click();
+  await page.waitForURL("**/galeria");
+  await expect(page.locator("#galeria-proyectos")).toBeVisible();
 });
 
 test("con movimiento reducido el edificio interactivo sigue operativo", async ({ page }) => {

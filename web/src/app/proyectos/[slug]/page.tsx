@@ -30,7 +30,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <main id="contenido" tabIndex={-1} className="wrap detail">
-        <Link className="contact" href="/proyectos"><ArrowLeft size={15} /> Volver a proyectos</Link>
+        <Link className="contact" href="/galeria"><ArrowLeft size={15} /> Volver a proyectos</Link>
         <h1 className="sr-only">{project.title}</h1>
         <div className="detail-shell">
           <ProjectDetailView project={project} />

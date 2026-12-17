@@ -8,7 +8,6 @@ import { Facebook, Instagram, TikTok, WhatsApp } from "./icons";
 
 const navItems = [
   { href: "/", label: "Inicio", menuLabel: "Inicio" },
-  { href: "/proyectos", label: "Nuestros proyectos", menuLabel: "Nuestros proyectos" },
   { href: "/galeria", label: "+Proyectos", menuLabel: "+Proyectos" },
   { href: "/nosotros", label: "Quiénes somos", menuLabel: "Quiénes somos" },
   { href: "/equipo", label: "Equipo", menuLabel: "Nuestro equipo de trabajo" },
@@ -122,11 +121,11 @@ export function Header() {
           </div>
           <div className="nav-tags" aria-label="Especialidades y sedes">
             <div className="nav-tag-row">
-              <Link href="/proyectos">Residencial</Link>
-              <Link href="/proyectos">Comercial</Link>
+              <Link href="/galeria">Residencial</Link>
+              <Link href="/galeria">Comercial</Link>
               <Link href="/galeria">Interiores</Link>
               <Link href="/servicios">Estructuras</Link>
-              <Link href="/proyectos">Urbanismo</Link>
+              <Link href="/galeria">Urbanismo</Link>
             </div>
             <div className="nav-tag-row nav-tag-row--muted">
               <span>Huancayo</span>

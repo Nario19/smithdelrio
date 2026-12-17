@@ -1,50 +1,31 @@
 import { expect, test } from "@playwright/test";
 
-test("ciudad real ordenada por años, filtro, ficha y vistas independientes", async ({ page }) => {
-  await page.goto("/proyectos");
-  const city = page.locator("#proyectos");
-  const plots = city.locator(".plot");
-  const list = city.locator(".city-index button");
+test("galería real ordenada por años, filtro por año y ficha modal sin sección /proyectos", async ({ page }) => {
+  const removed = await page.goto("/proyectos");
+  expect(removed?.status()).toBe(404);
 
-  await expect(city).not.toContainText("Casa Patio");
-  await expect(city).not.toContainText("Torre Jardín");
-  await expect(plots).toHaveCount(19);
-  await expect(list).toHaveCount(19);
-  await expect(city.locator(".city-preview img")).toBeVisible();
+  await page.goto("/galeria");
+  const gallery = page.locator("#galeria-proyectos");
+  const tiles = gallery.locator(".mosaic-tile");
+
+  await expect(gallery).not.toContainText("Casa Patio");
+  await expect(gallery).not.toContainText("Torre Jardín");
+  await expect(tiles).toHaveCount(19);
 
   // Filtrado por año 2025 (4 obras reales)
-  const yearGroup = city.getByRole("group", { name: "Filtrar ciudad por año" });
+  const yearGroup = gallery.getByRole("group", { name: "Filtrar galería por año" });
   await yearGroup.getByRole("button", { name: "2025" }).click();
-  await expect(plots).toHaveCount(4);
-  await expect(list).toHaveCount(4);
-  await expect(city.locator("h3")).toHaveText("Double Block");
+  await expect(tiles).toHaveCount(4);
 
-  // Seleccionar una obra en el mapa y cambiar modos de vista independientes
-  const mobile = (page.viewportSize()?.width ?? 0) < 500;
-  if (mobile) await city.locator('.plot[aria-label$="Royal House"]').locator("circle").tap();
-  else await city.locator('.plot[aria-label$="Royal House"]').click();
-  await expect(city.locator("h3")).toHaveText("Royal House");
-  await expect(list.nth(1)).toHaveAttribute("aria-pressed", "true");
-
-  const viewGroup = city.getByRole("group", { name: "Vista de ciudad" });
-  for (const name of ["Plano", "Maqueta", "Materiales"]) {
-    await viewGroup.getByRole("button", { name: new RegExp(name) }).click();
-    await expect(viewGroup.locator("[aria-pressed=true]")).toContainText(name);
-    await expect(city.locator('.plot[aria-label$="Royal House"]')).toHaveAttribute("aria-pressed", "true");
-  }
-
-  await list.first().click();
-  await city.getByRole("button", { name: "Proyecto anterior" }).click();
-  await expect(city.locator(".pager span")).toHaveText("04 / 04");
-  await city.getByRole("button", { name: "Proyecto siguiente" }).click();
-  await expect(city.locator('.plot[aria-label$="Double Block"]')).toHaveAttribute("aria-pressed", "true");
-  await city.locator('.plot[aria-label$="Multifamiliar Valle"]').press("Space");
-  await expect(city.locator("h3")).toHaveText("Multifamiliar Valle");
-  await city.locator('.plot[aria-label$="Umbrales"]').press("Enter");
-  await expect(city.locator(".city-info a")).toHaveAttribute("href", "/proyectos/umbrales");
+  // Abrir detalle modal de Royal House
+  await gallery.getByRole("button", { name: /Royal House/ }).click();
+  await expect(page.locator(".proj-modal-sheet")).toBeVisible();
+  await expect(page.locator(".proj-modal-sheet")).toContainText("Royal House");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".proj-modal-sheet")).toHaveCount(0);
 
   // Volver a Todos
   await yearGroup.getByRole("button", { name: /Todos/ }).click();
-  await expect(plots).toHaveCount(19);
+  await expect(tiles).toHaveCount(19);
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
 });

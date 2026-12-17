@@ -27,20 +27,21 @@ test("portada sin scroll, navegación a páginas y contacto", async ({ page }) =
   await expect(page.locator("a[href^='tel:']")).toHaveAttribute("href", "tel:+51999999159");
 });
 
-test("índice y acceso directo a fichas", async ({ page }) => {
+test("galería y acceso directo a fichas", async ({ page }) => {
   await page.goto("/");
   await page.locator(".menu").click();
-  await page.locator("#nav").getByRole("link", { name: "Nuestros proyectos", exact: true }).click();
-  await page.waitForURL("**/proyectos");
-  await expect(page.locator("#proyectos")).toBeVisible();
+  await page.locator("#nav").getByRole("link", { name: "+Proyectos", exact: true }).click();
+  await page.waitForURL("**/galeria");
+  await expect(page.locator("#galeria-proyectos")).toBeVisible();
 
-  await page.getByRole("link", { name: /Casa de Campo A Chachapoyas/ }).click();
+  await page.getByRole("button", { name: /Casa de Campo A Chachapoyas/ }).click();
+  await page.locator(".proj-modal-sheet .proj-permalink").click();
   await page.waitForURL("**/proyectos/casa-de-campo-a-chachapoyas");
   await page.reload();
   await expect(page.locator("h1")).toContainText("Casa de Campo A Chachapoyas");
   await page.getByRole("link", { name: /Volver a proyectos/ }).click();
-  await page.waitForURL("**/proyectos");
-  await expect(page.locator("#proyectos")).toBeVisible();
+  await page.waitForURL("**/galeria");
+  await expect(page.locator("#galeria-proyectos")).toBeVisible();
 
   const result = await page.goto("/proyectos/obra-inexistente");
   expect(result?.status()).toBe(404);
