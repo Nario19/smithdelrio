@@ -18,6 +18,12 @@ test("portada sin scroll, navegación a páginas y contacto", async ({ page }) =
   await page.locator("#nav").getByRole("link", { name: "Servicios", exact: true }).click();
   await page.waitForURL("**/servicios");
   await expect(page.locator("#servicios")).toBeVisible();
+  await expect(page.locator(".facade-list .service-btn")).toHaveCount(5);
+  await page.locator(".facade-list").getByRole("button", { name: /Supervisión Técnica/ }).click();
+  await expect(page.locator(".service-visual-img.is-active")).toHaveAttribute(
+    "src",
+    "/media/images/servicios/supervision-tecnica.webp"
+  );
 
   await page.locator(".menu").click();
   await page.locator("#nav").getByRole("link", { name: "Contacto", exact: true }).click();

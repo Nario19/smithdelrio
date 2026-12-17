@@ -591,7 +591,7 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 .team-role { font: 11px monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: 10px; }
 .team-bio { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
 
-/* Interactive architectural cutaway (Servicios #servicios) */
+/* Interactive Services showcase (Servicios #servicios) */
 .services-interactive-section {
   padding-block: clamp(56px, 7vw, 112px);
   border-top: 1px solid var(--line);
@@ -599,53 +599,64 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 }
 .facade-explorer {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
   gap: clamp(28px, 4vw, 56px);
   align-items: start;
 }
-.facade-canvas-wrap {
-  border: 1px solid var(--line);
-  background: #f8f8f7;
-  padding: clamp(16px, 2.2vw, 28px);
+.facade-list-col {
+  display: flex;
+  flex-direction: column;
 }
 .facade-instruction {
   font: 11px monospace;
   text-transform: uppercase;
   letter-spacing: .09em;
   color: var(--ink-soft);
-  margin: 0 0 12px;
-}
-.facade-svg { width: 100%; height: auto; display: block; }
-
-.facade-zone { cursor: pointer; outline: none; transition: opacity .25s ease; }
-.facade-zone .zone-fill { fill: #e9e7e3; stroke: #191815; stroke-width: 1.6; transition: fill .28s ease, stroke .28s ease; }
-.facade-zone .zone-fill-subtle { fill: #f1efeb; stroke: none; transition: fill .28s ease; }
-.facade-zone .zone-stroke-only { fill: #d8d5cf; stroke: #191815; stroke-width: 1.3; transition: fill .28s ease, stroke .28s ease; }
-.facade-zone .zone-window { fill: #ffffff; stroke: #191815; stroke-width: 1.3; transition: fill .28s ease, stroke .28s ease; }
-.facade-zone .zone-frame { stroke: #191815; transition: stroke .28s ease; }
-.facade-zone .zone-accent-bar { fill: #191815; transition: fill .28s ease; }
-.facade-zone .zone-tag { font: 10px monospace; fill: #4a4a4a; }
-
-.facade-zone:hover .zone-fill,
-.facade-zone.is-active .zone-fill { fill: #b64c282e; stroke: #b64c28; stroke-width: 2.2; }
-.facade-zone.is-active .zone-fill-subtle { fill: #b64c2818; }
-.facade-zone.is-active .zone-stroke-only { fill: #b64c2855; stroke: #b64c28; }
-.facade-zone.is-active .zone-window { fill: #fff6f2; stroke: #b64c28; }
-.facade-zone.is-active .zone-frame { stroke: #b64c28; }
-.facade-zone.is-active .zone-accent-bar { fill: #b64c28; }
-.facade-zone.is-active .zone-tag { fill: #8c3112; font-weight: 700; }
-
-.facade-pin { cursor: pointer; }
-.facade-pin .pin-dot { fill: #000000; stroke: #ffffff; stroke-width: 2; transition: fill .25s ease, transform .25s ease; }
-.facade-pin .pin-text { font: 11px monospace; font-weight: 700; fill: #ffffff; pointer-events: none; }
-.facade-pin.is-active .pin-dot { fill: #b64c28; }
-.facade-pin .pin-pulse { fill: none; stroke: #b64c28; stroke-width: 1.6; animation: pinPulse 1.8s ease-out infinite; }
-@keyframes pinPulse {
-  0% { opacity: .85; transform: scale(.75); }
-  100% { opacity: 0; transform: scale(1.45); }
+  margin: 0 0 14px;
 }
 
-.facade-panel { display: flex; flex-direction: column; gap: 22px; }
+.facade-stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.service-visual-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #141413;
+  border: 1px solid var(--line);
+}
+.service-visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity .42s cubic-bezier(.22, 1, .36, 1), transform .62s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+.service-visual-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.service-visual-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 6px 12px;
+  background: rgba(12, 13, 15, .82);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #ffffff;
+  font: 600 11px/1 monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
 .facade-active-card {
   padding: 24px;
   border: 1px solid #000000;
@@ -655,7 +666,7 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
   gap: 10px;
 }
 .facade-part { font: 11px monospace; text-transform: uppercase; letter-spacing: .09em; color: #8c3112; margin: 0; }
-.facade-active-card h3 { font-size: clamp(28px, 2.5vw, 38px); text-transform: uppercase; margin: 0; }
+.facade-active-card h3 { font-size: clamp(26px, 2.4vw, 36px); text-transform: uppercase; margin: 0; }
 .facade-detail { font-size: 15px; line-height: 1.6; color: #000000; margin: 0; }
 .facade-deliverables { font: 12px monospace; color: var(--ink-soft); margin: 4px 0 6px; }
 .facade-cta { align-self: flex-start; }
@@ -667,12 +678,13 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
   display: grid;
   grid-template-columns: 36px 1fr;
   column-gap: 12px;
-  row-gap: 2px;
+  row-gap: 3px;
   text-align: left;
-  padding: 13px 14px;
+  padding: 15px 16px;
   border: 0;
   background: transparent;
   color: #000000;
+  cursor: pointer;
   transition: background-color .2s ease, color .2s ease;
 }
 .service-btn:hover { background: #f5f5f5; opacity: 1; }
@@ -685,7 +697,34 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 .service-btn.is-active .service-zone-hint { color: rgba(255, 255, 255, .82); }
 
 @media (max-width: 960px) {
-  .facade-explorer { grid-template-columns: 1fr; }
+  .facade-explorer { grid-template-columns: 1fr; gap: 20px; }
+  .facade-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    border-top: 0;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .facade-list li {
+    flex: 0 0 auto;
+    border-bottom: 0;
+  }
+  .service-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .service-btn .service-title { font-size: 15px; }
+  .service-btn .service-zone-hint { display: none; }
+  .service-visual-tag { left: 10px; bottom: 10px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-visual-img { transition: none; transform: none; }
 }
 
 /* Services */
