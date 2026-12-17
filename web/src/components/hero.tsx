@@ -32,9 +32,9 @@ const serviceZones: ServiceZone[] = [
     detail: "Anteproyectos, volumetría 3D y expedientes municipales residenciales y comerciales.",
     points: "216,272 719,272 719,507 216,507",
     accent: "#f6c982",
-    zoomTx: "33.5%",
+    zoomTx: "36%",
     zoomTy: "4%",
-    zoomScale: 2.15,
+    zoomScale: 2.05,
   },
   {
     id: "interiores",
@@ -58,9 +58,9 @@ const serviceZones: ServiceZone[] = [
     part: "Planta baja en obra",
     tag: "Llave en mano",
     detail: "Construcción integral con control técnico, eficiencia en plazos y acabados de precisión.",
-    points: "222,602 1226,602 1226,716 222,716",
+    points: "222,602 1228,602 1228,716 222,716",
     accent: "#f2a979",
-    zoomTx: "0%",
+    zoomTx: "-0.5%",
     zoomTy: "-15.5%",
     zoomScale: 1.32,
   },
@@ -72,7 +72,7 @@ const serviceZones: ServiceZone[] = [
     part: "Azotea · Revisión en obra",
     tag: "Calidad · RNE",
     detail: "Acompañamiento en obra, verificación de planos, control de calidad y normativa.",
-    points: "382,200 1052,200 1052,282 382,282",
+    points: "382,200 1054,200 1054,282 382,282",
     accent: "#8ee3be",
     zoomTx: "0%",
     zoomTy: "37%",
@@ -86,11 +86,11 @@ const serviceZones: ServiceZone[] = [
     part: "Corte estructural y MEP",
     tag: "ETABS · BIM",
     detail: "Ingeniería sismorresistente, vigas, columnas y coordinación integral de especialidades.",
-    points: "719,272 1230,272 1230,507 719,507",
+    points: "719,272 1228,272 1228,507 719,507",
     accent: "#90cdff",
-    zoomTx: "-42%",
+    zoomTx: "-36%",
     zoomTy: "4%",
-    zoomScale: 2.15,
+    zoomScale: 2.05,
   },
 ];
 
@@ -192,7 +192,7 @@ export function Hero() {
             </defs>
 
             <image
-              href="/media/images/portada/servicios-home.webp"
+              href="/media/images/portada/servicios-home-v2.webp"
               x="0"
               y="0"
               width="1440"
