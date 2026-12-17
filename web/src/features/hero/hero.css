@@ -241,6 +241,15 @@
   flex-shrink: 0;
 }
 
+/* Floating adjacent service label in SVG */
+.zone-svg-label {
+  animation: zoneLabelIn .32s var(--ease-ui) both;
+}
+@keyframes zoneLabelIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Impeccable minimalist unified quote panel */
 .hero-quote-panel {
   pointer-events: auto;
@@ -258,6 +267,9 @@
   gap: 10px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08);
   font-variant-numeric: tabular-nums;
+}
+.hero-quote-panel.is-collapsed-desktop {
+  display: none;
 }
 
 .hq-head,
@@ -473,10 +485,12 @@
   .hero-socials { display: none; }
 
   .hq-wa-launcher {
-    margin: 12px 14px 16px auto;
+    display: none;
   }
 
-  .hero-quote-panel {
+  .hero-quote-panel,
+  .hero-quote-panel.is-collapsed-desktop {
+    display: flex;
     width: 100%;
     margin: 0;
     padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));

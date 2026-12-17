@@ -8,12 +8,13 @@ test("la portada muestra un único edificio animado con 5 servicios y cotizador 
   await expect(hero.locator("svg.hero-facade-svg")).toBeVisible();
   await expect(hero.locator(".hero-zone-poly")).toHaveCount(5);
 
-  // Abrir el cotizador (desktop: lista de servicios; móvil: botón Cotizar)
+  // Abrir el cotizador (desktop: launcher unificado -> lista; móvil: botón Cotizar)
   const mobile = (page.viewportSize()?.width ?? 1280) <= 960;
   if (mobile) {
     await hero.locator(".hq-pill").nth(1).click();
     await hero.locator(".hq-mobile-cta .hq-submit").click();
   } else {
+    await hero.locator(".hq-wa-launcher").click();
     await hero.locator(".hq-row").nth(1).click();
   }
 
@@ -48,5 +49,5 @@ test("con movimiento reducido el edificio interactivo sigue operativo", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".hero svg.hero-facade-svg")).toBeVisible();
-  await expect(page.locator(".hero-quote-panel")).toBeVisible();
+  await expect(page.locator(".hero-zone-poly")).toHaveCount(5);
 });
