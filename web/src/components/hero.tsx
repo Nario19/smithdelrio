@@ -301,8 +301,8 @@ export function Hero() {
               pointerEvents="none"
             />
 
-            {/* Soft dark architectural veil so illuminated contour reads cleanly */}
-            <rect x="0" y="0" width="1440" height="810" fill="rgba(10, 11, 13, 0.16)" pointerEvents="none" />
+            {/* Ultra-subtle architectural contrast balance without muddying QHD clarity */}
+            <rect x="0" y="0" width="1440" height="810" fill="rgba(10, 11, 13, 0.04)" pointerEvents="none" />
 
             {/* Minimalist realistic cues calibrated to each real cutaway zone */}
             {currentZoneId === "arquitectura" && (

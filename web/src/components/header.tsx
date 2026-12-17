@@ -43,11 +43,9 @@ export function Header() {
     };
   }, [open]);
 
-  const darkTone = open || !isHome;
-
   return (
     <header
-      className={`mast-bar${open ? " menu-open" : ""}${darkTone ? " is-dark" : " is-light"}`}
+      className={`mast-bar is-dark${open ? " menu-open" : ""}`}
       onKeyDown={e => {
         if (e.key === "Escape" && open) {
           setOpen(false);

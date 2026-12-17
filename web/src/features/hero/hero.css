@@ -11,17 +11,17 @@
   color: #ffffff;
 }
 
-/* Single unified realistic building strictly below the centered 80px black navbar */
+/* Single unified QHD realistic building strictly below the 76px white gallery navbar */
 .hero-stage-wrap {
   position: absolute;
-  top: 80px;
+  top: 76px;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 1;
   perspective: 1600px;
   overflow: hidden;
-  background: #0d0e10;
+  background: #141517;
 }
 .hero-stage-wrap.is-zoomed {
   cursor: zoom-out;
@@ -33,9 +33,14 @@
   height: 100%;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
-  transform: translate(var(--zoom-tx, 0%), var(--zoom-ty, 0%)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--zoom-scale, 1.02));
-  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+  transform: translate(var(--zoom-tx, 0%), var(--zoom-ty, 0%)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--zoom-scale, 1.015));
+  transition: transform .68s var(--ease-expo);
   will-change: transform;
+}
+
+.facade-photo {
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.04) saturate(1.04);
 }
 
 .hero-zoom-reset {
@@ -164,8 +169,8 @@
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(13, 14, 16, .48) 0%, rgba(13, 14, 16, 0) 20%, rgba(13, 14, 16, 0) 64%, rgba(0, 0, 0, .74) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, .38) 0%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .42) 100%);
+    linear-gradient(180deg, rgba(0, 0, 0, .06) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, .58) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, .3) 100%);
 }
 
 /* Overlay container */
@@ -261,22 +266,23 @@
 .sr-readout-hint { font-size: 12px; color: rgba(255, 255, 255, .88); width: 100%; }
 .sr-readout-idle { font-size: 12px; letter-spacing: .04em; color: rgba(255, 255, 255, .9); }
 
-/* Minimalist Casa Glicina-style quote panel */
+/* Impeccable minimalist Casa Glicina-style quote panel */
 .hero-quote-panel {
   pointer-events: auto;
-  width: clamp(310px, 28vw, 396px);
+  width: clamp(316px, 28vw, 404px);
   max-width: 100%;
   margin-bottom: 52px;
-  padding: 18px 20px;
-  background: rgba(12, 12, 11, .84);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, .16);
+  padding: 20px 22px;
+  background: rgba(14, 14, 14, .88);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, .14);
   color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .48);
+  gap: 13px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08);
+  font-variant-numeric: tabular-nums;
 }
 
 .hq-head,
@@ -421,7 +427,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding-top: 68px;
+    padding-top: 64px;
   }
 
   .hero-stage-wrap {
