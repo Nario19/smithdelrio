@@ -158,6 +158,14 @@ export function Hero() {
     };
   }, []);
 
+  useEffect(() => {
+    const zoomed = quotingZoneId !== null;
+    window.dispatchEvent(new CustomEvent("sr-hero-zoom", { detail: { zoomed } }));
+    return () => {
+      window.dispatchEvent(new CustomEvent("sr-hero-zoom", { detail: { zoomed: false } }));
+    };
+  }, [quotingZoneId]);
+
   // Automatic showcase cycle across the 5 services when idle
   useEffect(() => {
     if (userInteracting || quotingZoneId !== null || panelOpen) return;

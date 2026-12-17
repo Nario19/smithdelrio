@@ -37,7 +37,12 @@ button { cursor: pointer; min-height: 44px; }
   color: #ffffff;
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background-color .28s ease, color .28s ease, border-color .28s ease, backdrop-filter .28s ease;
+  transition: background-color .28s ease, color .28s ease, border-color .28s ease, backdrop-filter .28s ease, transform .42s var(--ease-expo), opacity .32s var(--ease-ui);
+}
+.mast-bar.is-hidden {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 .mast-bar.is-light {
   color: #ffffff;

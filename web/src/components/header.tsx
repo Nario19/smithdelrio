@@ -19,6 +19,7 @@ export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
+  const [heroZoomed, setHeroZoomed] = useState(false);
   const [preview, setPreview] = useState<{ href: string | null; color: string | null }>({
     href: null,
     color: null,
@@ -30,8 +31,16 @@ export function Header() {
       const detail = (event as CustomEvent<{ href: string | null; color: string | null }>).detail;
       setPreview(detail ?? { href: null, color: null });
     };
+    const onZoom = (event: Event) => {
+      const detail = (event as CustomEvent<{ zoomed?: boolean }>).detail;
+      setHeroZoomed(Boolean(detail?.zoomed));
+    };
     window.addEventListener("sr-nav-preview", onPreview);
-    return () => window.removeEventListener("sr-nav-preview", onPreview);
+    window.addEventListener("sr-hero-zoom", onZoom);
+    return () => {
+      window.removeEventListener("sr-nav-preview", onPreview);
+      window.removeEventListener("sr-hero-zoom", onZoom);
+    };
   }, []);
 
   useEffect(() => {
@@ -43,9 +52,12 @@ export function Header() {
     };
   }, [open]);
 
+  const hideHeader = isHome && heroZoomed && !open;
+
   return (
     <header
-      className={`mast-bar${open ? " menu-open is-dark" : isHome ? " is-home-transparent" : " is-dark"}`}
+      className={`mast-bar${open ? " menu-open is-dark" : isHome ? " is-home-transparent" : " is-dark"}${hideHeader ? " is-hidden" : ""}`}
+      aria-hidden={hideHeader || undefined}
       onKeyDown={e => {
         if (e.key === "Escape" && open) {
           setOpen(false);
