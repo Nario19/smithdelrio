@@ -84,13 +84,13 @@ button { cursor: pointer; min-height: 44px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  height: 76px;
-  padding: 0 clamp(24px, 4vw, 52px);
+  gap: 28px;
+  height: 88px;
+  padding: 0 clamp(26px, 4.2vw, 56px);
 }
 @media (max-width: 960px) {
   .mast {
-    height: 64px;
+    height: 72px;
     padding: 0 20px;
   }
 }
@@ -98,14 +98,14 @@ button { cursor: pointer; min-height: 44px; }
 .mast-right {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 2.6vw, 38px);
+  gap: clamp(22px, 2.8vw, 40px);
 }
 
 .mast-links {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2vw, 30px);
-  font-size: 14px;
+  gap: clamp(20px, 2.2vw, 34px);
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: .07em;
   text-transform: uppercase;
@@ -144,7 +144,7 @@ button { cursor: pointer; min-height: 44px; }
 /* Home locked to 100svh with zero scroll; subpages tight and crisp below fixed navbar */
 .home-only { height: 100svh; overflow: hidden; }
 .home-only .hero { height: 100svh; min-height: 100svh; }
-.subpage-main { padding-top: 76px; min-height: calc(100svh - 76px); }
+.subpage-main { padding-top: 88px; min-height: calc(100svh - 88px); }
 .subpage-main > section:first-child { border-top: 0; padding-top: clamp(20px, 2.6vh, 32px); }
 .subpage-main h1 {
   font-size: clamp(38px, 4.4vw, 68px);
@@ -153,15 +153,15 @@ button { cursor: pointer; min-height: 44px; }
   padding-bottom: 14px;
   border-bottom: 1px solid rgba(0, 0, 0, .14);
 }
-.subpage-contact { padding-top: 76px; background: #000000; }
+.subpage-contact { padding-top: 88px; background: #000000; }
 @media (max-width: 960px) {
-  .subpage-main { padding-top: 64px; min-height: calc(100svh - 64px); }
-  .subpage-contact { padding-top: 64px; }
+  .subpage-main { padding-top: 72px; min-height: calc(100svh - 72px); }
+  .subpage-contact { padding-top: 72px; }
 }
 .team-card h2 { font-size: 24px; text-transform: uppercase; margin: 0 0 6px; }
 .pillar h2 { font-size: clamp(24px, 2vw, 32px); text-transform: uppercase; margin: 0 0 10px; }
 
-@media (max-width: 1260px) {
+@media (max-width: 1320px) {
   .mast-links { display: none; }
 }
 
@@ -172,8 +172,8 @@ button { cursor: pointer; min-height: 44px; }
   display: inline-flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
-  width: clamp(98px, 8.6vw, 128px);
+  gap: 5px;
+  width: clamp(118px, 10.5vw, 156px);
 }
 .brand:hover { opacity: .8; }
 .brand svg { width: 100%; height: auto; display: block; }
@@ -182,8 +182,8 @@ button { cursor: pointer; min-height: 44px; }
   justify-content: space-between;
   width: 100%;
   font-family: var(--font-sans);
-  font-size: clamp(9.5px, .76vw, 11px);
-  font-weight: 400;
+  font-size: clamp(10.5px, .86vw, 12px);
+  font-weight: 500;
   line-height: 1;
 }
 
@@ -195,15 +195,15 @@ button { cursor: pointer; min-height: 44px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
 }
 .menu:hover { opacity: 1; }
-.burger { position: relative; width: 32px; height: 20px; display: block; }
+.burger { position: relative; width: 34px; height: 22px; display: block; }
 .burger span {
   position: absolute;
   right: 0;
@@ -211,13 +211,13 @@ button { cursor: pointer; min-height: 44px; }
   background: currentColor;
   transition: transform .36s cubic-bezier(.32, .72, 0, 1), width .28s ease, opacity .2s ease;
 }
-.burger span:nth-child(1) { top: 0; width: 25px; }
-.burger span:nth-child(2) { top: 9px; width: 32px; }
-.burger span:nth-child(3) { bottom: 0; width: 18px; }
-.menu:hover .burger span { width: 32px; }
-.menu[aria-expanded=true] .burger span:nth-child(1) { width: 28px; transform: translateY(9px) rotate(45deg); }
+.burger span:nth-child(1) { top: 0; width: 27px; }
+.burger span:nth-child(2) { top: 10px; width: 34px; }
+.burger span:nth-child(3) { bottom: 0; width: 19px; }
+.menu:hover .burger span { width: 34px; }
+.menu[aria-expanded=true] .burger span:nth-child(1) { width: 30px; transform: translateY(10px) rotate(45deg); }
 .menu[aria-expanded=true] .burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.menu[aria-expanded=true] .burger span:nth-child(3) { width: 28px; transform: translateY(-9px) rotate(-45deg); }
+.menu[aria-expanded=true] .burger span:nth-child(3) { width: 30px; transform: translateY(-10px) rotate(-45deg); }
 
 /* Exact MVRDV pure-white centered full-screen overlay menu */
 nav {

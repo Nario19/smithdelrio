@@ -1,9 +1,17 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { WhatsApp } from "./icons";
 
 const whatsappHref =
   "https://wa.me/51999999159?text=Hola%20Smithdelrio%2C%20quisiera%20consultar%20sobre%20un%20proyecto.";
 
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+
+  // En el Home (/) el botón de WhatsApp vive unificado con el panel «Cotiza tu proyecto»
+  if (pathname === "/") return null;
+
   return (
     <a
       href={whatsappHref}

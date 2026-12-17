@@ -42,7 +42,7 @@
 
 .hero-zoom-reset {
   position: absolute;
-  top: 84px;
+  top: 96px;
   left: clamp(20px, 3.6vw, 52px);
   z-index: 8;
   min-height: 40px;
@@ -170,12 +170,12 @@
     linear-gradient(90deg, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, .3) 100%);
 }
 
-/* Overlay container (right-aligned quote panel on desktop) */
+/* Overlay container (unified bottom-right WhatsApp + Cotizador on desktop) */
 .hero-overlay {
   position: relative;
   z-index: 5;
   width: 100%;
-  padding: 104px clamp(20px, 3.6vw, 52px) clamp(22px, 3.6vh, 42px);
+  padding: 104px clamp(20px, 3.6vw, 40px) clamp(20px, 3vh, 32px);
   display: flex;
   flex-direction: row;
   align-items: flex-end;
@@ -184,93 +184,43 @@
   pointer-events: none;
 }
 
-/* Interactive 5-bar SR logo bottom-left (desktop) */
-.hero-logo-nav {
+/* Collapsed unified WhatsApp + Cotizador floating pill */
+.hq-wa-launcher {
   pointer-events: auto;
-  width: clamp(195px, 22vw, 310px);
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transform-origin: left bottom;
-  transition: transform .85s cubic-bezier(.22, 1, .36, 1), opacity .7s ease;
-}
-
-.hero.is-intro .hero-logo-nav { transform: translate(0, 14px); opacity: .7; }
-.hero.is-settled .hero-logo-nav { transform: none; opacity: 1; }
-.hero.is-quoting .hero-logo-nav { opacity: 0; pointer-events: none; transform: translateY(10px); }
-
-.sr-monogram {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 200 / 72;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .5));
-}
-
-.sr-bar {
-  position: absolute;
-  display: block;
-  background: #ffffff;
-  opacity: 1;
-  transition: background-color .24s ease, opacity .24s ease, transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .24s ease;
-}
-
-.sr-bar--1 { left: 0%; top: 70.83%; width: 30.5%; height: 26.39%; }
-.sr-bar--2 { left: 30.5%; top: 2.78%; width: 9.5%; height: 94.44%; }
-.sr-bar--3 { left: 40%; top: 2.78%; width: 14%; height: 26.39%; }
-.sr-bar--4 { left: 61.5%; top: 2.78%; width: 9.5%; height: 97.22%; }
-.sr-bar--5 { left: 71%; top: 2.78%; width: 29%; height: 26.39%; }
-
-.hero-logo-nav.has-active .sr-bar { opacity: .38; }
-.hero-logo-nav .sr-bar:hover,
-.hero-logo-nav .sr-bar:focus-visible,
-.hero-logo-nav .sr-bar.is-active {
-  opacity: 1 !important;
-  background: var(--bar-color, #d8653c);
-  transform: scale(1.035);
-  z-index: 2;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 10px 26px rgba(0, 0, 0, .5);
-}
-
-.sr-wordmark {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  font-family: var(--font-sans);
-  font-size: clamp(11px, 1.2vw, 18px);
-  font-weight: 400;
-  line-height: 1;
-  color: #ffffff;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
-}
-
-.sr-readout {
-  min-height: 24px;
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: 6px 10px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, .28);
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 6px 6px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, .12);
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.hq-wa-launcher:hover { opacity: 1 !important; transform: translateY(-2px); }
+.hq-wa-launcher-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #25d366;
   color: #ffffff;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.sr-readout-swatch { width: 9px; height: 9px; background: var(--bar-color, #ffffff); display: inline-block; flex-shrink: 0; }
-.sr-readout-num { font-family: monospace; font-size: 12px; letter-spacing: .08em; color: rgba(255, 255, 255, .86); }
-.sr-readout-label { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1; }
-.sr-readout-arrow { color: #ffffff; }
-.sr-readout-hint { font-size: 12px; color: rgba(255, 255, 255, .88); width: 100%; }
-.sr-readout-idle { font-size: 12px; letter-spacing: .04em; color: rgba(255, 255, 255, .9); }
-
-/* Impeccable minimalist Casa Glicina-style quote panel */
+/* Impeccable minimalist unified quote panel */
 .hero-quote-panel {
   pointer-events: auto;
-  width: clamp(296px, 25.5vw, 372px);
+  width: clamp(304px, 26vw, 380px);
   max-width: 100%;
-  margin-bottom: 52px;
+  margin-bottom: 0;
   padding: 16px 18px;
-  background: rgba(14, 14, 14, .88);
+  background: rgba(14, 14, 14, .9);
   backdrop-filter: blur(22px) saturate(1.2);
   -webkit-backdrop-filter: blur(22px) saturate(1.2);
   border: 1px solid rgba(255, 255, 255, .14);
@@ -285,12 +235,36 @@
 .hq-head,
 .hq-selected { display: flex; flex-direction: column; gap: 3px; }
 
+.hq-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .hq-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font: 10.5px monospace;
   text-transform: uppercase;
   letter-spacing: .1em;
-  color: #f6c982;
+  color: #25d366;
 }
+
+.hq-hide-btn {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: transparent;
+  color: rgba(255, 255, 255, .86);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hq-hide-btn:hover { background: #ffffff; color: #000000; opacity: 1 !important; }
 
 .hq-title {
   font-family: var(--font-display);
@@ -418,7 +392,18 @@
 }
 .hq-submit:hover { background: #ffffff; border-color: #ffffff; color: #000000; opacity: 1 !important; }
 
-/* MOBILE: Split layout — building flows naturally behind transparent navbar, controls docked cleanly below */
+.hq-submit--wa {
+  border-color: #25d366;
+  background: #25d366;
+  color: #09130c;
+}
+.hq-submit--wa:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+/* MOBILE: Clean split layout — top 58% focuses/centers selected zone, bottom dock is unified WhatsApp quoter */
 @media (max-width: 960px) {
   .hero {
     display: flex;
@@ -430,33 +415,41 @@
   .hero-stage-wrap {
     position: relative;
     inset: auto;
-    flex: 1 1 56%;
-    min-height: 40svh;
+    flex: 1 1 58%;
+    min-height: 44svh;
     width: 100%;
   }
 
   .hero-zoom-reset {
-    top: 72px;
+    top: 78px;
+    left: 14px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 11.5px;
   }
 
-  .hero-stage { transform: scale(1); }
-  .hero-stage.is-zoomed { transform: translate(var(--zoom-tx, 0%), var(--zoom-ty, 0%)) scale(var(--zoom-scale, 1.6)); }
+  .hero-stage {
+    transform: translate(var(--m-tx, 0%), var(--m-ty, 0%)) scale(var(--m-scale, 1));
+    transition: transform .62s var(--ease-expo);
+  }
 
   .hero-overlay {
     position: relative;
     flex: 0 0 auto;
-    padding: 0 0 68px;
+    padding: 0;
     pointer-events: auto;
     background: #0d0e10;
     border-top: 1px solid rgba(255, 255, 255, .14);
   }
 
-  .hero-logo-nav { display: none; }
+  .hq-wa-launcher {
+    margin: 12px 14px 16px auto;
+  }
 
   .hero-quote-panel {
     width: 100%;
     margin: 0;
-    padding: 12px 14px;
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
     border: 0;
     background: #0d0e10;
     backdrop-filter: none;
@@ -478,8 +471,8 @@
 
   .hq-pill {
     flex: 0 0 auto;
-    min-height: 38px;
-    padding: 0 12px;
+    min-height: 40px;
+    padding: 0 13px;
     border: 1px solid rgba(255, 255, 255, .22);
     background: rgba(255, 255, 255, .06);
     color: #ffffff;
@@ -498,9 +491,9 @@
     opacity: 1 !important;
   }
 
-  .hq-mobile-cta { display: flex; flex-direction: column; gap: 8px; }
+  .hq-mobile-cta { display: flex; flex-direction: column; gap: 10px; }
   .hq-mobile-info { display: flex; flex-direction: column; gap: 2px; }
-  .hq-mobile-info strong { font-family: var(--font-display); font-size: 20px; text-transform: uppercase; line-height: 1; }
+  .hq-mobile-info strong { font-family: var(--font-display); font-size: 21px; text-transform: uppercase; line-height: 1; }
   .hq-mobile-info p { margin: 0; font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .84); }
 
   .hero.is-quoting .hero-quote-panel {
@@ -511,7 +504,7 @@
     z-index: 60;
     max-height: 82svh;
     overflow-y: auto;
-    padding: 16px 16px 24px;
+    padding: 16px 16px calc(22px + env(safe-area-inset-bottom, 0px));
     background: #111214;
     border-top: 1px solid rgba(255, 255, 255, .24);
     box-shadow: 0 -16px 40px rgba(0, 0, 0, .7);
