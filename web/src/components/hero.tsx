@@ -76,7 +76,7 @@ const logoSegments: LogoSegment[] = [
   },
 ];
 
-// Single unified building (render-03.webp, 1440x810): 5 official brochure services mapped to real architectural parts
+// Single unified architectural cutaway (/media/images/portada/servicios-home.webp, 1440x810)
 const serviceZones: ServiceZone[] = [
   {
     id: "arquitectura",
@@ -86,7 +86,7 @@ const serviceZones: ServiceZone[] = [
     part: "Fachada y volumetría",
     tag: "Planos · 3D",
     detail: "Anteproyectos, volumetría 3D y expedientes municipales residenciales y comerciales.",
-    points: "158,188 1330,188 1330,428 158,428",
+    points: "88,184 720,184 720,476 88,476",
     accent: "#f6c982",
   },
   {
@@ -94,10 +94,10 @@ const serviceZones: ServiceZone[] = [
     number: "02",
     shortLabel: "Interiores",
     title: "Diseño de Interiores",
-    part: "Galería e iluminación",
+    part: "Sala, madera y luz",
     tag: "Espacios · Luz",
     detail: "Iluminación arquitectónica, paleta de materiales y mobiliario diseñado a medida.",
-    points: "222,458 1236,458 1236,540 222,540",
+    points: "94,476 1142,476 1142,592 94,592",
     accent: "#ffcf8c",
   },
   {
@@ -105,10 +105,10 @@ const serviceZones: ServiceZone[] = [
     number: "03",
     shortLabel: "Obras",
     title: "Ejecución de Obras",
-    part: "Basamento y acabados",
+    part: "Planta baja en obra",
     tag: "Llave en mano",
     detail: "Construcción integral con control técnico, eficiencia en plazos y acabados de precisión.",
-    points: "222,540 1236,540 1236,682 222,682",
+    points: "94,592 1354,592 1354,736 94,736",
     accent: "#f2a979",
   },
   {
@@ -116,10 +116,10 @@ const serviceZones: ServiceZone[] = [
     number: "04",
     shortLabel: "Supervisión",
     title: "Supervisión Técnica",
-    part: "Azotea y control",
+    part: "Azotea · Revisión en obra",
     tag: "Calidad · RNE",
-    detail: "Acompañamiento en obra, verificación de niveles, control de calidad y normativa.",
-    points: "228,104 1324,104 1324,188 228,188",
+    detail: "Acompañamiento en obra, verificación de planos, control de calidad y normativa.",
+    points: "298,94 1142,94 1142,196 298,196",
     accent: "#8ee3be",
   },
   {
@@ -127,10 +127,10 @@ const serviceZones: ServiceZone[] = [
     number: "05",
     shortLabel: "Estructuras",
     title: "Diseño Estructural y Especialidades",
-    part: "Viga y pórticos",
+    part: "Corte estructural y MEP",
     tag: "ETABS · BIM",
-    detail: "Ingeniería sismorresistente y coordinación integral de especialidades técnicas.",
-    points: "142,428 1352,428 1352,458 142,458",
+    detail: "Ingeniería sismorresistente, vigas, columnas y coordinación integral de especialidades.",
+    points: "720,196 1358,196 1358,476 720,476",
     accent: "#90cdff",
   },
 ];
@@ -255,13 +255,13 @@ export function Hero() {
             </defs>
 
             <image
-              href="/media/images/PROYECTO/2026/local-de-recepciones-huancan/render-03.webp"
+              href="/media/images/portada/servicios-home.webp"
               x="0"
               y="0"
               width="1440"
               height="810"
               preserveAspectRatio="xMidYMid slice"
-              className={`facade-photo${currentZoneId === "estructuras" ? " is-xray" : ""}`}
+              className="facade-photo"
             />
 
             {/* Subtle living ambient sunlight drift across the building */}
@@ -276,46 +276,45 @@ export function Hero() {
             />
 
             {/* Soft dark architectural veil so illuminated contour reads cleanly */}
-            <rect x="0" y="0" width="1440" height="810" fill="rgba(10, 11, 13, 0.24)" pointerEvents="none" />
+            <rect x="0" y="0" width="1440" height="810" fill="rgba(10, 11, 13, 0.16)" pointerEvents="none" />
 
-            {/* Minimalist realistic cues per active service */}
+            {/* Minimalist realistic cues calibrated to each real cutaway zone */}
             {currentZoneId === "arquitectura" && (
               <g className="cue-layer cue-arquitectura" pointerEvents="none" aria-hidden="true">
-                <line x1="138" y1="188" x2="1350" y2="188" />
-                <line x1="138" y1="428" x2="1350" y2="428" />
-                <line x1="158" y1="168" x2="158" y2="448" />
-                <line x1="1330" y1="168" x2="1330" y2="448" />
+                <line x1="72" y1="184" x2="736" y2="184" />
+                <line x1="72" y1="476" x2="736" y2="476" />
+                <line x1="88" y1="168" x2="88" y2="492" />
+                <line x1="720" y1="168" x2="720" y2="492" />
               </g>
             )}
 
             {currentZoneId === "interiores" && (
               <g className="cue-layer cue-interiores" pointerEvents="none" aria-hidden="true">
-                <rect x="226" y="462" width="1006" height="74" />
+                <rect x="98" y="480" width="1040" height="108" />
               </g>
             )}
 
             {currentZoneId === "obras" && (
               <g className="cue-layer cue-obras" pointerEvents="none" aria-hidden="true">
-                <line x1="204" y1="682" x2="1254" y2="682" />
+                <line x1="80" y1="736" x2="1368" y2="736" />
               </g>
             )}
 
             {currentZoneId === "supervision" && (
               <g className="cue-layer cue-supervision" pointerEvents="none" aria-hidden="true">
-                <line className="level-line" x1="228" y1="146" x2="1324" y2="146" />
-                <circle cx="228" cy="146" r="4" />
-                <circle cx="776" cy="146" r="4" />
-                <circle cx="1324" cy="146" r="4" />
+                <line className="level-line" x1="298" y1="146" x2="1142" y2="146" />
+                <circle cx="298" cy="146" r="4" />
+                <circle cx="836" cy="146" r="4" />
+                <circle cx="1142" cy="146" r="4" />
               </g>
             )}
 
             {currentZoneId === "estructuras" && (
               <g className="cue-layer cue-estructuras" pointerEvents="none" aria-hidden="true">
-                <line x1="260" y1="104" x2="260" y2="686" />
-                <line x1="510" y1="104" x2="510" y2="686" />
-                <line x1="760" y1="104" x2="760" y2="686" />
-                <line x1="1010" y1="104" x2="1010" y2="686" />
-                <line x1="1220" y1="104" x2="1220" y2="686" />
+                <line x1="724" y1="196" x2="724" y2="476" />
+                <line x1="1020" y1="196" x2="1020" y2="476" />
+                <line x1="1296" y1="196" x2="1296" y2="476" />
+                <line x1="720" y1="336" x2="1358" y2="336" />
               </g>
             )}
 
