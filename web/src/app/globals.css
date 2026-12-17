@@ -683,14 +683,15 @@ h2 { font-size: clamp(38px, 4.8vw, 76px); margin: 0 0 32px; text-transform: uppe
 .mosaic-head h2 { margin-bottom: 0; }
 .mosaic-grid {
   column-count: 3;
-  column-gap: 0;
+  column-gap: 2px;
+  background: #ffffff;
 }
 .mosaic-tile {
   position: relative;
   display: block;
   width: 100%;
   padding: 0;
-  margin: 0;
+  margin: 0 0 2px;
   border: 0;
   overflow: hidden;
   background: #141414;
