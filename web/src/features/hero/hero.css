@@ -170,7 +170,7 @@
     linear-gradient(90deg, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, .3) 100%);
 }
 
-/* Overlay container */
+/* Overlay container (right-aligned quote panel on desktop) */
 .hero-overlay {
   position: relative;
   z-index: 5;
@@ -179,7 +179,7 @@
   display: flex;
   flex-direction: row;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 24px 32px;
   pointer-events: none;
 }
