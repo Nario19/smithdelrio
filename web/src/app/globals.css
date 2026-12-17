@@ -57,6 +57,13 @@ button { cursor: pointer; min-height: 44px; }
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: rgba(255, 255, 255, .12);
 }
+.mast-bar.is-home-transparent {
+  color: #000000;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .44) 0%, rgba(255, 255, 255, .14) 68%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+}
 .mast-bar.is-dark {
   color: #000000;
   background: rgba(255, 255, 255, .98);

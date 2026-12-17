@@ -11,13 +11,10 @@
   color: #ffffff;
 }
 
-/* Single unified QHD realistic building strictly below the 76px white gallery navbar */
+/* Single unified QHD realistic building spanning full viewport naturally under transparent navbar */
 .hero-stage-wrap {
   position: absolute;
-  top: 76px;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 1;
   perspective: 1600px;
   overflow: hidden;
@@ -45,7 +42,7 @@
 
 .hero-zoom-reset {
   position: absolute;
-  top: 16px;
+  top: 84px;
   left: clamp(20px, 3.6vw, 52px);
   z-index: 8;
   min-height: 40px;
@@ -421,24 +418,25 @@
 }
 .hq-submit:hover { background: #ffffff; border-color: #ffffff; color: #000000; opacity: 1 !important; }
 
-/* MOBILE: Split layout — building stays 100% unobstructed in top half, controls cleanly docked below */
+/* MOBILE: Split layout — building flows naturally behind transparent navbar, controls docked cleanly below */
 @media (max-width: 960px) {
   .hero {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding-top: 64px;
+    padding-top: 0;
   }
 
   .hero-stage-wrap {
     position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    flex: 1 1 52%;
-    min-height: 36svh;
+    inset: auto;
+    flex: 1 1 56%;
+    min-height: 40svh;
     width: 100%;
+  }
+
+  .hero-zoom-reset {
+    top: 72px;
   }
 
   .hero-stage { transform: scale(1); }

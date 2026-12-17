@@ -45,7 +45,7 @@ export function Header() {
 
   return (
     <header
-      className={`mast-bar is-dark${open ? " menu-open" : ""}`}
+      className={`mast-bar${open ? " menu-open is-dark" : isHome ? " is-home-transparent" : " is-dark"}`}
       onKeyDown={e => {
         if (e.key === "Escape" && open) {
           setOpen(false);
