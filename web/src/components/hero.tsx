@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CSSProperties, FormEvent, MouseEvent } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Close, WhatsApp } from "./icons";
+import { ArrowLeft, ArrowUpRight, Close, WhatsApp } from "./icons";
 import "@/features/hero/hero.css";
 
 type LogoSegment = {
@@ -16,17 +16,15 @@ type LogoSegment = {
   className: string;
 };
 
-type ServiceStage = {
+type ServiceZone = {
   id: "arquitectura" | "interiores" | "obras" | "supervision" | "estructuras";
   number: string;
   shortLabel: string;
   title: string;
-  subtitle: string;
+  part: string;
   tag: string;
-  deliverables: string;
   detail: string;
-  image: string;
-  projectCredit: string;
+  points: string;
   accent: string;
 };
 
@@ -78,19 +76,17 @@ const logoSegments: LogoSegment[] = [
   },
 ];
 
-// 5 official services from BROCHURE SMITH DEL RIO with real studio renders & 3D stage effects
-const serviceStages: ServiceStage[] = [
+// Single unified building (render-03.webp, 1440x810): 5 official brochure services mapped to real architectural parts
+const serviceZones: ServiceZone[] = [
   {
     id: "arquitectura",
     number: "01",
     shortLabel: "Arquitectura",
     title: "Diseño Arquitectónico",
-    subtitle: "Anteproyecto, volumetría 3D y planos municipales",
-    tag: "Anteproyecto · 3D",
-    deliverables: "Zonificación · Planos municipales · Renders fotorrealistas 3D",
-    detail: "Diseñamos proyectos residenciales, comerciales y urbanos optimizando cada metro cuadrado.",
-    image: "/media/images/PROYECTO/2026/local-de-recepciones-huancan/render-02.webp",
-    projectCredit: "Local de Recepciones Huancán · 2026",
+    part: "Fachada y volumetría",
+    tag: "Planos · 3D",
+    detail: "Anteproyectos, volumetría 3D y expedientes municipales residenciales y comerciales.",
+    points: "158,188 1330,188 1330,428 158,428",
     accent: "#f6c982",
   },
   {
@@ -98,60 +94,52 @@ const serviceStages: ServiceStage[] = [
     number: "02",
     shortLabel: "Interiores",
     title: "Diseño de Interiores",
-    subtitle: "Iluminación, materialidad y mobiliario a medida",
+    part: "Galería e iluminación",
     tag: "Espacios · Luz",
-    deliverables: "Paleta de materiales · Iluminación cálida · Mobiliario a medida",
-    detail: "Transformamos ambientes interiores en espacios funcionales, cálidos y con identidad propia.",
-    image: "/media/images/PROYECTO/2026/casa-de-campo-a-chachapoyas/render-07.webp",
-    projectCredit: "Casa de Campo A Chachapoyas · 2026",
-    accent: "#f0b775",
+    detail: "Iluminación arquitectónica, paleta de materiales y mobiliario diseñado a medida.",
+    points: "222,458 1236,458 1236,540 222,540",
+    accent: "#ffcf8c",
   },
   {
     id: "obras",
     number: "03",
     shortLabel: "Obras",
     title: "Ejecución de Obras",
-    subtitle: "Construcción llave en mano y acabados de precisión",
+    part: "Basamento y acabados",
     tag: "Llave en mano",
-    deliverables: "Obra gruesa · Acabados arquitectónicos · Control de plazos y presupuesto",
-    detail: "Ejecutamos tu proyecto de principio a fin con control técnico riguroso y acabados finos.",
-    image: "/media/images/PROYECTO/2026/local-de-recepciones-huancan/render-03.webp",
-    projectCredit: "Elevación construida · Huancayo",
-    accent: "#e58a5c",
+    detail: "Construcción integral con control técnico, eficiencia en plazos y acabados de precisión.",
+    points: "222,540 1236,540 1236,682 222,682",
+    accent: "#f2a979",
   },
   {
     id: "supervision",
     number: "04",
     shortLabel: "Supervisión",
     title: "Supervisión Técnica",
-    subtitle: "Control de calidad en campo y cumplimiento normativo",
-    tag: "Calidad · Norma",
-    deliverables: "Verificación de plomos y niveles · Normativa RNE · Valorizaciones",
-    detail: "Acompañamos la obra en campo garantizando fidelidad a planos, seguridad y calidad constructiva.",
-    image: "/media/images/PROYECTO/2024/black-box/render-01.webp",
-    projectCredit: "Edificio Residencial Black Box · 2024",
-    accent: "#6ee0b0",
+    part: "Azotea y control",
+    tag: "Calidad · RNE",
+    detail: "Acompañamiento en obra, verificación de niveles, control de calidad y normativa.",
+    points: "228,104 1324,104 1324,188 228,188",
+    accent: "#8ee3be",
   },
   {
     id: "estructuras",
     number: "05",
     shortLabel: "Estructuras",
     title: "Diseño Estructural y Especialidades",
-    subtitle: "Ingeniería sismorresistente y coordinación BIM",
+    part: "Viga y pórticos",
     tag: "ETABS · BIM",
-    deliverables: "Cálculo sismorresistente (ETABS/SAP2000) · Sanitarias · Eléctricas",
-    detail: "Desarrollamos el cálculo estructural y todas las especialidades técnicas coordinadas en BIM.",
-    image: "/media/images/PROYECTO/2025/double-block/render-01.webp",
-    projectCredit: "Vivienda Multifamiliar Double Block · 2025",
-    accent: "#7ac4ff",
+    detail: "Ingeniería sismorresistente y coordinación integral de especialidades técnicas.",
+    points: "142,428 1352,428 1352,458 142,458",
+    accent: "#90cdff",
   },
 ];
 
 export function Hero() {
   const [settled, setSettled] = useState(false);
   const [hoveredBarId, setHoveredBarId] = useState<string | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [quotingId, setQuotingId] = useState<ServiceStage["id"] | null>(null);
+  const [activeZoneId, setActiveZoneId] = useState<ServiceZone["id"]>("arquitectura");
+  const [quotingZoneId, setQuotingZoneId] = useState<ServiceZone["id"] | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [area, setArea] = useState("250");
   const [city, setCity] = useState("Huancayo");
@@ -160,8 +148,9 @@ export function Hero() {
   const [clientName, setClientName] = useState("");
 
   const activeSegment = logoSegments.find(seg => seg.id === hoveredBarId) ?? null;
-  const activeStage = serviceStages[activeIndex];
-  const quotingStage = serviceStages.find(s => s.id === quotingId) ?? null;
+  const currentZoneId = quotingZoneId ?? activeZoneId;
+  const activeZone = serviceZones.find(z => z.id === currentZoneId) ?? serviceZones[0];
+  const quotingZone = serviceZones.find(z => z.id === quotingZoneId) ?? null;
 
   useEffect(() => {
     window.dispatchEvent(
@@ -194,20 +183,16 @@ export function Hero() {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 3.4, ry: nx * 4.2 });
-  }
-
-  function stepStage(delta: number) {
-    setActiveIndex(prev => (prev + delta + serviceStages.length) % serviceStages.length);
+    setTilt({ rx: -ny * 2.2, ry: nx * 2.8 });
   }
 
   function handleQuoteSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!quotingStage) return;
+    if (!quotingZone) return;
     const areaText = area.trim() ? `${area.trim()} m²` : "por definir";
     const resolvedCity = city === "Otra ciudad" ? customCity.trim() || "Otra ciudad" : city;
     const lines = [
-      `Hola Smithdelrio, quisiera cotizar el servicio de ${quotingStage.title}:`,
+      `Hola Smithdelrio, quisiera cotizar el servicio de ${quotingZone.title}:`,
       clientName.trim() ? `- Nombre: ${clientName.trim()}` : null,
       email.trim() ? `- Correo: ${email.trim()}` : null,
       `- Ciudad: ${resolvedCity}`,
@@ -224,145 +209,153 @@ export function Hero() {
   return (
     <section
       id="portada"
-      className={`hero${settled ? " is-settled" : " is-intro"}${quotingStage ? " is-quoting" : ""}`}
+      className={`hero${settled ? " is-settled" : " is-intro"}${quotingZone ? " is-quoting" : ""}`}
       aria-label="Portada"
       onMouseMove={handleSceneMove}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
       onKeyDown={e => {
-        if (e.key === "Escape" && quotingId) setQuotingId(null);
+        if (e.key === "Escape" && quotingZoneId) setQuotingZoneId(null);
       }}
     >
       <h1 className="sr-only">Cada metro tiene propósito.</h1>
 
-      {/* 3D Interactive Architectural Service Stage (cleanly below top navbar) */}
+      {/* Single unified, subtly animated realistic building strictly below the top navbar */}
       <div className="hero-stage-wrap">
         <div
           id="hero-scene"
-          className={`hero-stage stage--${activeStage.id}`}
+          className="hero-stage"
           style={
             {
               "--rx": `${tilt.rx.toFixed(2)}deg`,
               "--ry": `${tilt.ry.toFixed(2)}deg`,
-              "--stage-accent": activeStage.accent,
+              "--zone-accent": activeZone.accent,
             } as CSSProperties
           }
         >
-          {serviceStages.map((stage, idx) => (
-            <div
-              key={stage.id}
-              className={`stage-slide${idx === activeIndex ? " is-current" : ""}`}
-              aria-hidden={idx !== activeIndex}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={stage.image}
-                alt={`${stage.title} — ${stage.projectCredit}`}
-                className={`stage-img stage-img--${stage.id}`}
-              />
-            </div>
-          ))}
-
-          {/* Service-specific 3D technical architectural overlay */}
           <svg
-            className="stage-hud-svg"
+            className="hero-facade-svg"
             viewBox="0 0 1440 810"
             preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
+            role="group"
+            aria-label="Edificio interactivo de Smithdelrio con cinco servicios cotizables"
           >
-            {activeStage.id === "arquitectura" && (
-              <g className="hud-anim hud-arquitectura">
-                <line x1="120" y1="180" x2="1320" y2="180" strokeDasharray="8 6" />
-                <line x1="120" y1="620" x2="1320" y2="620" />
-                <line x1="260" y1="90" x2="260" y2="710" strokeDasharray="6 6" />
-                <line x1="1180" y1="90" x2="1180" y2="710" strokeDasharray="6 6" />
-                <polygon points="260,180 760,100 1180,180 1180,620 260,620" fill="rgba(246, 201, 130, 0.08)" />
+            <defs>
+              <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <linearGradient id="ambientSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="rgba(255,255,255,0)" />
+                <stop offset="50%" stopColor="rgba(255,236,204,0.12)" />
+                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+              </linearGradient>
+            </defs>
+
+            <image
+              href="/media/images/PROYECTO/2026/local-de-recepciones-huancan/render-03.webp"
+              x="0"
+              y="0"
+              width="1440"
+              height="810"
+              preserveAspectRatio="xMidYMid slice"
+              className={`facade-photo${currentZoneId === "estructuras" ? " is-xray" : ""}`}
+            />
+
+            {/* Subtle living ambient sunlight drift across the building */}
+            <rect
+              className="ambient-light-sweep"
+              x="-420"
+              y="0"
+              width="520"
+              height="810"
+              fill="url(#ambientSweep)"
+              pointerEvents="none"
+            />
+
+            {/* Soft dark architectural veil so illuminated contour reads cleanly */}
+            <rect x="0" y="0" width="1440" height="810" fill="rgba(10, 11, 13, 0.24)" pointerEvents="none" />
+
+            {/* Minimalist realistic cues per active service */}
+            {currentZoneId === "arquitectura" && (
+              <g className="cue-layer cue-arquitectura" pointerEvents="none" aria-hidden="true">
+                <line x1="138" y1="188" x2="1350" y2="188" />
+                <line x1="138" y1="428" x2="1350" y2="428" />
+                <line x1="158" y1="168" x2="158" y2="448" />
+                <line x1="1330" y1="168" x2="1330" y2="448" />
               </g>
             )}
 
-            {activeStage.id === "interiores" && (
-              <g className="hud-anim hud-interiores">
-                <circle cx="520" cy="240" r="140" className="warm-orb" />
-                <circle cx="940" cy="420" r="170" className="warm-orb" />
-                <rect x="240" y="130" width="960" height="550" fill="none" strokeDasharray="4 8" />
+            {currentZoneId === "interiores" && (
+              <g className="cue-layer cue-interiores" pointerEvents="none" aria-hidden="true">
+                <rect x="226" y="462" width="1006" height="74" />
               </g>
             )}
 
-            {activeStage.id === "obras" && (
-              <g className="hud-anim hud-obras">
-                <rect className="build-band" x="150" y="520" width="1140" height="170" />
-                <line x1="150" y1="520" x2="1290" y2="520" />
-                <line x1="150" y1="360" x2="1290" y2="360" strokeDasharray="10 6" />
-                <line x1="150" y1="200" x2="1290" y2="200" strokeDasharray="10 6" />
+            {currentZoneId === "obras" && (
+              <g className="cue-layer cue-obras" pointerEvents="none" aria-hidden="true">
+                <line x1="204" y1="682" x2="1254" y2="682" />
               </g>
             )}
 
-            {activeStage.id === "supervision" && (
-              <g className="hud-anim hud-supervision">
-                <line className="scan-beam" x1="160" y1="260" x2="1280" y2="260" />
-                <line x1="720" y1="80" x2="720" y2="730" strokeDasharray="5 7" />
-                <circle cx="360" cy="260" r="7" />
-                <circle cx="720" cy="260" r="7" />
-                <circle cx="1080" cy="260" r="7" />
+            {currentZoneId === "supervision" && (
+              <g className="cue-layer cue-supervision" pointerEvents="none" aria-hidden="true">
+                <line className="level-line" x1="228" y1="146" x2="1324" y2="146" />
+                <circle cx="228" cy="146" r="4" />
+                <circle cx="776" cy="146" r="4" />
+                <circle cx="1324" cy="146" r="4" />
               </g>
             )}
 
-            {activeStage.id === "estructuras" && (
-              <g className="hud-anim hud-estructuras">
-                <line x1="280" y1="100" x2="280" y2="720" />
-                <line x1="500" y1="100" x2="500" y2="720" />
-                <line x1="720" y1="100" x2="720" y2="720" />
-                <line x1="940" y1="100" x2="940" y2="720" />
-                <line x1="1160" y1="100" x2="1160" y2="720" />
-                <line x1="240" y1="220" x2="1200" y2="220" />
-                <line x1="240" y1="380" x2="1200" y2="380" />
-                <line x1="240" y1="540" x2="1200" y2="540" />
-                <circle cx="280" cy="220" r="5" />
-                <circle cx="500" cy="220" r="5" />
-                <circle cx="720" cy="220" r="5" />
-                <circle cx="940" cy="220" r="5" />
-                <circle cx="1160" cy="220" r="5" />
-                <circle cx="500" cy="380" r="5" />
-                <circle cx="720" cy="380" r="5" />
-                <circle cx="940" cy="380" r="5" />
+            {currentZoneId === "estructuras" && (
+              <g className="cue-layer cue-estructuras" pointerEvents="none" aria-hidden="true">
+                <line x1="260" y1="104" x2="260" y2="686" />
+                <line x1="510" y1="104" x2="510" y2="686" />
+                <line x1="760" y1="104" x2="760" y2="686" />
+                <line x1="1010" y1="104" x2="1010" y2="686" />
+                <line x1="1220" y1="104" x2="1220" y2="686" />
               </g>
             )}
+
+            {/* 5 real architectural polygons: hover illuminates, click opens direct quote */}
+            {serviceZones.map(zone => {
+              const isCurrent = currentZoneId === zone.id;
+              return (
+                <polygon
+                  key={zone.id}
+                  points={zone.points}
+                  className={`hero-zone-poly${isCurrent ? " is-active" : ""}`}
+                  style={{ "--zone-accent": zone.accent } as CSSProperties}
+                  filter={isCurrent ? "url(#softGlow)" : undefined}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${zone.title} (${zone.part}) — Clic para cotizar`}
+                  aria-pressed={isCurrent}
+                  onMouseEnter={() => setActiveZoneId(zone.id)}
+                  onFocus={() => setActiveZoneId(zone.id)}
+                  onClick={() => {
+                    setActiveZoneId(zone.id);
+                    setQuotingZoneId(zone.id);
+                  }}
+                  onKeyDown={e => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveZoneId(zone.id);
+                      setQuotingZoneId(zone.id);
+                    }
+                  }}
+                />
+              );
+            })}
           </svg>
 
           <div className="hero-scrim" aria-hidden="true" />
-
-          {/* Floating live tour badge inside the stage (always visible & unobstructed on mobile & desktop) */}
-          <div className="stage-tour-bar" style={{ "--stage-accent": activeStage.accent } as CSSProperties}>
-            <div className="stage-tour-copy">
-              <span className="stage-tour-step">
-                <span className="stage-dot" aria-hidden="true" />
-                {activeStage.number} / 05 · {activeStage.projectCredit}
-              </span>
-              <strong className="stage-tour-title">{activeStage.title}</strong>
-              <span className="stage-tour-deliverables">{activeStage.deliverables}</span>
-            </div>
-            <div className="stage-tour-arrows">
-              <button
-                type="button"
-                className="stage-arrow-btn"
-                aria-label="Servicio anterior"
-                onClick={() => stepStage(-1)}
-              >
-                <ArrowLeft size={15} />
-              </button>
-              <button
-                type="button"
-                className="stage-arrow-btn"
-                aria-label="Siguiente servicio"
-                onClick={() => stepStage(1)}
-              >
-                <ArrowRight size={15} />
-              </button>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Desktop overlay + Mobile bottom control dock (never covers the 3D stage on mobile) */}
+      {/* Desktop overlay + Mobile clean bottom dock (never covers the building on mobile) */}
       <div className="hero-overlay">
         {/* Bottom-left (desktop): Interactive 5-bar SR logo synced with top navbar */}
         <div
@@ -421,74 +414,76 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right (desktop) / Bottom dock (mobile): 5-service tour selector + direct quoter */}
-        <aside className="hero-quote-panel" aria-label="Recorrido de servicios y cotizador directo">
-          {!quotingStage ? (
+        {/* Right (desktop) / Bottom dock (mobile): Minimalist Casa Glicina quote panel */}
+        <aside className="hero-quote-panel" aria-label="Cotizador interactivo de servicios">
+          {!quotingZone ? (
             <>
               <div className="hq-head">
-                <span className="hq-kicker">Recorrido de servicios · Huancayo y Chachapoyas</span>
+                <span className="hq-kicker">Huancayo y Chachapoyas</span>
                 <h2 className="hq-title">Cotiza tu proyecto</h2>
                 <p className="hq-sub">
-                  Recorre lo que hacemos en cada especialidad y haz clic para cotizar directo.
+                  Pasa el cursor por el edificio o elige un servicio y haz clic para cotizar.
                 </p>
               </div>
 
-              {/* Mobile horizontal pills so users see the 3D scene above while switching services */}
-              <div className="hq-pills" role="tablist" aria-label="Explorar servicios en móvil">
-                {serviceStages.map((stage, idx) => {
-                  const isCurrent = idx === activeIndex;
+              {/* Mobile horizontal pills so the building stays 100% visible above */}
+              <div className="hq-pills" role="tablist" aria-label="Servicios en móvil">
+                {serviceZones.map(zone => {
+                  const isCurrent = activeZone.id === zone.id;
                   return (
                     <button
-                      key={stage.id}
+                      key={zone.id}
                       type="button"
                       role="tab"
                       aria-selected={isCurrent}
                       className={`hq-pill${isCurrent ? " is-active" : ""}`}
-                      style={{ "--stage-accent": stage.accent } as CSSProperties}
-                      onClick={() => setActiveIndex(idx)}
+                      style={{ "--zone-accent": zone.accent } as CSSProperties}
+                      onClick={() => setActiveZoneId(zone.id)}
                     >
-                      <span>{stage.number}</span> {stage.shortLabel}
+                      <span>{zone.number}</span> {zone.shortLabel}
                     </button>
                   );
                 })}
               </div>
 
-              {/* Mobile active summary + CTA */}
               <div className="hq-mobile-cta">
-                <p>{activeStage.detail}</p>
+                <div className="hq-mobile-info">
+                  <strong>{activeZone.title}</strong>
+                  <p>{activeZone.detail}</p>
+                </div>
                 <button
                   type="button"
                   className="hq-submit"
-                  onClick={() => setQuotingId(activeStage.id)}
+                  onClick={() => setQuotingZoneId(activeZone.id)}
                 >
-                  <WhatsApp size={15} /> Cotizar {activeStage.shortLabel} <ArrowUpRight size={14} />
+                  <WhatsApp size={15} /> Cotizar {activeZone.shortLabel} <ArrowUpRight size={14} />
                 </button>
               </div>
 
-              {/* Desktop full 5-service synchronized list */}
+              {/* Desktop clean 5-service list synced with the single building */}
               <div className="hq-list" role="group" aria-label="Servicios oficiales de Smithdelrio">
-                {serviceStages.map((stage, idx) => {
-                  const isCurrent = idx === activeIndex;
+                {serviceZones.map(zone => {
+                  const isCurrent = activeZone.id === zone.id;
                   return (
                     <button
-                      key={stage.id}
+                      key={zone.id}
                       type="button"
                       className={`hq-row${isCurrent ? " is-active" : ""}`}
-                      style={{ "--stage-accent": stage.accent } as CSSProperties}
+                      style={{ "--zone-accent": zone.accent } as CSSProperties}
                       aria-pressed={isCurrent}
-                      onMouseEnter={() => setActiveIndex(idx)}
-                      onFocus={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveZoneId(zone.id)}
+                      onFocus={() => setActiveZoneId(zone.id)}
                       onClick={() => {
-                        setActiveIndex(idx);
-                        setQuotingId(stage.id);
+                        setActiveZoneId(zone.id);
+                        setQuotingZoneId(zone.id);
                       }}
                     >
                       <span className="hq-row-main">
-                        <span className="hq-row-title">{stage.title}</span>
-                        <span className="hq-row-level">{stage.subtitle}</span>
+                        <span className="hq-row-title">{zone.title}</span>
+                        <span className="hq-row-level">{zone.part}</span>
                       </span>
                       <span className="hq-row-meta">
-                        <span className="hq-row-tag">{stage.tag}</span>
+                        <span className="hq-row-tag">{zone.tag}</span>
                         <ArrowUpRight size={14} />
                       </span>
                     </button>
@@ -502,7 +497,7 @@ export function Hero() {
                 <button
                   type="button"
                   className="hq-back"
-                  onClick={() => setQuotingId(null)}
+                  onClick={() => setQuotingZoneId(null)}
                 >
                   <ArrowLeft size={14} /> Cambiar servicio
                 </button>
@@ -510,16 +505,16 @@ export function Hero() {
                   type="button"
                   className="hq-close-btn"
                   aria-label="Cerrar cotizador"
-                  onClick={() => setQuotingId(null)}
+                  onClick={() => setQuotingZoneId(null)}
                 >
                   <Close size={15} />
                 </button>
               </div>
 
               <div className="hq-selected">
-                <span className="hq-kicker">{quotingStage.number} · {quotingStage.tag}</span>
-                <h2 className="hq-title">{quotingStage.title}</h2>
-                <p className="hq-sub">{quotingStage.detail}</p>
+                <span className="hq-kicker">{quotingZone.number} · {quotingZone.part}</span>
+                <h2 className="hq-title">{quotingZone.title}</h2>
+                <p className="hq-sub">{quotingZone.detail}</p>
               </div>
 
               <div className="hq-fields">
