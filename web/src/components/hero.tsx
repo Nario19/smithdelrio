@@ -260,8 +260,8 @@ export function Hero() {
         >
           <svg
             className="hero-facade-svg"
-            viewBox="0 -116 1440 926"
-            preserveAspectRatio="xMidYMax slice"
+            viewBox="-140 -60 1720 870"
+            preserveAspectRatio="xMidYMin slice"
             role="group"
             aria-label="Edificio interactivo de Smithdelrio con cinco servicios cotizables"
           >
@@ -274,14 +274,28 @@ export function Hero() {
                 </feMerge>
               </filter>
               <linearGradient id="skyExtend" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#88919b" />
-                <stop offset="48%" stopColor="#a5a9ad" />
-                <stop offset="100%" stopColor="#b7afa7" />
+                <stop offset="0%" stopColor="#868f99" />
+                <stop offset="48%" stopColor="#a4a8ac" />
+                <stop offset="100%" stopColor="#b8b0a7" />
+              </linearGradient>
+              <linearGradient id="groundExtend" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#26282c" />
+                <stop offset="100%" stopColor="#1b1c1f" />
+              </linearGradient>
+              <linearGradient id="leftEdgeBlend" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#868f99" stopOpacity="1" />
+                <stop offset="68%" stopColor="#868f99" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#868f99" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="rightEdgeBlend" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#b8b0a7" stopOpacity="0" />
+                <stop offset="32%" stopColor="#b8b0a7" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#b8b0a7" stopOpacity="1" />
               </linearGradient>
               <linearGradient id="skyFeather" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="rgba(165,169,173,0.92)" />
-                <stop offset="55%" stopColor="rgba(165,169,173,0.35)" />
-                <stop offset="100%" stopColor="rgba(165,169,173,0)" />
+                <stop offset="0%" stopColor="rgba(164,168,172,0.92)" />
+                <stop offset="55%" stopColor="rgba(164,168,172,0.32)" />
+                <stop offset="100%" stopColor="rgba(164,168,172,0)" />
               </linearGradient>
               <linearGradient id="ambientSweep" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="rgba(255,255,255,0)" />
@@ -290,8 +304,9 @@ export function Hero() {
               </linearGradient>
             </defs>
 
-            {/* Seamless twilight sky extension so the building sits slightly further back below the navbar */}
-            <rect x="0" y="-116" width="1440" height="128" fill="url(#skyExtend)" pointerEvents="none" />
+            {/* Seamless sky & ground backdrop so the building steps back cleanly below the navbar */}
+            <rect x="-140" y="-60" width="1720" height="650" fill="url(#skyExtend)" pointerEvents="none" />
+            <rect x="-140" y="590" width="1720" height="220" fill="url(#groundExtend)" pointerEvents="none" />
 
             <image
               href="/media/images/portada/servicios-home.webp"
@@ -303,8 +318,10 @@ export function Hero() {
               className="facade-photo"
             />
 
-            {/* Soft feather blending extended sky seamlessly into photo top edge */}
-            <rect x="0" y="-8" width="1440" height="44" fill="url(#skyFeather)" pointerEvents="none" />
+            {/* Soft edge feathers blending the photo seamlessly into extended sky/sides */}
+            <rect x="0" y="-6" width="1440" height="36" fill="url(#skyFeather)" pointerEvents="none" />
+            <rect x="-140" y="0" width="176" height="590" fill="url(#leftEdgeBlend)" pointerEvents="none" />
+            <rect x="1404" y="0" width="176" height="590" fill="url(#rightEdgeBlend)" pointerEvents="none" />
 
             {/* Subtle living ambient sunlight drift across the building */}
             <rect

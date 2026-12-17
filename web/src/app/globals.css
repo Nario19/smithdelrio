@@ -70,7 +70,7 @@ button { cursor: pointer; min-height: 44px; }
   background: rgba(255, 255, 255, .98);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: rgba(0, 0, 0, .09);
+  border-bottom: 0;
 }
 .mast-bar.menu-open {
   color: #000000;
