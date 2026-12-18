@@ -20,6 +20,37 @@ test("tablet y texto ampliado",async({page})=>{
   expect(await page.evaluate(()=>document.body.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test("todas las páginas son responsive sin desborde horizontal en móvil y tablet", async ({ page }) => {
+  const routes = [
+    "/",
+    "/galeria",
+    "/proyectos/casa-de-campo-a-chachapoyas",
+    "/nosotros",
+    "/equipo",
+    "/servicios",
+    "/contacto",
+  ];
+  for (const vp of [{ width: 360, height: 800 }, { width: 768, height: 1024 }]) {
+    await page.setViewportSize(vp);
+    for (const route of routes) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => ({
+        docWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+        innerWidth: window.innerWidth,
+      }));
+      expect(overflow.docWidth, `${route} @ ${vp.width}px docWidth`).toBeLessThanOrEqual(overflow.innerWidth);
+      expect(overflow.bodyWidth, `${route} @ ${vp.width}px bodyWidth`).toBeLessThanOrEqual(overflow.innerWidth);
+      if (route === "/servicios") {
+        const box = await page.locator(".service-visual-frame").boundingBox();
+        const card = await page.locator(".facade-active-card").boundingBox();
+        expect(box && box.x >= 0 && box.x + box.width <= vp.width + 1, `/servicios visual @ ${vp.width}px`).toBe(true);
+        expect(card && card.x >= 0 && card.x + card.width <= vp.width + 1, `/servicios card @ ${vp.width}px`).toBe(true);
+      }
+    }
+  }
+});
+
 test("metadatos y exclusión de vistas previas",async({page,request})=>{
   const response = await page.goto("/");
   expect(response?.headers()["x-content-type-options"]).toBe("nosniff");

@@ -92,7 +92,7 @@ export function InteractiveFacade() {
     <div className="facade-explorer">
       <div className="facade-list-col">
         <p className="facade-instruction">Selecciona un servicio para ver su alcance e imagen de referencia</p>
-        <ul className="services facade-list" aria-label="Lista interactiva de servicios">
+        <ul className="facade-list" aria-label="Lista interactiva de servicios">
           {services.map(service => {
             const isActive = activeId === service.id;
             return (
